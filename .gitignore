@@ -1,0 +1,11 @@
+# Private, never committed: Proofreader listing, scans, ROM copies
+local/
+
+# Dependencies and build output
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+
+# OS / editor
+.DS_Store
