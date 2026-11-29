@@ -248,19 +248,64 @@ Environment: Node 24.2.0, pnpm 10.34.9, and `petcat` on PATH in `~/.local/bin`. 
     - Generate 10,000 distinct 80-character MVP_Charset lines with a seeded deterministic generator before timing; time a single-threaded loop of `lint` calls with `performance.now()` and assert under 1000 ms
     - _Requirements: 8.12_
 
-- [-] 14. Final verification, commit and push
+- [x] 14. Final verification, commit and push
   - Ensure all tests pass, ask the user if questions arise.
   - Run `pnpm test` and `pnpm typecheck` from the root; both must exit 0, and the petcat parity test must run (not skip) on this machine
   - Run `git status --porcelain` and confirm nothing under `local/` is listed and `git check-ignore -v .kiro` prints nothing
   - Commit with `git add packages/core docs/decisions.md .kiro/specs/basic-core` and message `test(core): petcat differential parity and lint performance tests`, then `git push origin HEAD`
   - _Requirements: 12.1, 12.3, 13.2, 13.4, 13.6, 13.7_
 
+- [x] 15. Accept spaces before the type suffix in the statement-leading variable check
+  - [x] 15.1 Update `scanStatementVariable` in `packages/core/src/lint.ts`
+    - After the contiguous run of `Normal` letters and digits, skip `Normal` spaces before accepting an optional `$`/`%` suffix, then continue skipping `Normal` spaces before the `=`/`(` check, so `A $=1`, `A %=1` and `A $ =1` lint clean and the check applies to the first non-space character after the suffix
+    - Accept spaces only before the suffix and nothing broader: keep `AB 1=2` reported at the `1` (the `1` is neither a suffix nor `=` nor `(`)
+    - Preserve the existing dedupe with `scanTypeSuffix` so `A$%=1` and `A%$=1` still yield exactly one `invalid-variable-name` issue
+    - _Requirements: 8.10, 8.8, 8.2_
+  - [x] 15.2 Extend the varname scanner tests in `packages/core/test/lint.scanners.varname.test.ts`
+    - Add clean cases `A $=1`, `A %=1`, `A $ =1`, `LET A $=1`, `IF X THEN A $=1`; assert `A$%=1` and `A%$=1` each give exactly one `invalid-variable-name` issue; assert `AB 1=2` stays flagged at the `1`
+    - _Requirements: 8.10, 8.8_
+  - [x] 15.3 Keep Property 16 and the lint examples green, and cover spaces before the suffix
+    - Confirm `packages/core/test/lint.test.ts` and `packages/core/test/properties/p16-lint-no-false-positives.test.ts` still pass; extend the well-formed-line generator so it sometimes inserts spaces between a variable name and its `$`/`%` suffix
+    - _Requirements: 8.2, 8.10_
+
+- [x] 16. Make the petcat exclusions explicit in the parity test
+  - [x] 16.1 Add a named exclusion list to `packages/core/test/properties/p22-petcat-parity.test.ts`
+    - Declare one top-level list of exactly the three excluded cases, each `{ id, reason }` with a one-line reason citing its requirement clause: `leading-spaces` (Req 3.6), `print-question-mark` (Req 3.8), `quoted-colon-in-data` (Req 3.3)
+    - Drive the leading-space trim and `withoutExcludedPatterns` only through that list; reference the list from the file header comment and from the failure messages so the gap is visible, not silent
+    - _Requirements: 12.7, 12.1, 12.2_
+  - [x] 16.2 Reclassify the `leading-spaces` exclusion as line framing
+    - In `packages/core/test/properties/p22-petcat-parity.test.ts`, change the `leading-spaces` entry's one-line reason to say it is line framing on which petcat and the ROM agree (both discard spaces between the line number and the text), citing Req 3.6 and 9.1; keep `print-question-mark` (Req 3.8) and `quoted-colon-in-data` (Req 3.3) as petcat divergences confirmed on the ROM
+    - Update the header PARITY GAP comment to describe the list as two petcat divergences confirmed on the ROM plus one framing rule
+    - Update the unit test that checks the entries' reasons to match the new `leading-spaces` reason
+    - Keep the leading-space transform and the generator behaviour unchanged; do not change `crunch`
+    - _Requirements: 12.7, 3.6, 9.1_
+
+- [x] 17. Verify the three divergences on the C64 ROM in `x64sc`
+  - [x] 17.1 Automate the three-case check against `x64sc`
+    - The reusable harness is `packages/core/test/helpers/x64sc.ts`, used by the optional test `packages/core/test/x64sc.rom-divergences.test.ts`; it enters each case as a program line in `x64sc`, reads the tokenized bytes in BASIC memory from `$0801` and the `LIST` output from screen RAM at `$0400`, and compares the bytes with the Tokenizer output (for `leading-spaces`, with `crunch` of the framed text after the line number, Req 9.1); CI MUST NOT require VICE, so the test skips when `x64sc` is absent, like the petcat parity test
+    - Pass `+logcolorize` to `x64sc` when stdout is not a TTY (VICE 3.10 otherwise segfaults in `log_archdep`)
+    - If the ROM disagrees with the Tokenizer on any case, stop and report; do not silently change the Tokenizer
+    - _Requirements: 12.8, 3.3, 3.6, 3.8_
+  - [x] 17.2 Record the evidence in `docs/decisions.md`
+    - For each case record the input, the emulator bytes, the Tokenizer bytes, the `LIST` output, the VICE version and how the run was automated
+    - Record the framing conclusion for case (a): on x64sc, VICE 3.10, stock ROMs, `10  PRINT` stores `$99` and `20   A=1` stores `$41 $B2 $31`, so the ROM line-entry routine discards spaces between the line number and the text before crunching, as petcat does; `crunch('  PRINT')` gives `$20 $20 $99`, but `parseListingLine` (Req 9.1) removes those spaces, so the ROM bytes equal `crunch` of the framed text; cases (b) `?`→PRINT and (c) quoted colon in DATA match the Tokenizer on the ROM and petcat is the one that differs
+    - Correct the existing "x64sc flags verified" entry: VICE 3.10 segfaults (in `log_archdep`) without `+logcolorize` when stdout is not a TTY, and a `-limitcycles` run exits with status 1
+    - _Requirements: 12.8_
+
+- [-] 18. Final verification, commit and push
+  - Ensure all tests pass, ask the user if questions arise.
+  - Run `pnpm test` and `pnpm typecheck` from the root; both must exit 0, and the petcat parity test must run (not skip) on this machine
+  - Run `git status --porcelain` and confirm nothing under `local/` is listed and `git check-ignore -v .kiro` prints nothing
+  - Commit with `git add packages/core docs/decisions.md .kiro/specs/basic-core` (add `tools/` as well if a verification script was created) and message `fix(core): accept spaces before type suffix; explicit petcat exclusions verified on ROM`, then `git push origin HEAD`
+  - _Requirements: 8.10, 12.7, 12.8_
+
 ## Notes
 
 - Property-test sub-tasks are required (no `*`) because PBT evidence is a project deliverable; each property lives in its own `test/properties/pNN-*.test.ts` file.
 - Sub-tasks marked `*` are optional example unit tests; the property tests, the `?#1` regression test, the type-contract tests, the petcat parity test and the performance test are required because they verify acceptance criteria directly.
 - `crunchWithMap` stays internal; lint uses it so issue offsets refer to source characters.
-- Commits happen at tasks 1.4, 6, 11 and 14; only task 14 pushes.
+- Commits happen at tasks 1.4, 6, 11, 14 and 18; tasks 14 and 18 push.
+- Tasks 1–14 are complete and pushed; tasks 15–18 add the 8.10 space-before-suffix rule, the explicit petcat exclusion list, and the one-time ROM confirmation of the exclusions. Task 17's `x64sc` verification is a recorded check, not a CI test.
 
 ## Task Dependency Graph
 
@@ -290,7 +335,10 @@ Environment: Node 24.2.0, pnpm 10.34.9, and `petcat` on PATH in `~/.local/bin`. 
     { "id": 17, "tasks": ["11"] },
     { "id": 18, "tasks": ["12.1", "13.1"] },
     { "id": 19, "tasks": ["12.2"] },
-    { "id": 20, "tasks": ["14"] }
+    { "id": 20, "tasks": ["14"] },
+    { "id": 21, "tasks": ["15.1", "16.1", "17.1"] },
+    { "id": 22, "tasks": ["15.2", "15.3", "16.2", "17.2"] },
+    { "id": 23, "tasks": ["18"] }
   ]
 }
 ```

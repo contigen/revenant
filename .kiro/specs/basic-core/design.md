@@ -123,7 +123,7 @@ export const KEYWORDS_BY_FIRST_CHAR: ReadonlyMap<number, readonly TokenEntry[]>
 export function placeholder(byte: number): string // `{$` + hex2(byte) + `}`
 ```
 
-`TOKEN_TABLE` is defined once as the literal list from Req 2.1 (`$80 END` … `$CB GO`), the single source of truth. Both derived maps are built from it at module load, guaranteeing tokenizer and detokenizer share the mapping (Req 2.5). `π`/`$FF` is handled directly in the detokenizer (Req 4.2) and is outside MVP_Charset, so the tokenizer rejects it (Req 2.2 / 5.3) — it is not a crunchable keyword.
+`TOKEN_TABLE` is defined once as the literal 76-entry list from Req 2.1 (`$80 END` … `$CB GO`), the single source of truth. Both derived maps are built from it at module load, guaranteeing tokenizer and detokenizer share the mapping (Req 2.5). `PI_TEXT` (`π`, U+03C0) is exported as a separate constant and is **not** a `TOKEN_TABLE` entry: byte `$FF` is handled directly in the detokenizer (Req 4.2, 2.2), and because `π` is outside MVP_Charset the tokenizer rejects it (Req 5.3) — it is not a crunchable keyword.
 
 ### tokenize.ts
 
@@ -264,13 +264,13 @@ export function lintOk(text: string): boolean // true iff zero error issues (Req
 
 Scanners and their order of logic:
 
-1. **Illegal characters (Req 8.6):** any char outside MVP_Charset _anywhere_ (including inside quotes/DATA/REM) → one `illegal-character` error per char. If any are found, **suppress** the `tokenize-failure` issue (Req 8.6).
+1. **Illegal characters (Req 8.6):** any char outside MVP*Charset \_anywhere* (including inside quotes/DATA/REM) → one `illegal-character` error per char. If any are found, **suppress** the `tokenize-failure` issue (Req 8.6).
 2. **Tokenize failure (Req 8.3):** only when all chars are MVP_Charset — run `crunch`; if it throws `CharsetError` (it should not here) or otherwise fails, add one `tokenize-failure` error at offset 0.
 3. The remaining scanners run on the `crunchWithMap` output so each token byte knows its source offset, which lets them classify positions by tokenizer state (quote / DATA-tail / REM-tail / normal) exactly as the tokenizer saw them:
    - **Unterminated quote (Req 8.4):** odd count of `"` before any REM tail → one `unterminated-quote` warning at the last such `"`.
    - **Unbalanced parens (Req 8.5):** scan statements (split on `:` outside quote/REM), ignoring parens in quote/DATA/REM; one `unbalanced-paren` error per unmatched `)` or `(`.
    - **Empty statement (Req 8.7):** two colons separated only by spaces outside quote/REM → one `empty-statement` warning at the second colon.
-   - **Invalid variable name (Req 8.8, 8.10):** using the token stream, flag a `$`/`%` not attached to a letter-led identifier (and not part of a keyword token such as `CHR$`), and a statement-leading variable whose following non-space token is neither `=` ($B2) nor `(`. `SCORE=1` crunches to `SC`,`OR`,`E=1`, reported at offset 2 (Req 8.10).
+   - **Invalid variable name (Req 8.8, 8.10):** using the token stream, flag a `$`/`%` not preceded (ignoring spaces) by a letter-led identifier (and not part of a keyword token such as `CHR$`), and a statement-leading variable whose following non-space token is neither `=` ($B2) nor `(`. The statement-leading variable name is the run of `Normal` letters and digits that begins the statement plus an optional `$`/`%`type suffix that may be separated from the run by`Normal`spaces (the C64 ignores spaces outside quotes), so`A $=1`, `A %=1`and`A $ =1`are clean while`AB 1=2`is still flagged at the`1`(only spaces before the suffix are accepted, nothing broader). This keeps the statement check consistent with Req 8.8, which already ignores spaces before a suffix.`SCORE=1`crunches to`SC`,`OR`,`E=1`, reported at offset 2 (Req 8.10).
 
 Reusing the tokenizer pass plus a precomputed offset map keeps lint at a single crunch plus linear scans, meeting the 10,000 lines / 1000 ms budget (Req 8.12).
 
@@ -347,7 +347,7 @@ For all `mvpString` payloads with no embedded closing delimiter: (a) `crunch('"'
 
 ### Property 6: Charset rejection is precise
 
-For all strings containing at least one non-MVP_Charset character, `crunch` throws `CharsetError` whose `offset`/`codePoint` identify the _first_ offending character, and emits no bytes. For all all-MVP_Charset strings, `crunch` does not throw a `CharsetError`.
+For all strings containing at least one non-MVP*Charset character, `crunch` throws `CharsetError` whose `offset`/`codePoint` identify the \_first* offending character, and emits no bytes. For all all-MVP_Charset strings, `crunch` does not throw a `CharsetError`.
 **Validates: Requirements 5.2, 5.3**
 
 ### Property 7: Detokenizer totality
@@ -427,8 +427,8 @@ For all raw lines whose text portion ends in a token that is itself all code-alp
 
 ### Property 22: Petcat parity (differential)
 
-When `petcat` is available, for batches of 1–100 lines with unique strictly-ascending line numbers in 0–63999 and 1–80 MVP_Charset chars each, the bytes produced by `crunch` per line equal the body bytes `petcat -w2` produces for the same line (compared via `parsePrg` on petcat's PRG); line count and line numbers also match. Load address and full image bytes are not required to match, but when petcat's load address is `$0801`, link pointers must match the assembler's image for the same batch.
-**Validates: Requirements 12.1, 12.2, 12.6** (fast-check, ≤25 runs)
+When `petcat` is available, for batches of 1–100 lines with unique strictly-ascending line numbers in 0–63999 and 1–80 MVP_Charset chars each, the bytes produced by `crunch` per line equal the body bytes `petcat -w2` produces for the same line (compared via `parsePrg` on petcat's PRG); line count and line numbers also match. Load address and full image bytes are not required to match, but when petcat's load address is `$0801`, link pointers must match the assembler's image for the same batch. The only input patterns removed from the generator are the three declared in the named exclusion list (Req 12.7): two petcat divergences from the C64 ROM (`print-question-mark`, Req 3.8; `quoted-colon-in-data`, Req 3.3) and one line-framing rule (`leading-spaces`, Req 3.6 and 9.1) on which petcat and the ROM agree. All three are confirmed separately on the ROM (Req 12.8).
+**Validates: Requirements 12.1, 12.2, 12.6, 12.7** (fast-check, ≤25 runs)
 
 ## Error Handling
 
@@ -458,12 +458,14 @@ Tooling: Vitest (non-watch via `--run` / the package `test` script) and fast-che
 
 **Performance test** (Req 8.12): lint 10,000 distinct 80-char MVP_Charset lines and assert total wall time < 1000 ms, single-threaded, on CI.
 
-**Differential petcat parity test** — `packages/core/test/petcat.parity.test.ts`:
+**Differential petcat parity test** — `packages/core/test/properties/p22-petcat-parity.test.ts`:
 
 - Detect `petcat` with a PATH lookup; wrap the suite in `describe.skipIf(!petcatFound)` / `it.skip` reporting **"petcat not found"** so Vitest marks it skipped, not failed (Req 12.3).
 - Generate a batch into a temp dir, write the listing with keywords/letters case-converted so `petcat -w2` emits letter bytes `$41`–`$5A` matching the Tokenizer (the Tokenizer receives the original uppercase text), invoke exactly one `petcat -w2 -o <out.prg> -- <in.lst>` per batch, parse the PRG with `parsePrg`, and compare per line (Req 12.1, 12.2, 12.4).
 - Fail (not skip) on non-zero exit, >10 s runtime, or missing output PRG, reporting exit status/timeout and petcat stderr (Req 12.5). On a `$0801` load address, also compare link pointers against the assembler's image (Req 12.6).
 - The generator must avoid any substring petcat interprets as a `{...}` escape or tokenizes differently; the exact flags, case rule, and excluded sequences are verified during implementation and recorded in `docs/decisions.md` (Req 12.4).
+- **Explicit exclusion list (Req 12.7).** Three excluded patterns are declared in one named top-level list in `p22-petcat-parity.test.ts`, each entry `{ id, reason }` citing its requirement clauses. Two are petcat divergences from the ROM, where the Tokenizer matches the ROM: `print-question-mark` (petcat never crunches `?` to PRINT outside Quoted_Text/DATA/REM, Req 3.8) and `quoted-colon-in-data` (petcat ends a DATA_Tail at a colon inside quotes, Req 3.3). The third, `leading-spaces`, is a line-framing rule on which petcat and the ROM agree: both discard spaces between the line number and the text, and `parseListingLine` does the same (Req 3.6, 9.1). The parity test gives `crunch` the text after the line number, so the generator must not produce leading spaces; `crunch` itself is unchanged and still copies any spaces it is given. The generator applies exclusions only through this list (the leading-space trim and `withoutExcludedPatterns`), and the file header comment and failure messages reference it, so the parity gap is visible rather than silent.
+- **ROM confirmation of the exclusions (Req 12.8).** Each excluded pattern is confirmed once against the real C64 ROM in VICE's `x64sc` and the evidence recorded in `docs/decisions.md`. For the two petcat divergences the ROM bytes are compared with `crunch` of the line text. For `leading-spaces` they are compared with `crunch` of the framed text, the text after the line number with the framing spaces removed as `parseListingLine` does (Req 9.1). Observed on x64sc, VICE 3.10, stock ROMs: typing `10  PRINT` stores body `$99` and `20   A=1` stores `$41 $B2 $31`, while `crunch('  PRINT')` gives `$20 $20 $99`; so the ROM line-entry routine discards the spaces before crunching, as petcat does, and the ROM bytes equal `crunch` of the parsed text. `?` → PRINT and the quoted colon in DATA matched the Tokenizer on the ROM; petcat is the tool that differs there. The harness is `packages/core/test/helpers/x64sc.ts`, used by the optional test `packages/core/test/x64sc.rom-divergences.test.ts`, which skips when `x64sc` is not on PATH so CI needs no VICE. VICE 3.10 note: when stdout is not a TTY, `x64sc` must be given `+logcolorize`, otherwise it segfaults in `log_archdep`. The practical approach is to drive a headless, warp-speed run that types the line and `LIST`, e.g. `x64sc -default -warp -keybuf "<lines>\nLIST\n"`, then read back the two pieces of evidence: the tokenized bytes in BASIC memory from `$0801` (via the remote monitor — `-remotemonitor` / `-moncommands` with `m 0801 <end>`, or a `bsave`/`save` of the program area) and the `LIST` output from screen RAM at `$0400` (or `-exitscreenshot`). For each case record the input, the emulator bytes, the Tokenizer bytes, the `LIST` text, the VICE version and how the run was automated. Final mechanics are left to the implementer; the required evidence is the input, both byte sequences, the LIST output and the VICE version. This is a one-time recorded check and is not a CI test (CI need not have VICE); the optional skip-if-`x64sc`-absent test above, like the petcat parity test, is how the check is automated. If the ROM disagrees with the Tokenizer on any case, stop and report rather than changing the Tokenizer.
 
 **Why PBT applies here.** The core operations are pure functions over large input spaces (strings, byte arrays) with strong universal properties — round trips (tokenize/detokenize, assemble/parse, format/parse), bijections (token table), totality (detokenizer), and idempotence (crunch). These are exactly the cases property-based testing covers best, so the primary verification is property tests, with example tests pinning the documented ROM quirks and a differential test giving an independent oracle.
 

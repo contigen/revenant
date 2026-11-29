@@ -86,7 +86,7 @@
     },
     "12.2 Write property test for petcat parity in `packages/core/test/properties/p22-petcat-parity.test.ts`": {
       "status": "passed",
-      "lastRunTimestamp": 1795951840430
+      "lastRunTimestamp": 1795965719506
     }
   },
   "executionHistory": {
@@ -1303,6 +1303,11 @@
         "executionId": "ef1399b6-1c34-40d6-91d6-5e1c613dd896",
         "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
         "timestamp": 1795949285466
+      },
+      {
+        "executionId": "e3f3229e-e328-4469-9aca-d07c192ce37f",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795952238848
       }
     ],
     "1. Scaffold the pnpm workspace and the `packages/core` package": [
@@ -1380,6 +1385,158 @@
         "executionId": "ef1399b6-1c34-40d6-91d6-5e1c613dd896",
         "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
         "timestamp": 1795949248777
+      }
+    ],
+    "15.1 Update `scanStatementVariable` in `packages/core/src/lint.ts`": [
+      {
+        "executionId": "e8d44fe0-5288-40bb-97c4-39db8b8a1112",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795965148835
+      },
+      {
+        "executionId": "e8d44fe0-5288-40bb-97c4-39db8b8a1112",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795965251060
+      },
+      {
+        "executionId": "e8d44fe0-5288-40bb-97c4-39db8b8a1112",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795966935778
+      }
+    ],
+    "15.2 Extend the varname scanner tests in `packages/core/test/lint.scanners.varname.test.ts`": [
+      {
+        "executionId": "e8d44fe0-5288-40bb-97c4-39db8b8a1112",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795965149390
+      },
+      {
+        "executionId": "e8d44fe0-5288-40bb-97c4-39db8b8a1112",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795969113868
+      },
+      {
+        "executionId": "e8d44fe0-5288-40bb-97c4-39db8b8a1112",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795969603735
+      }
+    ],
+    "15.3 Keep Property 16 and the lint examples green, and cover spaces before the suffix": [
+      {
+        "executionId": "e8d44fe0-5288-40bb-97c4-39db8b8a1112",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795965149888
+      },
+      {
+        "executionId": "e8d44fe0-5288-40bb-97c4-39db8b8a1112",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795969116904
+      },
+      {
+        "executionId": "9f8a9376-d8e2-411b-b6d1-9591493b4703",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795972885563
+      }
+    ],
+    "16.1 Add a named exclusion list to `packages/core/test/properties/p22-petcat-parity.test.ts`": [
+      {
+        "executionId": "e8d44fe0-5288-40bb-97c4-39db8b8a1112",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795965150330
+      },
+      {
+        "executionId": "e8d44fe0-5288-40bb-97c4-39db8b8a1112",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795965252056
+      },
+      {
+        "executionId": "e8d44fe0-5288-40bb-97c4-39db8b8a1112",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795966938234
+      }
+    ],
+    "17.1 Automate the three-case check against `x64sc`": [
+      {
+        "executionId": "e8d44fe0-5288-40bb-97c4-39db8b8a1112",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795965150915
+      },
+      {
+        "executionId": "e8d44fe0-5288-40bb-97c4-39db8b8a1112",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795965252513
+      },
+      {
+        "executionId": "e8d44fe0-5288-40bb-97c4-39db8b8a1112",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795969087413
+      }
+    ],
+    "17.2 Record the evidence in `docs/decisions.md`": [
+      {
+        "executionId": "e8d44fe0-5288-40bb-97c4-39db8b8a1112",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795965151520
+      },
+      {
+        "executionId": "e8d44fe0-5288-40bb-97c4-39db8b8a1112",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795969119642
+      },
+      {
+        "executionId": "9f8a9376-d8e2-411b-b6d1-9591493b4703",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795972697394
+      },
+      {
+        "executionId": "9f8a9376-d8e2-411b-b6d1-9591493b4703",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795972887041
+      }
+    ],
+    "18. Final verification, commit and push": [
+      {
+        "executionId": "e8d44fe0-5288-40bb-97c4-39db8b8a1112",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795965151973
+      },
+      {
+        "executionId": "9f8a9376-d8e2-411b-b6d1-9591493b4703",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795972901632
+      }
+    ],
+    "16. Make the petcat exclusions explicit in the parity test": [
+      {
+        "executionId": "e8d44fe0-5288-40bb-97c4-39db8b8a1112",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795966938730
+      }
+    ],
+    "16.2 Reclassify the `leading-spaces` exclusion as line framing": [
+      {
+        "executionId": "e8d44fe0-5288-40bb-97c4-39db8b8a1112",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795969118094
+      },
+      {
+        "executionId": "e8d44fe0-5288-40bb-97c4-39db8b8a1112",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795969604841
+      }
+    ],
+    "15. Accept spaces before the type suffix in the statement-leading variable check": [
+      {
+        "executionId": "9f8a9376-d8e2-411b-b6d1-9591493b4703",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795972886315
+      }
+    ],
+    "17. Verify the three divergences on the C64 ROM in `x64sc`": [
+      {
+        "executionId": "9f8a9376-d8e2-411b-b6d1-9591493b4703",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795972887648
       }
     ]
   }

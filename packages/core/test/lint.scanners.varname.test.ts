@@ -77,6 +77,48 @@ describe('statement-leading-variable scanner (Req 8.10)', () => {
   })
 })
 
+describe('spaces before the type suffix (Req 8.10, 8.8)', () => {
+  function issueSummary(text: string) {
+    return lint(text).map(({ category, severity, offset }) => ({
+      category,
+      severity,
+      offset,
+    }))
+  }
+
+  function varnameErrorAt(offset: number) {
+    return { category: 'invalid-variable-name', severity: 'error', offset }
+  }
+
+  it.each([
+    'A $=1',
+    'A %=1',
+    'A $ =1',
+    'LET A $=1',
+    'IF X THEN A $=1',
+    'A $(1)=2',
+  ])('%s → no issues', text => {
+    expect(lint(text)).toEqual([])
+  })
+
+  it.each([
+    ['A$%=1', 2],
+    ['A%$=1', 2],
+    ['A $%=1', 3],
+    ['A$ $=1', 3],
+    ['A $', 3],
+  ] as const)(
+    '%s → exactly one invalid-variable-name issue at %i',
+    (text, offset) => {
+      expect(issueSummary(text)).toEqual([varnameErrorAt(offset)])
+    },
+  )
+
+  it('accepts spaces only before the suffix: AB 1=2 stays flagged at the 1', () => {
+    expect(issueSummary('AB 1=2')).toEqual([varnameErrorAt(3)])
+  })
+})
+
 describe('invalid-variable-name scanners on well-formed lines (Req 8.2)', () => {
   it.each([
     'FOR I=1 TO 10',

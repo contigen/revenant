@@ -6,7 +6,7 @@
 // Load_Address is $0801, its Link_Pointers also equal those of the image
 // `assemblePrg` builds from the Tokenizer output.
 //
-// **Validates: Requirements 12.1, 12.2, 12.3, 12.4, 12.5, 12.6**
+// **Validates: Requirements 12.1, 12.2, 12.3, 12.4, 12.5, 12.6, 12.7**
 // - 12.1: ≤25 runs, batches of 1–100 lines, one petcat run per batch.
 // - 12.2: fail on line count, line number or body mismatch, reporting the
 //   first mismatching line's number, text, Tokenizer hex and petcat hex.
@@ -15,20 +15,24 @@
 // - 12.5: `runPetcat` throws (failing the test) on non-zero exit, timeout or
 //   missing PRG, with status/timeout and stderr in the message.
 // - 12.6: Link_Pointer comparison when the Load_Address is $0801.
+// - 12.7: the excluded input patterns live only in `PETCAT_EXCLUSIONS` below.
 //
-// Input patterns excluded because petcat's input format or tokenizer differs
-// from the C64 ROM (evidence in docs/decisions.md, "petcat parity findings"):
-// - leading spaces in the text: petcat drops every space after the line
-//   number, so they are removed from generated lines;
-// - `?` that the ROM crunches to PRINT (outside Quoted_Text, DATA_Tail and
-//   REM_Tail): petcat -w2 always writes `$3F`, so such a `?` is replaced by
-//   `!`. Neither character occurs in any keyword or delimits a region, so the
-//   swap leaves every other byte and region of the line unchanged;
-// - `:` inside a quoted part of a DATA_Tail: petcat ends the DATA_Tail at
-//   it, the ROM does not (its quote loop copies the colon without the DATA
-//   check), so such a colon is replaced by `;`.
+// PARITY GAP: generated lines are passed through every entry of
+// `PETCAT_EXCLUSIONS` before both petcat and the Tokenizer see them, so these
+// three patterns are NOT compared against petcat:
+// - two petcat divergences, confirmed against the C64 ROM, where petcat
+//   differs from the ROM and the Tokenizer matches the ROM:
+//   `print-question-mark` (Req 3.8) and `quoted-colon-in-data` (Req 3.3);
+// - one line-framing rule, `leading-spaces` (Req 3.6, 9.1): petcat and the
+//   ROM agree and both discard spaces between the line number and the text,
+//   and the Tokenizer is given the text after that framing.
+// The ROM evidence is recorded in docs/decisions.md and automated by the
+// optional test packages/core/test/x64sc.rom-divergences.test.ts (Req 12.8).
+// The Tokenizer's behaviour for these patterns is covered by Property 2 and
+// the tokenizer unit tests instead. No exclusion logic exists outside that
+// list, and every failure message names the exclusions that were applied.
 import fc from 'fast-check'
-import { describe, it } from 'vitest'
+import { describe, expect, it } from 'vitest'
 import { LOAD_ADDRESS, assemblePrg, parsePrg } from '../../src/prg'
 import { CrunchState, crunch, crunchWithMap } from '../../src/tokenize'
 import { MAX_LINE_LENGTH, keywordText, mvpChar } from '../arbitraries'
@@ -88,41 +92,105 @@ const finalSegment: fc.Arbitrary<string | null> = fc.option(
 )
 
 /**
- * Removes the two excluded petcat patterns, using the Tokenizer's region map:
- *
- * - each `?` crunched to PRINT becomes `!`, unless it follows an odd number
- *   of `"` (then it is in Quoted_Text whatever the Tokenizer did, so it stays
- *   and a wrong `$99` surfaces as a mismatch);
- * - each `:` inside a quoted part of a DATA_Tail becomes `;`.
- *
- * `!` and `;` occur in no keyword and delimit no region, like `?` in normal
- * text and `:` inside quotes, so every other byte and region is unchanged.
+ * One input pattern removed from generated lines: either a place where petcat
+ * differs from the C64 ROM (`petcat-divergence`), or line framing on which
+ * petcat and the ROM agree but which the Tokenizer never sees (`line-framing`).
  */
-function withoutExcludedPatterns(line: string): string {
-  const { bytes, offsets, states } = crunchWithMap(line)
-  const chars = line.split('')
+export interface PetcatExclusion {
+  readonly id: string
+  readonly kind: 'petcat-divergence' | 'line-framing'
+  /** One line, citing the requirement clauses the Tokenizer follows. */
+  readonly reason: string
+  /** Rewrites `text` so the pattern no longer occurs; idempotent. */
+  readonly apply: (text: string) => string
+}
+
+/**
+ * Replaces, at each Tokenizer byte that `match` selects, the source character
+ * with `replacement`. The Tokenizer's region map is used, so only characters
+ * in the intended region are touched. Replacement characters (`!`, `;`)
+ * occur in no keyword and delimit no region, like `?` in normal text and `:`
+ * inside quotes, so every other byte and region of the line is unchanged.
+ */
+function replaceMapped(
+  text: string,
+  replacement: string,
+  // `state` is a CrunchState value, stored as a byte in `CrunchTrace.states`.
+  match: (byte: number, state: number, at: number) => boolean,
+): string {
+  const { bytes, offsets, states } = crunchWithMap(text)
+  const chars = text.split('')
   for (let i = 0; i < bytes.length; i++) {
     const at = offsets[i]!
-    if (bytes[i] === TOKEN_PRINT && chars[at] === '?') {
-      const quotesBefore = line.slice(0, at).split('"').length - 1
-      if (quotesBefore % 2 === 0) chars[at] = '!'
-    } else if (bytes[i] === COLON && states[i] === CrunchState.DataTail) {
-      // The colon that ends a DATA_Tail is labelled Normal, so this one is
-      // inside a quote within the tail.
-      chars[at] = ';'
-    }
+    if (match(bytes[i]!, states[i]!, at)) chars[at] = replacement
   }
   return chars.join('')
 }
 
-/** 1–80 MVP_Charset characters, minus the excluded petcat patterns. */
+/**
+ * The complete list of input patterns excluded from petcat parity (Req 12.7).
+ * Generated lines go through every entry, in order, and through nothing else.
+ */
+export const PETCAT_EXCLUSIONS = [
+  {
+    id: 'leading-spaces',
+    kind: 'line-framing',
+    reason:
+      'Line framing, not a divergence: petcat and the C64 ROM both discard spaces between the line number and the text, so the Tokenizer gets the framed text (Req 3.6, Req 9.1).',
+    apply: text => text.trimStart(),
+  },
+  {
+    id: 'print-question-mark',
+    kind: 'petcat-divergence',
+    reason:
+      'petcat -w2 never crunches `?` to PRINT outside Quoted_Text/DATA_Tail/REM_Tail; the ROM and Tokenizer do (Req 3.8).',
+    // A `?` crunched to PRINT becomes `!`, unless it follows an odd number of
+    // `"`: then it is in Quoted_Text whatever the Tokenizer did, so it stays
+    // and a wrong `$99` surfaces as a parity mismatch.
+    apply: text =>
+      replaceMapped(
+        text,
+        '!',
+        (byte, _state, at) =>
+          byte === TOKEN_PRINT &&
+          text[at] === '?' &&
+          (text.slice(0, at).split('"').length - 1) % 2 === 0,
+      ),
+  },
+  {
+    id: 'quoted-colon-in-data',
+    kind: 'petcat-divergence',
+    reason:
+      'petcat ends a DATA_Tail at a colon inside quotes; the ROM and Tokenizer keep the DATA_Tail open (Req 3.3).',
+    // The colon that ends a DATA_Tail is labelled Normal, so a colon labelled
+    // DataTail is inside a quote within the tail; it becomes `;`.
+    apply: text =>
+      replaceMapped(
+        text,
+        ';',
+        (byte, state) => byte === COLON && state === CrunchState.DataTail,
+      ),
+  },
+] as const satisfies readonly PetcatExclusion[]
+
+const EXCLUSION_NOTE =
+  'parity gap: PETCAT_EXCLUSIONS applied to generated lines: ' +
+  PETCAT_EXCLUSIONS.map(ex => `${ex.id} (${ex.kind})`).join(', ')
+
+/** Applies every entry of `PETCAT_EXCLUSIONS`, in order. */
+function withoutExcludedPatterns(line: string): string {
+  let text = line
+  for (const ex of PETCAT_EXCLUSIONS) text = ex.apply(text)
+  return text
+}
+
+/** 1–80 MVP_Charset characters, minus the `PETCAT_EXCLUSIONS` patterns. */
 const parityLine: fc.Arbitrary<string> = fc
   .tuple(fc.array(segment, { minLength: 1, maxLength: 30 }), finalSegment)
   .map(([segments, last]) =>
     (last === null ? segments : [...segments, last])
       .join('')
-      .slice(0, MAX_LINE_LENGTH)
-      .trimStart(),
+      .slice(0, MAX_LINE_LENGTH),
   )
   .map(withoutExcludedPatterns)
   .filter(line => line.length >= 1)
@@ -168,8 +236,65 @@ function describeLine(
     `  source text: ${line === undefined ? '(none)' : JSON.stringify(line.text)}`,
     `  Tokenizer:   ${ours === undefined ? '(none)' : hex(ours)}`,
     `  petcat:      ${theirs === undefined ? '(none)' : hex(theirs.body)}`,
+    `  (${EXCLUSION_NOTE})`,
   ].join('\n')
 }
+
+// Runs with or without petcat, so the declared parity gap is always checked.
+describe('Property 22: PETCAT_EXCLUSIONS (Req 12.7)', () => {
+  const samples: Record<string, { input: string; expected: string }> = {
+    'leading-spaces': { input: '   PRINT A', expected: 'PRINT A' },
+    'print-question-mark': {
+      input: '?"?":A?B:REM ?',
+      expected: '!"?":A!B:REM ?',
+    },
+    'quoted-colon-in-data': {
+      input: 'DATA":"END:PRINT":"',
+      expected: 'DATA";"END:PRINT":"',
+    },
+  }
+
+  it('lists two petcat divergences and one line-framing rule, each with a one-line reason citing its Req clauses', () => {
+    expect(PETCAT_EXCLUSIONS.map(ex => [ex.id, ex.kind])).toEqual([
+      ['leading-spaces', 'line-framing'],
+      ['print-question-mark', 'petcat-divergence'],
+      ['quoted-colon-in-data', 'petcat-divergence'],
+    ])
+    const clauses: Record<string, string[]> = {
+      'leading-spaces': ['Req 3.6', 'Req 9.1'],
+      'print-question-mark': ['Req 3.8'],
+      'quoted-colon-in-data': ['Req 3.3'],
+    }
+    for (const ex of PETCAT_EXCLUSIONS) {
+      expect(ex.reason.trim().length).toBeGreaterThan(0)
+      expect(ex.reason).not.toMatch(/\n/)
+      for (const clause of clauses[ex.id]!) {
+        expect(ex.reason, ex.id).toContain(clause)
+      }
+    }
+    // The framing rule is where petcat and the ROM agree, not a divergence.
+    const framing = PETCAT_EXCLUSIONS[0]
+    expect(framing.reason).toMatch(/petcat and the C64 ROM both discard/)
+  })
+
+  it('each transform removes its pattern from a representative input and is idempotent', () => {
+    for (const ex of PETCAT_EXCLUSIONS) {
+      const { input, expected } = samples[ex.id]!
+      const once = ex.apply(input)
+      expect(once, ex.id).toBe(expected)
+      expect(ex.apply(once), ex.id).toBe(once)
+    }
+  })
+
+  it('the transforms keep the regions of the rest of the line', () => {
+    // `END` after the replaced colon is still in the DATA_Tail, so it stays
+    // as letters; `PRINT` after the `!` is still crunched.
+    expect(hex(crunch(withoutExcludedPatterns(' DATA":"END')))).toBe(
+      '83 22 3b 22 45 4e 44',
+    )
+    expect(hex(crunch(withoutExcludedPatterns('A?PRINT')))).toBe('41 21 99')
+  })
+})
 
 const title =
   petcatPath === null
@@ -220,7 +345,8 @@ describe.skipIf(petcatPath === null)(title, () => {
               const i = at === -1 ? ourLinks.length : at
               throw new Error(
                 `link pointer ${i} differs: ours $${ourLinks[i]?.toString(16) ?? '(none)'}, ` +
-                  `petcat $${theirLinks[i]?.toString(16) ?? '(none)'}`,
+                  `petcat $${theirLinks[i]?.toString(16) ?? '(none)'}\n` +
+                  `  (${EXCLUSION_NOTE})`,
               )
             }
           }

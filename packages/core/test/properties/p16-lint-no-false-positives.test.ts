@@ -8,12 +8,15 @@
 // The lines come from a dedicated well-formed-line generator instead of a
 // filtered `safeLine`: assignments (optionally with LET or an array index) to
 // letter-led variable names that crunch to literal letters and digits only,
+// with an optional `$`/`%` suffix sometimes preceded by spaces (`A $=1`),
 // PRINT (or `?`) of quoted strings, balanced parenthesised expressions,
 // function calls, TAB( and SPC(, IF ... THEN, FOR ... TO ... STEP, NEXT,
 // GOTO / GOSUB, DATA tails (anywhere) and a REM tail (last statement only),
 // joined by single colons with an optional single leading or trailing colon.
 //
-// **Validates: Requirements 8.2**
+// **Validates: Requirements 8.2, 8.10**
+// - 8.10: a statement-leading variable name may have spaces between its
+//   letter/digit run and its `$`/`%` suffix (`A $=1`) and still lint clean.
 // - 8.2: when the Tokenizer accepts the text and none of the conditions in
 //   criteria 4–8 and 10 hold, the Linter returns an empty list, including the
 //   empty string, a leading or trailing colon, and parentheses, `$`, `%`,
@@ -45,14 +48,20 @@ const sp = fc.constantFrom('', ' ')
  * generator places a name, the neighbouring characters are non-letters
  * (operators, parentheses, punctuation, spaces) or an already-matched keyword,
  * so no keyword can form across the name's boundary.
+ *
+ * When a suffix is present, 0–2 spaces may separate it from the letter/digit
+ * run (`A $`, `B1  %`), which the C64 ignores (Req 8.8, 8.10). The spaces go
+ * only before the suffix, never inside the run, and a space cannot complete a
+ * keyword match, so the crunch filter's verdict is unchanged by them.
  */
 const varName: fc.Arbitrary<string> = fc
   .tuple(
     letter,
     fc.option(fc.oneof(letter, digit), { nil: '' }),
     fc.constantFrom('', '', '$', '%'),
+    fc.constantFrom('', '', '', ' ', '  '),
   )
-  .map(([a, b, suffix]) => a + b + suffix)
+  .map(([a, b, suffix, gap]) => a + b + (suffix === '' ? '' : gap + suffix))
   .filter(name => crunch(name).every(byte => byte < 0x80))
 
 /** Unsigned numeric literal: an integer or a simple decimal. */
@@ -108,15 +117,9 @@ const { expr } = fc.letrec<{ expr: string }>(tie => ({
       .tuple(fc.constantFrom(...FUNCS_1), tie('expr'))
       .map(([f, e]) => `${f}(${e})`),
     fc
-      .tuple(
-        fc.constantFrom('LEFT$', 'RIGHT$'),
-        tie('expr'),
-        tie('expr'),
-      )
+      .tuple(fc.constantFrom('LEFT$', 'RIGHT$'), tie('expr'), tie('expr'))
       .map(([f, a, b]) => `${f}(${a},${b})`),
-    fc
-      .tuple(varName, tie('expr'))
-      .map(([name, index]) => `${name}(${index})`),
+    fc.tuple(varName, tie('expr')).map(([name, index]) => `${name}(${index})`),
     tie('expr').map(e => `-${e}`),
     tie('expr').map(e => `NOT ${e}`),
   ),
@@ -248,6 +251,12 @@ const wellFormedLine: fc.Arbitrary<string> = fc
   })
 
 describe('Property 16: Lint produces no false positives on well-formed lines', () => {
+  it('the generator emits names with spaces before the type suffix', () => {
+    const names = fc.sample(varName, { numRuns: 500, seed: 16 })
+    expect(names.some(n => / [$%]$/.test(n))).toBe(true)
+    expect(names.some(n => /[A-Z0-9][$%]$/.test(n))).toBe(true)
+  })
+
   it('lint returns no issues for any well-formed line', () => {
     fc.assert(
       fc.property(wellFormedLine, line => {

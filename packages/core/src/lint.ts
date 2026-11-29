@@ -367,19 +367,20 @@ const scanTypeSuffix: TraceScanner = ({ trace, accepted }, out) => {
  * `LET` ($88) token. Leading `Normal` spaces are skipped. If the first
  * remaining byte is a `Normal` literal letter, the statement begins with a
  * variable: its name is the contiguous run of `Normal` literal letters and
- * digits plus an optional immediately following `$` or `%`. After skipping
- * `Normal` spaces, the next byte must be the `=` token ($B2) or a `Normal`
- * `(`; otherwise it is reported at that byte's offset, or at `text.length`
- * when the line ends. A statement-ending colon right after the name is such a
- * byte, so `A:B=1` is reported at 1 and `A` at 1. `SCORE=1` is reported at 2,
- * where the `OR` token follows the name `SC`. Statements starting with a
- * token or a digit (`PRINT`, `IF A THEN 100`) are not checked.
- *
- * Because the name is contiguous, `A $=1` is reported at the `$` (offset 2),
- * though Req 8.8 accepts that `$`.
+ * digits plus an optional `$` or `%` suffix, which may be separated from the
+ * run by `Normal` spaces because the C64 ignores spaces outside quotes. After
+ * skipping `Normal` spaces past the name, the next byte must be the `=` token
+ * ($B2) or a `Normal` `(`; otherwise it is reported at that byte's offset, or
+ * at `text.length` when the line ends. So `A $=1`, `A %=1` and `A $ =1` pass,
+ * consistent with {@link scanTypeSuffix}. Only a suffix may follow those
+ * spaces: `AB 1=2` is reported at the `1` (offset 3). A statement-ending colon
+ * right after the name is an offending byte, so `A:B=1` is reported at 1 and
+ * `A` at 1. `SCORE=1` is reported at 2, where the `OR` token follows the name
+ * `SC`. Statements starting with a token or a digit (`PRINT`,
+ * `IF A THEN 100`) are not checked.
  *
  * Duplicates: when the name already has a suffix and the offending byte is a
- * second `$` or `%` (`A$%=1`), {@link scanTypeSuffix} reports the same
+ * second `$` or `%` (`A$%=1`, `A $%=1`), {@link scanTypeSuffix} reports the same
  * category at the same offset, so this scanner emits nothing there. In every
  * other case the type-suffix scanner does not flag the offending byte, so
  * each condition yields exactly one issue.
@@ -411,13 +412,17 @@ const scanStatementVariable: TraceScanner = (
         ) {
           j += 1
         }
+        const skipSpaces = (): void => {
+          while (j < n && isNormal(j) && bytes[j] === SPACE_BYTE) {
+            j += 1
+          }
+        }
+        skipSpaces()
         let hasSuffix = false
         if (j < n && isNormal(j) && isSuffixByte(bytes[j] as number)) {
           hasSuffix = true
           j += 1
-        }
-        while (j < n && isNormal(j) && bytes[j] === SPACE_BYTE) {
-          j += 1
+          skipSpaces()
         }
         if (j === n) {
           out.push(
