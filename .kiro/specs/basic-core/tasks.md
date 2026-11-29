@@ -292,7 +292,7 @@ Environment: Node 24.2.0, pnpm 10.34.9, and `petcat` on PATH in `~/.local/bin`. 
     - Correct the existing "x64sc flags verified" entry: VICE 3.10 segfaults (in `log_archdep`) without `+logcolorize` when stdout is not a TTY, and a `-limitcycles` run exits with status 1
     - _Requirements: 12.8_
 
-- [-] 18. Final verification, commit and push
+- [x] 18. Final verification, commit and push
   - Ensure all tests pass, ask the user if questions arise.
   - Run `pnpm test` and `pnpm typecheck` from the root; both must exit 0, and the petcat parity test must run (not skip) on this machine
   - Run `git status --porcelain` and confirm nothing under `local/` is listed and `git check-ignore -v .kiro` prints nothing
