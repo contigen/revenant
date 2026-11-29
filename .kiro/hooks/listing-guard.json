@@ -1,0 +1,25 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Listing guard on save",
+      "description": "Fails when a saved file outside corpus/ or local/ looks like a printed type-in listing or a 6502 byte dump (see .kiro/steering/legal.md).",
+      "trigger": "PostFileSave",
+      "action": {
+        "type": "command",
+        "command": "node --disable-warning=ExperimentalWarning tools/listing-guard/src/cli.ts --hook"
+      },
+      "timeout": 30
+    },
+    {
+      "name": "Listing guard on create",
+      "description": "Same check for newly created files.",
+      "trigger": "PostFileCreate",
+      "action": {
+        "type": "command",
+        "command": "node --disable-warning=ExperimentalWarning tools/listing-guard/src/cli.ts --hook"
+      },
+      "timeout": 30
+    }
+  ]
+}

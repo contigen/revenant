@@ -1,0 +1,501 @@
+{
+  "pbtResults": {
+    "4.5 Write property test for the byte-dump threshold in `tools/listing-guard/test/properties/p02-byte-dump-threshold.test.ts`": {
+      "status": "passed",
+      "lastRunTimestamp": 1795976784138
+    },
+    "4.4 Write property test for the listing threshold in `tools/listing-guard/test/properties/p01-listing-threshold.test.ts`": {
+      "status": "passed",
+      "lastRunTimestamp": 1795976790499
+    },
+    "4.7 Write property test for exempt paths in `tools/listing-guard/test/properties/p04-exempt-paths.test.ts`": {
+      "status": "passed",
+      "lastRunTimestamp": 1795976793384
+    },
+    "4.6 Write property test for ordinary content in `tools/listing-guard/test/properties/p03-ordinary-content.test.ts`": {
+      "status": "passed",
+      "lastRunTimestamp": 1795976814240
+    }
+  },
+  "executionHistory": {
+    "1.1 Create `.kiro/steering/product.md`, `tech.md` and `structure.md`": [
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795975506122
+      },
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795975538696
+      },
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795975827983
+      }
+    ],
+    "1.2 Create `.kiro/steering/legal.md` and `testing.md`": [
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795975506356
+      },
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795975539675
+      },
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795975829291
+      }
+    ],
+    "1.3 Create `.kiro/steering/dialect-compute-c64.md`": [
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795975506710
+      },
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795975540362
+      },
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795975830174
+      }
+    ],
+    "1.4 Record the steering format verification in `docs/decisions.md`": [
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795975507122
+      },
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795975844293
+      },
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795975950241
+      }
+    ],
+    "2.1 Add the lint dependencies, the `lint` script and `eslint.config.mjs`": [
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795975507427
+      },
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795975541480
+      },
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795975830804
+      }
+    ],
+    "2.2 Make `pnpm lint` pass on the existing code": [
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795975507760
+      },
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795975844692
+      },
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795975949231
+      }
+    ],
+    "3.1 Move the Crunch_Timing_Check and run perf files one at a time": [
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795975508093
+      },
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795975542107
+      },
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795975831433
+      }
+    ],
+    "4.1 Scaffold the `tools/listing-guard` package": [
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795975508394
+      },
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795975962262
+      },
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795976110160
+      }
+    ],
+    "4.2 Implement `tools/listing-guard/src/scan.ts`": [
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795975508697
+      },
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795976122601
+      },
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795976307521
+      }
+    ],
+    "4.3 Write shared generators and scanner unit tests": [
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795975508995
+      },
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795976320014
+      },
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795976674163
+      }
+    ],
+    "4.4 Write property test for the listing threshold in `tools/listing-guard/test/properties/p01-listing-threshold.test.ts`": [
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795975509295
+      },
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795976687199
+      },
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795976903730
+      }
+    ],
+    "4.5 Write property test for the byte-dump threshold in `tools/listing-guard/test/properties/p02-byte-dump-threshold.test.ts`": [
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795975509694
+      },
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795976688055
+      },
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795976904662
+      }
+    ],
+    "4.6 Write property test for ordinary content in `tools/listing-guard/test/properties/p03-ordinary-content.test.ts`": [
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795975509991
+      },
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795976689085
+      },
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795976905935
+      }
+    ],
+    "4.7 Write property test for exempt paths in `tools/listing-guard/test/properties/p04-exempt-paths.test.ts`": [
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795975510276
+      },
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795976690057
+      },
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795976907228
+      }
+    ],
+    "4.8 Implement `tools/listing-guard/src/run.ts` and `src/cli.ts`": [
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795975510639
+      },
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795976320406
+      },
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795976673720
+      }
+    ],
+    "4.9 Write CLI unit tests in `tools/listing-guard/test/run.test.ts`": [
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795975510945
+      },
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795976690670
+      },
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795976907964
+      }
+    ],
+    "4.10 Add the `guard:listings` script and scan the repository": [
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795975511258
+      },
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795976922066
+      },
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795977024154
+      }
+    ],
+    "5. Checkpoint: lint, types, tests and guard": [
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795975511663
+      },
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795977025096
+      },
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795977042941
+      }
+    ],
+    "6.1 Create the Kiro hook `.kiro/hooks/listing-guard.json` and check it fires": [
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795975512043
+      },
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795977061400
+      },
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795977532417
+      }
+    ],
+    "6.2 Create the opt-in git hook `.githooks/pre-commit`": [
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795975512393
+      },
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795977061950
+      },
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795977533114
+      }
+    ],
+    "6.3 Create `.github/workflows/ci.yml`": [
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795975512707
+      },
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795977062467
+      },
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795977533715
+      }
+    ],
+    "7.1 Create `tools/license-report/report.mjs` and `docs/licenses.md`": [
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795975513012
+      },
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795977063029
+      },
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795977534645
+      }
+    ],
+    "7.2 Create `docs/kiro-log.md` with the back-filled `basic-core` entries": [
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795975513315
+      },
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795977063447
+      },
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795977535052
+      }
+    ],
+    "7.3 Add the remaining entries to `docs/decisions.md`": [
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795975513727
+      },
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795977546397
+      },
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795977784103
+      }
+    ],
+    "8. Append the first `project-foundation` entry to `docs/kiro-log.md`": [
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795975514025
+      },
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795977796825
+      },
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795977986231
+      }
+    ],
+    "9. Final verification, commit and push": [
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795975514327
+      },
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795977998528
+      }
+    ],
+    "3. Isolate the crunch timing check in the perf project": [
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795975831770
+      }
+    ],
+    "2. Add workspace linting": [
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795975949661
+      }
+    ],
+    "1. Write the steering files and record the verified format": [
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795975950580
+      }
+    ],
+    "4. Build the listing guard": [
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795977024594
+      }
+    ],
+    "6. Wire the listing guard into Kiro, git and CI": [
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795977534215
+      }
+    ],
+    "7. Write the licence inventory, the Kiro log and the remaining decisions": [
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795977784500
+      }
+    ]
+  }
+}

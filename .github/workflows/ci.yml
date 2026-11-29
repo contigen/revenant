@@ -1,0 +1,44 @@
+name: CI
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6 # no `version`: reads packageManager
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm test # petcat / x64sc / oracle tests skip here
+      - run: pnpm guard:listings
+      # --- App builds: later specs add `pnpm --filter <app> build` steps here ---
+
+  kiro-review:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    env:
+      KIRO_API_KEY: ${{ secrets.KIRO_API_KEY }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Skip when no Kiro API key
+        if: env.KIRO_API_KEY == ''
+        run: echo "KIRO_API_KEY not configured; skipping Kiro review"
+      - name: Install Kiro CLI
+        if: env.KIRO_API_KEY != ''
+        run: curl -fsSL https://cli.kiro.dev/install | bash
+      - name: Kiro headless review (read-only)
+        if: env.KIRO_API_KEY != ''
+        run: >
+          kiro-cli chat --v3 --no-interactive --trust-tools=read_file,grep_search
+          "Review the changes in this pull request against .kiro/steering/legal.md and .kiro/steering/testing.md. Report rule violations with file and line. Do not modify files."

@@ -1,0 +1,3 @@
+#!/bin/sh
+# Opt in once: git config core.hooksPath .githooks
+exec node --disable-warning=ExperimentalWarning tools/listing-guard/src/cli.ts --staged

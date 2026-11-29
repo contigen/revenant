@@ -152,19 +152,3 @@ describe('escapeHandler does not affect MVP_Charset input (Req 5.6)', () => {
     },
   )
 })
-
-describe('crunch performance smoke check', () => {
-  it('crunches 10,000 80-character lines in well under a second', () => {
-    const line =
-      '10 FORI=1TO10:PRINT"HELLO WORLD";I:NEXTI:DATA1,2,3:REM DONE?:GOTO10    AB'.padEnd(
-        80,
-        'X',
-      )
-    expect(line).toHaveLength(80)
-    const start = performance.now()
-    for (let k = 0; k < 10_000; k++) {
-      crunch(line)
-    }
-    expect(performance.now() - start).toBeLessThan(500)
-  })
-})

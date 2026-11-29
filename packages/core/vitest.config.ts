@@ -22,6 +22,8 @@ export default defineConfig({
           name: 'perf',
           include: ['test/perf/**/*.test.ts'],
           sequence: { groupOrder: 1 },
+          // Perf files must not time each other: run them one at a time.
+          fileParallelism: false,
         },
       },
     ],

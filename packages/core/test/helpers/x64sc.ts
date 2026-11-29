@@ -243,7 +243,11 @@ class MonitorClient {
   }
 
   /** Read `start`–`end` with `m` and return the bytes. */
-  async memory(start: number, end: number, deadline: number): Promise<Uint8Array> {
+  async memory(
+    start: number,
+    end: number,
+    deadline: number,
+  ): Promise<Uint8Array> {
     const hex = (n: number) => n.toString(16).padStart(4, '0')
     this.send(`m ${hex(start)} ${hex(end)}`)
     for (;;) {
@@ -343,10 +347,24 @@ export async function runX64scSession(
     const roms = [...log.matchAll(/Loading `[^`']*\/C64\/([^`']+)'/g)].map(
       m => m[1] ?? '',
     )
-    return { viceVersion, roms, keybuf, txttab, vartab, image, screen, listOutput }
+    return {
+      viceVersion,
+      roms,
+      keybuf,
+      txttab,
+      vartab,
+      image,
+      screen,
+      listOutput,
+    }
   } catch (error) {
     const detail = error instanceof Error ? error.message : String(error)
-    throw new Error(`x64sc session failed: ${detail}\n--- x64sc output ---\n${log}`)
+    throw new Error(
+      `x64sc session failed: ${detail}\n--- x64sc output ---\n${log}`,
+      {
+        cause: error,
+      },
+    )
   } finally {
     clearTimeout(killer)
     monitor?.close()
