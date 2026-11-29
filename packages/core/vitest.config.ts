@@ -1,9 +1,29 @@
-import { defineConfig } from 'vitest/config';
-
+import { defineConfig } from 'vitest/config'
 export default defineConfig({
   test: {
-    include: ['test/**/*.test.ts'],
     environment: 'node',
     watch: false,
+    // The perf test (Req 8.12) times single-threaded lint calls, so it runs
+    // in a later group, after every other test file has finished, instead of
+    // competing for CPU with the parallel property-test workers. `include`
+    // lives in each project because `extends: true` merges arrays.
+    projects: [
+      {
+        extends: true,
+        test: {
+          name: 'unit',
+          include: ['test/**/*.test.ts'],
+          exclude: ['test/perf/**'],
+        },
+      },
+      {
+        extends: true,
+        test: {
+          name: 'perf',
+          include: ['test/perf/**/*.test.ts'],
+          sequence: { groupOrder: 1 },
+        },
+      },
+    ],
   },
-});
+})
