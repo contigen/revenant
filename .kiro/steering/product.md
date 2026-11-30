@@ -42,7 +42,7 @@ Haunted-CRT look: phosphor green and amber on near-black, scanlines, a séance p
 
 ## Honest limits
 
-- Only dialects with a plugin are supported. The first is the COMPUTE!'s Gazette C64 checksum from February 1986; any other magazine or machine needs its own plugin.
+- Only dialects with a plugin are supported. The first is the COMPUTE! C64 checksum from March 1986 (issue 70); any other magazine or machine needs its own plugin.
 - Poor photos (blur, glare, curved pages, low resolution) defeat OCR, and no checksum fixes text that was never read.
 - A checksum code detects an error in a line but does not guarantee a unique repair. A one-byte code matches about 1 in 256 wrong candidates by chance. Lint and the boot test are what turn a checksum match into trust.
 - Users bring their own magazine. Revenant ships no magazine pages, listings or scans other than the project's own.

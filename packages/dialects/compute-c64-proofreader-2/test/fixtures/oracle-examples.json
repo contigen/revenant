@@ -1,0 +1,36 @@
+{
+  "provenance": {
+    "what": "Proofreader codes recorded from the oracle for lines written by the Revenant project. No line comes from a magazine listing.",
+    "date": "2026-11-29",
+    "emulator": "x64sc, VICE 3.10 (headless build), stock VICE ROMs kernal-901227-03.bin, basic-901226-01.bin, chargen-901225-01.bin",
+    "harness": "tools/oracle OracleSession: CLR, then '<lineNo> <text>' and RETURN, code read from screen RAM row 0 columns 0-1",
+    "runs": 3,
+    "stable": "all 3 sessions (fresh emulator each) gave the same code for every line",
+    "script": "private study script under local/ (git-ignored, not committed); see docs/decisions.md entry 'Proofreader algorithm study'",
+    "typed": "the oracle typed exactly '<lineNo> <text>' (just '<lineNo>' when text is empty)"
+  },
+  "examples": [
+    { "lineNo": 10, "text": "PRINT\"HI\"", "code": "JF" },
+    { "lineNo": 10, "text": "PRINT \"HI\"", "code": "JF" },
+    { "lineNo": 10, "text": "?\"HI\"", "code": "KS" },
+    { "lineNo": 30, "text": "", "code": "BP" },
+    { "lineNo": 0, "text": "REM REVENANT", "code": "ED" },
+    { "lineNo": 63999, "text": "END", "code": "EC" },
+    { "lineNo": 255, "text": "GOTO 255", "code": "XJ" },
+    { "lineNo": 256, "text": "GOTO 256", "code": "BJ" },
+    { "lineNo": 20, "text": "PRINT \"A B\"", "code": "DG" },
+    { "lineNo": 20, "text": "PRINT \"A  B\"", "code": "FC" },
+    { "lineNo": 20, "text": "PRINT \"A B", "code": "FR" },
+    { "lineNo": 100, "text": "FOR I=1 TO 10:NEXT I", "code": "CG" },
+    { "lineNo": 100, "text": "FORI=1TO10:NEXTI", "code": "CG" },
+    { "lineNo": 120, "text": "IF X>5 THEN PRINT \"BOO!\"", "code": "XE" },
+    { "lineNo": 130, "text": "DATA 1,2,3,GHOST", "code": "FK" },
+    { "lineNo": 140, "text": "POKE 53280,0:POKE 53281,0", "code": "PQ" },
+    { "lineNo": 150, "text": "A$=\"SEANCE\":B$=\"PLANCHETTE\"", "code": "RE" },
+    { "lineNo": 160, "text": "REM \"  SPACES  INSIDE  \"", "code": "CG" },
+    { "lineNo": 170, "text": "PRINT \"AB\"", "code": "GE" },
+    { "lineNo": 170, "text": "PRINT \"BA\"", "code": "HE" },
+    { "lineNo": 40000, "text": "X=X+1", "code": "EF" },
+    { "lineNo": 9000, "text": "REM ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ", "code": "MA" }
+  ]
+}

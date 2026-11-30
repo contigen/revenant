@@ -1,0 +1,446 @@
+{
+  "pbtResults": {
+    "9.1 Write the space-rule property": {
+      "status": "passed",
+      "lastRunTimestamp": 1795989385618
+    },
+    "9.2 Write the transposition property": {
+      "status": "passed",
+      "lastRunTimestamp": 1796031229635
+    },
+    "10.1 Write the oracle-agreement property test": {
+      "status": "passed",
+      "lastRunTimestamp": 1796031540949
+    },
+    "8.2 Write the code-shape property": {
+      "status": "passed",
+      "lastRunTimestamp": 1796031724605
+    },
+    "8.3 Write the listing round-trip property": {
+      "status": "passed",
+      "lastRunTimestamp": 1796031732236
+    },
+    "8.5 Write the determinism/purity property": {
+      "status": "passed",
+      "lastRunTimestamp": 1796031737188
+    },
+    "8.4 Write the tokenize-equals-crunch property": {
+      "status": "passed",
+      "lastRunTimestamp": 1796031749942
+    }
+  },
+  "executionHistory": {
+    "1.1 Create the package skeleton": [
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795978174880
+      },
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795978223037
+      },
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795978401881
+      }
+    ],
+    "1.2 Create the confusion-sets data file": [
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795978175125
+      },
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795978564399
+      },
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795981180716
+      }
+    ],
+    "2.1 Create the package skeleton": [
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795978175451
+      },
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795978223589
+      },
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795978552638
+      }
+    ],
+    "2.2 Vendor a trimmed x64sc driver": [
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795978175872
+      },
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795978564937
+      },
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795981181810
+      }
+    ],
+    "3. Obtain and install the Proofreader (agent task)": [
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795978176170
+      },
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795981195379
+      },
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795981520441
+      }
+    ],
+    "4. Stop-rule gate #1 — Proofreader obtainable": [
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795978176509
+      },
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795981535487
+      },
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795981546595
+      }
+    ],
+    "5.1 Implement `oracleAvailable()` and `runOracle(lines)`": [
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795978176823
+      },
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795981560389
+      },
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795982697897
+      }
+    ],
+    "6. Clean-room algorithm study (agent task)": [
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795978177121
+      },
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795982698928
+      },
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795986903352
+      }
+    ],
+    "7.1 Implement `checksum.ts`": [
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795978177426
+      },
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795986904004
+      },
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795988800390
+      }
+    ],
+    "7.2 Wire the dialect plugin and the barrel": [
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795978177787
+      },
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795988801055
+      },
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795989058872
+      }
+    ],
+    "8.1 Implement the conformance suite": [
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795978178124
+      },
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795989095616
+      },
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796031644774
+      }
+    ],
+    "8.2 Write the code-shape property": [
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795978178428
+      },
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796031655978
+      },
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796031804105
+      }
+    ],
+    "8.3 Write the listing round-trip property": [
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795978178741
+      },
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796031656621
+      },
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796031805091
+      }
+    ],
+    "8.4 Write the tokenize-equals-crunch property": [
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795978179072
+      },
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796031658086
+      },
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796031806153
+      }
+    ],
+    "8.5 Write the determinism/purity property": [
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795978179377
+      },
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796031658768
+      },
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796031806584
+      }
+    ],
+    "9.1 Write the space-rule property": [
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795978179688
+      },
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795989096519
+      },
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796031272636
+      }
+    ],
+    "9.2 Write the transposition property": [
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795978180010
+      },
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795989097245
+      },
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796031273337
+      }
+    ],
+    "10.1 Write the oracle-agreement property test": [
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795978180432
+      },
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795989097857
+      },
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796031645469
+      }
+    ],
+    "11. Stop-rule gate #2 — checksum agrees with the oracle": [
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795978180741
+      },
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796031816140
+      },
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796031824120
+      }
+    ],
+    "12. Checkpoint: dialect, oracle and properties": [
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795978181059
+      },
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796031832553
+      }
+    ],
+    "13. Add the save hook": [
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795978181377
+      }
+    ],
+    "14. Verify legal and provenance hygiene": [
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795978181677
+      }
+    ],
+    "15. Append the evidence-log entry and confirm workspace wiring": [
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795978181991
+      }
+    ],
+    "16. Final verification, commit and push": [
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795978182376
+      }
+    ],
+    "1. Scaffold the `@revenant/dialects` package": [
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795981181246
+      }
+    ],
+    "2. Scaffold the `@revenant/oracle` harness package": [
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795981182185
+      }
+    ],
+    "5. Implement the oracle harness": [
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795982698317
+      }
+    ],
+    "7. Implement the checksum and the dialect plugin": [
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1795989059229
+      }
+    ],
+    "9. Write the space-rule and transposition properties": [
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796031273816
+      }
+    ],
+    "10. Write the oracle-agreement property": [
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796031645982
+      }
+    ],
+    "8. Build the generic conformance suite and its property tests": [
+      {
+        "executionId": "aebd50e1-b2ce-4177-90f2-b7d9c04aa36d",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796031807043
+      }
+    ]
+  }
+}

@@ -2,7 +2,7 @@
 
 ## Overview
 
-`checksum-engine` delivers the first concrete BASIC dialect for Revenant, `compute-c64-proofreader-2`, which reproduces the two-letter checksum that COMPUTE!'s "The New Automatic Proofreader for Commodore" (COMPUTE!'s Gazette, February 1986) prints beside each C64 program line. The dialect implements the `DialectPlugin` interface from `@revenant/core` and is the piece the later OCR and repair-loop specs use to decide whether a recovered line is correct.
+`checksum-engine` delivers the first concrete BASIC dialect for Revenant, `compute-c64-proofreader-2`, which reproduces the two-letter checksum that COMPUTE!'s "The New Automatic Proofreader for Commodore" (COMPUTE! issue 70, March 1986, page 91) prints beside each C64 program line. The dialect implements the `DialectPlugin` interface from `@revenant/core` and is the piece the later OCR and repair-loop specs use to decide whether a recovered line is correct.
 
 The work spans three deliverables plus their verification:
 
@@ -114,7 +114,7 @@ export const CODE_LENGTH = 2
 export class ChecksumInputError extends Error {
   readonly kind: 'line-number-range' | 'charset'
   readonly lineNo?: number
-  readonly offset?: number   // 0-based offset of first offending char (charset)
+  readonly offset?: number // 0-based offset of first offending char (charset)
   readonly codePoint?: number
 }
 
@@ -134,7 +134,7 @@ export class ChecksumInputError extends Error {
 export function checksum(lineNo: number, text: string): string
 ```
 
-Note on tokenization: the article says the routine runs *before* CRUNCH, so the checksum is over the typed characters, not token bytes. The implementation therefore scans `text` directly and does not call `crunch`; the `?`/`PRINT` distinction (Req 3.7) falls out because `?` and `PRINT` are literally different typed text. The Algorithm_Study confirms whether any quote-state tracking is needed to apply the space rule (Req 3.4/3.5) and records it.
+Note on tokenization: the article says the routine runs _before_ CRUNCH, so the checksum is over the typed characters, not token bytes. The implementation therefore scans `text` directly and does not call `crunch`; the `?`/`PRINT` distinction (Req 3.7) falls out because `?` and `PRINT` are literally different typed text. The Algorithm_Study confirms whether any quote-state tracking is needed to apply the space rule (Req 3.4/3.5) and records it.
 
 ### packages/dialects/compute-c64-proofreader-2/confusion-sets.ts
 
@@ -157,7 +157,12 @@ export const CONFUSION_SETS: Record<string, string[]> = {
 ### packages/dialects/compute-c64-proofreader-2/index.ts
 
 ```ts
-import { crunch, parseListingLine, type DialectPlugin, type ListingLine } from '@revenant/core'
+import {
+  crunch,
+  parseListingLine,
+  type DialectPlugin,
+  type ListingLine,
+} from '@revenant/core'
 import { CODE_ALPHABET, CODE_LENGTH, checksum } from './checksum'
 import { CONFUSION_SETS } from './confusion-sets'
 
@@ -180,8 +185,15 @@ Re-exports `computeC64Proofreader2` (and, as more dialects are added, each diale
 ### tools/oracle/src/oracle.ts
 
 ```ts
-export interface OracleLine { readonly lineNo: number; readonly text: string }
-export interface OracleResult { readonly lineNo: number; readonly text: string; readonly code: string }
+export interface OracleLine {
+  readonly lineNo: number
+  readonly text: string
+}
+export interface OracleResult {
+  readonly lineNo: number
+  readonly text: string
+  readonly code: string
+}
 
 /** True when x64sc is on PATH and local/proofreader.bas exists (Req 8.6). */
 export function oracleAvailable(): boolean
@@ -193,7 +205,9 @@ export function oracleAvailable(): boolean
  * guaranteed emulator termination (Req 8.5). Throws (not hangs) on failure;
  * callers skip when `oracleAvailable()` is false.
  */
-export async function runOracle(lines: readonly OracleLine[]): Promise<OracleResult[]>
+export async function runOracle(
+  lines: readonly OracleLine[],
+): Promise<OracleResult[]>
 ```
 
 The Proofreader prints its code in reverse video at the top-left of the screen; the harness reads the two screen-code cells there and decodes them with the screen-code table already in the vendored driver. The exact cells and the "code has refreshed for this line" synchronisation are VERIFY items recorded in `docs/decisions.md`.
@@ -207,7 +221,10 @@ A trimmed copy of the core harness: `findX64sc()`, `toKeybuf()`, `screenCodeToTe
 ```ts
 import type { DialectPlugin } from '@revenant/core'
 /** Generic suite every DialectPlugin must pass for its own checksum (Req 9.5). */
-export function runConformanceSuite(plugin: DialectPlugin, codeLength: number): void
+export function runConformanceSuite(
+  plugin: DialectPlugin,
+  codeLength: number,
+): void
 ```
 
 ## Data Models
@@ -314,7 +331,7 @@ Properties 4–7 run through the generic `runConformanceSuite(plugin, codeLength
 
 The study disassembles the installed routine from emulator memory (monitor `d`/`m` reads of the 167-byte routine the loader pokes in) and resolves each Unknown_Fact against observed codes, recording hypotheses and outcomes in `docs/algorithm.md` and `docs/decisions.md`:
 
-- (a) **Line-number digits as text** — hypothesis: the digits are *not* re-scanned as text (the line number only seeds the total). Test: compare codes for the same text at line numbers whose low/high bytes differ, and for texts that do or do not repeat the digits.
+- (a) **Line-number digits as text** — hypothesis: the digits are _not_ re-scanned as text (the line number only seeds the total). Test: compare codes for the same text at line numbers whose low/high bytes differ, and for texts that do or do not repeat the digits.
 - (b) **Position base and skipped spaces** — hypotheses: position is 1-based and counts only non-ignored characters (spaces outside quotes do not advance it). Test: compare codes for texts differing only by outside-quote spacing (must be equal, Property 2) and by a single transposition (position-sensitive, Property 3).
 - (c) **Overflow/modulus** — hypothesis: a plain 16-bit running total with wraparound. Test: long high-value texts whose products exceed 16 bits.
 - (d) **Byte→letters mapping and alphabet** — hypothesis: the XORed byte splits into two 4-bit nibbles, each mapped to a letter (yielding a 16-letter Code_Alphabet); the exact base letter is read from the disassembly's output routine. Test: enumerate codes across many inputs and confirm the observed alphabet and the nibble split; set `CODE_ALPHABET` from the confirmed set.

@@ -13,17 +13,17 @@ revenant/
 │   └── typesetter/            (planned)  App B: program + dialect → printable listing with checksums
 ├── packages/
 │   ├── core/                  (exists)   @revenant/core: types, tokenizer, detokenizer, PRG, listing, lint
-│   ├── dialects/              (planned)  @revenant/dialects: one folder per checksum dialect
+│   ├── dialects/              (exists)   @revenant/dialects: one folder per checksum dialect
 │   ├── ocr/                   (planned)  OCR adapters: tesseract.js, BYO-key vision, cache
 │   ├── emulator-bridge/       (planned)  browser WASM emulator and headless VICE behind one API
 │   └── emulator-mcp/          (planned)  MCP server over the emulator bridge
 ├── tools/
-│   ├── oracle/                (planned)  checks dialect code against the private local/proofreader.bas
+│   ├── oracle/                (exists)   checks dialect code against the private local/proofreader.bas
 │   ├── listing-guard/         (exists)   flags listing-shaped and byte-dump content outside corpus/ and local/
 │   └── license-report/        (exists)   prints the dev-dependency licence table for docs/licenses.md
 ├── corpus/                    (planned)  the project's own listing only (corpus/game.bas)
 ├── local/                     (planned)  git-ignored private files; never committed
-├── docs/                      (exists)   decisions.md, kiro-log.md, licenses.md (exist); algorithm.md (later)
+├── docs/                      (exists)   decisions.md, kiro-log.md, licenses.md, algorithm.md
 ├── crew/                      (planned)  Kiro Crew setup
 ├── .github/workflows/ci.yml   (exists)   lint, typecheck, test, listing guard; advisory Kiro review
 ├── .githooks/pre-commit       (exists)   opt-in listing guard on staged files
