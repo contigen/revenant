@@ -130,27 +130,27 @@ Environment (from `docs/decisions.md`): `x64sc` and `petcat` are in `~/.local/bi
   - Proceed only when the oracle-agreement property passes (or is cleanly skipped because the emulator is absent, with agreement confirmed on a machine that has it)
   - _Requirements: 11.2, 11.3, 11.4, 9.1_
 
-- [-] 12. Checkpoint: dialect, oracle and properties
+- [x] 12. Checkpoint: dialect, oracle and properties
   - Ensure all tests pass, ask the user if questions arise.
   - Run `pnpm test` and `pnpm typecheck` from the root; both must exit 0, with oracle-dependent tests skipping cleanly when the emulator or loader is absent
   - Commit with `git add packages/dialects tools/oracle docs/decisions.md docs/algorithm.md .kiro/steering .kiro/specs/checksum-engine` and message `feat(dialects): compute-c64-proofreader-2 checksum, oracle harness and property tests`
 
-- [~] 13. Add the save hook
+- [x] 13. Add the save hook
   - Create `.kiro/hooks/checksum-oracle.json` in the v1 schema: a file-save trigger (`PostFileSave`), a `matcher` regex matching saved files under `packages/dialects/` whose name begins with `checksum`, and a command action that runs the oracle-agreement, space-rule and transposition tests (a Vitest invocation filtered to `p01`, `p02`, `p03`); choose the command so the oracle-agreement test skips when the emulator or loader is absent rather than failing
   - VERIFY the trigger name and matcher against the installed Kiro hooks schema
   - _Requirements: 10.1, 10.2, 10.3, 10.4_
 
-- [~] 14. Verify legal and provenance hygiene
+- [x] 14. Verify legal and provenance hygiene
   - Run `git check-ignore -v local/proofreader.bas` (must report it ignored), `git status --porcelain` (nothing under `local/`), and a `git log --all` name scan confirming no local-only artifact is tracked
   - Confirm `docs/algorithm.md`, the steering file, the confusion-sets data file, and all tests contain only Revenant's own words and generated BASIC, with no pasted listing text
   - _Requirements: 12.1, 12.2, 12.3, 12.4, 12.5_
 
-- [~] 15. Append the evidence-log entry and confirm workspace wiring
+- [x] 15. Append the evidence-log entry and confirm workspace wiring
   - Append an entry to `docs/kiro-log.md` using the template `## <date> — <phase/task>` with the bullets Kiro feature used / What I asked / What Kiro produced / What went wrong or surprised me / Evidence, written from real results only
   - Confirm `pnpm test` and `pnpm typecheck` from the root include `@revenant/dialects` and `@revenant/oracle`
   - _Requirements: 13.1, 13.2, 13.4_
 
-- [~] 16. Final verification, commit and push
+- [-] 16. Final verification, commit and push
   - Ensure all tests pass, ask the user if questions arise.
   - Run `pnpm test` and `pnpm typecheck` from the root; both must exit 0
   - Re-run the legal checks of task 14 and confirm nothing under `local/` is staged

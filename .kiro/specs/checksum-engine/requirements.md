@@ -76,7 +76,7 @@ A hard stop rule governs the whole feature: if the Proofreader cannot be obtaine
 #### Acceptance Criteria
 
 1. THE Checksum_Function SHALL compute the Proofreader_Code from the line as typed, before the line is tokenized, so that it operates on the typed source characters and not on token bytes (Known_Fact: the Proofreader wedges into CRUNCH and runs before tokenization).
-2. THE Checksum_Function SHALL seed a two-byte running total from the current line number's low byte and high byte before scanning any text (Known_Fact: the checksum is initialised to the low-byte and high-byte values of the line number).
+2. THE Checksum_Function SHALL seed a two-byte running total from the current line number's low byte and high byte before scanning any text (Known_Fact: the running total starts from the line number's two bytes).
 3. WHILE scanning the typed text, THE Checksum_Function SHALL, for each counted character, multiply the character's value by its position and add the product to the two-byte running total (Known_Fact: each character's value is multiplied by its position and accumulated).
 4. WHILE scanning the typed text outside quotation marks, THE Checksum_Function SHALL ignore space characters, so that adding or removing spaces outside quotation marks does not change the Proofreader_Code (Known_Fact: spaces outside quotes are ignored).
 5. WHILE scanning the typed text inside quotation marks, THE Checksum_Function SHALL count space characters, so that changing spaces inside quotation marks can change the Proofreader_Code (Known_Fact: spaces inside quotes are significant).

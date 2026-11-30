@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Checksum oracle tests on save",
+      "description": "When a file under packages/dialects/ whose name starts with 'checksum' is saved, runs the oracle-agreement (P1), space-rule (P2) and transposition (P3) property tests. P1 skips when x64sc or local/proofreader.bas is absent (checksum-engine Requirement 10).",
+      "trigger": "PostFileSave",
+      "matcher": "(^|/)packages/dialects/(.+/)?checksum[^/]*$",
+      "action": {
+        "type": "command",
+        "command": "PATH=\"$HOME/.local/bin:$PATH\" pnpm --filter @revenant/dialects exec vitest run compute-c64-proofreader-2/test/properties/p01 compute-c64-proofreader-2/test/properties/p02 compute-c64-proofreader-2/test/properties/p03"
+      },
+      "timeout": 180
+    }
+  ]
+}
