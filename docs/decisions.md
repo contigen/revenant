@@ -238,3 +238,12 @@ Each entry: date, decision, reason, evidence.
 - **Listing guard:** `node --disable-warning=ExperimentalWarning tools/listing-guard/src/cli.ts --hook` with the payload `{"tool_input":{"path":".kiro/hooks/checksum-oracle.json"}}` printed `listing-guard: ok, scanned 1 file(s)` and exited 0.
 - **Not observed:** the hook was created mid-session by a spec task sub-agent, and the docs say hooks activate when a session starts, so it was not seen firing. No dialect source was saved to try it. Whether it fires in the IDE on a save of `packages/dialects/compute-c64-proofreader-2/checksum.ts`, and whether the IDE's path form matches the regex, needs a human to confirm in a new session (look for the hook in the Agent Hooks panel and its run in the Kiro output panel).
 - **Evidence:** `.kiro/hooks/checksum-oracle.json`; the URLs and read date above; the commands above, run on 2026-11-30.
+
+## 2026-12-02: corpus truth codes agree with the oracle (typesetter-corpus Requirement 13.4-13.6)
+
+- **Decision:** `packages/typesetter/test/corpus.oracle.test.ts` types every line of `corpus/truth.json` into the genuine Proofreader in one `runOracle` call (`linesPerSession` = the line count, so one emulator session) and asserts that each Oracle_Code equals the truth `code`. It reports every mismatch with line number, text, expected (truth) and actual (oracle) code. `@revenant/oracle` is a `workspace:*` dev dependency of `@revenant/typesetter`.
+- **Result (2026-12-02, date from `date +%F`):** 32 lines checked, 32 agreed. The test printed `oracle corpus: 32 of 32 lines agree with the oracle (6046 ms)`; Vitest reported `Tests 1 passed (1)`, duration 6.52 s.
+- **Command:** from `packages/typesetter`, `PATH="$HOME/.local/bin:$PATH" pnpm exec vitest run test/corpus.oracle.test.ts --reporter=verbose`.
+- **Emulator:** `x64sc` VICE 3.10 at `~/.local/bin/x64sc`, the same binary and stock VICE ROMs as the 2026-11-29 agreement runs. `x64sc --version` exits with `argv[0] is NULL, giving up` on this machine, so the version was read with `strings ~/.local/bin/x64sc`, which shows the version string `3.10`.
+- **Skip check:** the same command with `~/.local/bin` removed from `PATH` (`command -v x64sc` found nothing) reported `Tests 1 skipped (1)` with the title `oracle corpus: truth codes equal the Proofreader's (skipped: x64sc not found on PATH)` (Requirement 13.5).
+- **Hygiene:** `pgrep -l x64sc` found no emulator after the run. The typed lines are the project's own `corpus/game.bas` lines, read from `corpus/truth.json`.

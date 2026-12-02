@@ -448,7 +448,7 @@ Tooling: Vitest (non-watch) and `fast-check` in every new package; `pdfjs-dist` 
 
 **Corpus tests** (`packages/typesetter/test` for the content and freshness checks; `packages/core/test` for petcat parity, assumption T9):
 
-- Content (Req 12): read `corpus/game.bas`; assert `parseProgram` succeeds, every line `lintOk`, every Typed*Line ≤ 79, every line Listing_Canonical, the required constructs present (title `PRINT`, `FOR`/`NEXT`, `IF`/`THEN`, `GOSUB`/`RETURN`, a quoted string with interior spaces, ≥ 3 `DATA` lines of 8–10 numbers), the digit-frequency rule for `0`/`1`/`5`/`8`, and none of `\ ^ * [ ]`.
+- Content (Req 12): read `corpus/game.bas`; assert `parseProgram` succeeds, every line `lintOk`, every Typed_Line ≤ 79, every line Listing_Canonical, the required constructs present (title `PRINT`, `FOR`/`NEXT`, `IF`/`THEN`, `GOSUB`/`RETURN`, a quoted string with interior spaces, ≥ 3 `DATA` lines of 8–10 numbers), the digit-frequency rule for `0`/`1`/`5`/`8`, and none of `\ ^ _ [ ]`.
 - Checksum and freshness (Req 13.2, 13.3): assert every `corpus/truth.json` code equals `computeC64Proofreader2.checksum`, the truth lines equal the parsed program, and regenerating HTML/PDF/truth in memory is byte-identical to the committed files.
 - petcat parity (Req 13.7, T9): `describe.skipIf(findPetcat() === null)`; assert `assemblePrg` of the crunched corpus lines equals petcat's PRG for the corpus in petcat case, reusing `packages/core/test/helpers/petcat.ts`.
 

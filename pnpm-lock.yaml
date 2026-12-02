@@ -46,6 +46,9 @@ importers:
         specifier: workspace:*
         version: link:../../packages/typesetter
     devDependencies:
+      '@revenant/core':
+        specifier: workspace:*
+        version: link:../../packages/core
       '@revenant/oracle':
         specifier: workspace:*
         version: link:../../tools/oracle
@@ -111,6 +114,9 @@ importers:
         specifier: ^1.17.1
         version: 1.17.1
     devDependencies:
+      '@revenant/oracle':
+        specifier: workspace:*
+        version: link:../../tools/oracle
       '@types/node':
         specifier: ^24.19.4
         version: 24.19.4

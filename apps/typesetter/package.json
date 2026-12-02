@@ -15,6 +15,7 @@
     "@revenant/typesetter": "workspace:*"
   },
   "devDependencies": {
+    "@revenant/core": "workspace:*",
     "@revenant/oracle": "workspace:*",
     "@types/node": "^24.19.4",
     "fast-check": "^4.11.0",

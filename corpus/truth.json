@@ -1,0 +1,238 @@
+{
+  "schemaVersion": 1,
+  "program": "SEANCE - A REVENANT TYPE-IN",
+  "dialect": "compute-c64-proofreader-2",
+  "lines": [
+    {
+      "lineNo": 10,
+      "text": "REM SEANCE: A GHOST HUNT FOR KIROWEEN 2026",
+      "code": "RF",
+      "page": 1,
+      "row": 1
+    },
+    {
+      "lineNo": 20,
+      "text": "X=RND(-TI):FOR I=0 TO 7:READ C(I):NEXT I",
+      "code": "HA",
+      "page": 1,
+      "row": 2
+    },
+    {
+      "lineNo": 30,
+      "text": "GOSUB 280",
+      "code": "JK",
+      "page": 1,
+      "row": 3
+    },
+    {
+      "lineNo": 40,
+      "text": "PRINT \"A GHOST DRIFTS THROUGH THE PARLOUR...\"",
+      "code": "EC",
+      "page": 1,
+      "row": 4
+    },
+    {
+      "lineNo": 50,
+      "text": "FOR I=1 TO 20:READ X:PRINT TAB(X+X);\"(OO)\"",
+      "code": "FA",
+      "page": 1,
+      "row": 5
+    },
+    {
+      "lineNo": 60,
+      "text": "FOR D=1 TO 80:NEXT D,I",
+      "code": "ED",
+      "page": 1,
+      "row": 6
+    },
+    {
+      "lineNo": 70,
+      "text": "PRINT \"IT HIDES BEHIND A CANDLE.\";",
+      "code": "HP",
+      "page": 1,
+      "row": 7
+    },
+    {
+      "lineNo": 80,
+      "text": "FOR D=1 TO 900:NEXT D",
+      "code": "BF",
+      "page": 1,
+      "row": 8
+    },
+    {
+      "lineNo": 90,
+      "text": "GOSUB 280:G=INT(RND(1)/.125)+1",
+      "code": "SP",
+      "page": 1,
+      "row": 9
+    },
+    {
+      "lineNo": 100,
+      "text": "PRINT \"EIGHT CANDLES BURN. THE GHOST HIDES\"",
+      "code": "QM",
+      "page": 1,
+      "row": 10
+    },
+    {
+      "lineNo": 110,
+      "text": "PRINT \"BEHIND ONE. COLD AIR MEANS IT IS NEAR.\"",
+      "code": "MD",
+      "page": 1,
+      "row": 11
+    },
+    {
+      "lineNo": 120,
+      "text": "PRINT \"YOU HAVE FOUR TRIES.\":PRINT",
+      "code": "FQ",
+      "page": 1,
+      "row": 12
+    },
+    {
+      "lineNo": 130,
+      "text": "PRINT \" I I I I I I I I\":PRINT \" 1 2 3 4 5 6 7 8\":PRINT",
+      "code": "RP",
+      "page": 1,
+      "row": 13
+    },
+    {
+      "lineNo": 140,
+      "text": "FOR T=1 TO 4",
+      "code": "PF",
+      "page": 1,
+      "row": 14
+    },
+    {
+      "lineNo": 150,
+      "text": "A$=\"\":INPUT \"WHICH CANDLE (1-8)\";A$:P=VAL(A$)",
+      "code": "RC",
+      "page": 1,
+      "row": 15
+    },
+    {
+      "lineNo": 160,
+      "text": "IF P<1 OR P>8 OR P<>INT(P) THEN PRINT \"THE SPIRITS COUNT 1 TO 8.\":GOTO 150",
+      "code": "GX",
+      "page": 1,
+      "row": 16
+    },
+    {
+      "lineNo": 170,
+      "text": "IF P=G THEN 230",
+      "code": "PP",
+      "page": 1,
+      "row": 17
+    },
+    {
+      "lineNo": 180,
+      "text": "D=ABS(P-G):PRINT \"THE AIR THERE IS\";C(D);\"DEGREES.\"",
+      "code": "CR",
+      "page": 1,
+      "row": 18
+    },
+    {
+      "lineNo": 190,
+      "text": "IF C(D)<50 THEN PRINT \"A CHILL. THE GHOST IS NEAR.\"",
+      "code": "FA",
+      "page": 1,
+      "row": 19
+    },
+    {
+      "lineNo": 200,
+      "text": "IF C(D)>49 THEN PRINT \"WARM. NO GHOST NEARBY.\"",
+      "code": "EA",
+      "page": 1,
+      "row": 20
+    },
+    {
+      "lineNo": 210,
+      "text": "NEXT T",
+      "code": "JJ",
+      "page": 1,
+      "row": 21
+    },
+    {
+      "lineNo": 220,
+      "text": "PRINT \"THE CANDLES GO OUT. YOU LOSE.\":PRINT \"IT WAS AT CANDLE\";G:GOTO 250",
+      "code": "AB",
+      "page": 1,
+      "row": 22
+    },
+    {
+      "lineNo": 230,
+      "text": "PRINT \"YOU WIN! THE GHOST WAS AT CANDLE\";G",
+      "code": "AS",
+      "page": 1,
+      "row": 23
+    },
+    {
+      "lineNo": 240,
+      "text": "PRINT \"IT RETURNS TO ITS GRAVE.\"",
+      "code": "QH",
+      "page": 1,
+      "row": 24
+    },
+    {
+      "lineNo": 250,
+      "text": "PRINT:A$=\"\":INPUT \"ANOTHER SEANCE (Y/N)\";A$",
+      "code": "RC",
+      "page": 1,
+      "row": 25
+    },
+    {
+      "lineNo": 260,
+      "text": "IF A$=\"Y\" THEN RESTORE:GOTO 20",
+      "code": "CF",
+      "page": 1,
+      "row": 26
+    },
+    {
+      "lineNo": 270,
+      "text": "PRINT \"REST IN PEACE.\":END",
+      "code": "DG",
+      "page": 1,
+      "row": 27
+    },
+    {
+      "lineNo": 280,
+      "text": "PRINT CHR$(147);\"SEANCE - FIND THE GHOST\"",
+      "code": "CP",
+      "page": 1,
+      "row": 28
+    },
+    {
+      "lineNo": 290,
+      "text": "PRINT \"A REVENANT GAME FOR KIROWEEN\":PRINT:RETURN",
+      "code": "BA",
+      "page": 1,
+      "row": 29
+    },
+    {
+      "lineNo": 300,
+      "text": "DATA 0,10,18,40,50,58,88,100",
+      "code": "HA",
+      "page": 1,
+      "row": 30
+    },
+    {
+      "lineNo": 310,
+      "text": "DATA 1,5,8,10,15,17,15,10,8,5",
+      "code": "AA",
+      "page": 1,
+      "row": 31
+    },
+    {
+      "lineNo": 320,
+      "text": "DATA 1,0,5,8,10,15,17,15,10,5",
+      "code": "XP",
+      "page": 1,
+      "row": 32
+    }
+  ],
+  "provenance": {
+    "source": "game.bas",
+    "sha256": "964d0a89f412e2d7d694214542be8be0c64dac167b87a47392bf54aebca3f048",
+    "generator": "@revenant/typesetter",
+    "layout": "revenant-typeset-v1",
+    "codes": "computed by the checksum function of dialect compute-c64-proofreader-2"
+  }
+}

@@ -10,7 +10,8 @@
     "typecheck": "pnpm -r --if-present typecheck",
     "lint": "eslint . --max-warnings 0",
     "guard:listings": "node --disable-warning=ExperimentalWarning tools/listing-guard/src/cli.ts --all",
-    "revenant": "node --disable-warning=ExperimentalWarning apps/cli/src/main.ts"
+    "revenant": "node --disable-warning=ExperimentalWarning apps/cli/src/main.ts",
+    "corpus:typeset": "node --disable-warning=ExperimentalWarning apps/cli/src/main.ts typeset corpus/game.bas --dialect compute-c64-proofreader-2 --out corpus --name page --truth corpus/truth.json --title \"SEANCE - A REVENANT TYPE-IN\""
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

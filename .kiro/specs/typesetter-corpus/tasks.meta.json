@@ -422,6 +422,11 @@
         "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
         "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
         "timestamp": 1796189960837
+      },
+      {
+        "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796190238809
       }
     ],
     "10.1 Write `corpus/game.bas`": [
@@ -429,6 +434,16 @@
         "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
         "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
         "timestamp": 1796174896523
+      },
+      {
+        "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796190239718
+      },
+      {
+        "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796190963915
       }
     ],
     "11.1 Add the corpus generation script and generate the artifacts": [
@@ -436,6 +451,16 @@
         "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
         "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
         "timestamp": 1796174896979
+      },
+      {
+        "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796190965538
+      },
+      {
+        "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796191174525
       }
     ],
     "11.2 Write the corpus checksum and freshness test": [
@@ -443,6 +468,16 @@
         "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
         "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
         "timestamp": 1796174898046
+      },
+      {
+        "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796191175871
+      },
+      {
+        "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796192783718
       }
     ],
     "13. Checkpoint: corpus generated and verified": [
@@ -450,6 +485,11 @@
         "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
         "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
         "timestamp": 1796174898718
+      },
+      {
+        "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796192788722
       }
     ],
     "14.1 Update `structure.md` and record decisions": [
@@ -534,6 +574,51 @@
         "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
         "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
         "timestamp": 1796189959968
+      }
+    ],
+    "10. Author the corpus program": [
+      {
+        "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796190964804
+      }
+    ],
+    "11.3 Write the oracle corpus test": [
+      {
+        "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796191176944
+      },
+      {
+        "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796192785487
+      }
+    ],
+    "12.1 Boot the corpus program in headless x64sc": [
+      {
+        "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796191177943
+      },
+      {
+        "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796192786869
+      }
+    ],
+    "11. Generate and check the corpus artifacts": [
+      {
+        "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796192784465
+      }
+    ],
+    "12. Write the boot smoke test": [
+      {
+        "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796192787683
       }
     ]
   }

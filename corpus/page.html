@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SEANCE - A REVENANT TYPE-IN</title>
+<style>
+@page { size: A4 portrait; margin: 72pt 36.64pt; }
+html, body { margin: 0; padding: 0; background: #fff; color: #000; }
+body { font-family: "Courier New", Courier, monospace; font-size: 10pt; line-height: 16pt; font-variant-ligatures: none; }
+.page { width: 87ch; }
+.page:not(:last-of-type) { break-after: page; page-break-after: always; }
+.line { display: block; margin: 0; white-space: pre; }
+.header { margin-bottom: 16pt; }
+.footer { margin-top: 16pt; }
+.prog, .code { white-space: pre; }
+@media screen { body { padding: 36pt; } .page { margin-bottom: 48pt; } }
+</style>
+</head>
+<body>
+<section class="page" data-page="1">
+<div class="line header" data-cell="header">SEANCE - A REVENANT TYPE-IN                            CODES: compute-c64-proofreader-2</div>
+<div class="line row"><span class="prog" data-cell="prog">10 REM SEANCE: A GHOST HUNT FOR KIROWEEN 2026                                        </span><span class="code" data-cell="code">RF</span></div>
+<div class="line row"><span class="prog" data-cell="prog">20 X=RND(-TI):FOR I=0 TO 7:READ C(I):NEXT I                                          </span><span class="code" data-cell="code">HA</span></div>
+<div class="line row"><span class="prog" data-cell="prog">30 GOSUB 280                                                                         </span><span class="code" data-cell="code">JK</span></div>
+<div class="line row"><span class="prog" data-cell="prog">40 PRINT &quot;A GHOST DRIFTS THROUGH THE PARLOUR...&quot;                                     </span><span class="code" data-cell="code">EC</span></div>
+<div class="line row"><span class="prog" data-cell="prog">50 FOR I=1 TO 20:READ X:PRINT TAB(X+X);&quot;(OO)&quot;                                        </span><span class="code" data-cell="code">FA</span></div>
+<div class="line row"><span class="prog" data-cell="prog">60 FOR D=1 TO 80:NEXT D,I                                                            </span><span class="code" data-cell="code">ED</span></div>
+<div class="line row"><span class="prog" data-cell="prog">70 PRINT &quot;IT HIDES BEHIND A CANDLE.&quot;;                                                </span><span class="code" data-cell="code">HP</span></div>
+<div class="line row"><span class="prog" data-cell="prog">80 FOR D=1 TO 900:NEXT D                                                             </span><span class="code" data-cell="code">BF</span></div>
+<div class="line row"><span class="prog" data-cell="prog">90 GOSUB 280:G=INT(RND(1)/.125)+1                                                    </span><span class="code" data-cell="code">SP</span></div>
+<div class="line row"><span class="prog" data-cell="prog">100 PRINT &quot;EIGHT CANDLES BURN. THE GHOST HIDES&quot;                                      </span><span class="code" data-cell="code">QM</span></div>
+<div class="line row"><span class="prog" data-cell="prog">110 PRINT &quot;BEHIND ONE. COLD AIR MEANS IT IS NEAR.&quot;                                   </span><span class="code" data-cell="code">MD</span></div>
+<div class="line row"><span class="prog" data-cell="prog">120 PRINT &quot;YOU HAVE FOUR TRIES.&quot;:PRINT                                               </span><span class="code" data-cell="code">FQ</span></div>
+<div class="line row"><span class="prog" data-cell="prog">130 PRINT &quot; I I I I I I I I&quot;:PRINT &quot; 1 2 3 4 5 6 7 8&quot;:PRINT                          </span><span class="code" data-cell="code">RP</span></div>
+<div class="line row"><span class="prog" data-cell="prog">140 FOR T=1 TO 4                                                                     </span><span class="code" data-cell="code">PF</span></div>
+<div class="line row"><span class="prog" data-cell="prog">150 A$=&quot;&quot;:INPUT &quot;WHICH CANDLE (1-8)&quot;;A$:P=VAL(A$)                                    </span><span class="code" data-cell="code">RC</span></div>
+<div class="line row"><span class="prog" data-cell="prog">160 IF P&lt;1 OR P&gt;8 OR P&lt;&gt;INT(P) THEN PRINT &quot;THE SPIRITS COUNT 1 TO 8.&quot;:GOTO 150       </span><span class="code" data-cell="code">GX</span></div>
+<div class="line row"><span class="prog" data-cell="prog">170 IF P=G THEN 230                                                                  </span><span class="code" data-cell="code">PP</span></div>
+<div class="line row"><span class="prog" data-cell="prog">180 D=ABS(P-G):PRINT &quot;THE AIR THERE IS&quot;;C(D);&quot;DEGREES.&quot;                              </span><span class="code" data-cell="code">CR</span></div>
+<div class="line row"><span class="prog" data-cell="prog">190 IF C(D)&lt;50 THEN PRINT &quot;A CHILL. THE GHOST IS NEAR.&quot;                              </span><span class="code" data-cell="code">FA</span></div>
+<div class="line row"><span class="prog" data-cell="prog">200 IF C(D)&gt;49 THEN PRINT &quot;WARM. NO GHOST NEARBY.&quot;                                   </span><span class="code" data-cell="code">EA</span></div>
+<div class="line row"><span class="prog" data-cell="prog">210 NEXT T                                                                           </span><span class="code" data-cell="code">JJ</span></div>
+<div class="line row"><span class="prog" data-cell="prog">220 PRINT &quot;THE CANDLES GO OUT. YOU LOSE.&quot;:PRINT &quot;IT WAS AT CANDLE&quot;;G:GOTO 250        </span><span class="code" data-cell="code">AB</span></div>
+<div class="line row"><span class="prog" data-cell="prog">230 PRINT &quot;YOU WIN! THE GHOST WAS AT CANDLE&quot;;G                                       </span><span class="code" data-cell="code">AS</span></div>
+<div class="line row"><span class="prog" data-cell="prog">240 PRINT &quot;IT RETURNS TO ITS GRAVE.&quot;                                                 </span><span class="code" data-cell="code">QH</span></div>
+<div class="line row"><span class="prog" data-cell="prog">250 PRINT:A$=&quot;&quot;:INPUT &quot;ANOTHER SEANCE (Y/N)&quot;;A$                                      </span><span class="code" data-cell="code">RC</span></div>
+<div class="line row"><span class="prog" data-cell="prog">260 IF A$=&quot;Y&quot; THEN RESTORE:GOTO 20                                                   </span><span class="code" data-cell="code">CF</span></div>
+<div class="line row"><span class="prog" data-cell="prog">270 PRINT &quot;REST IN PEACE.&quot;:END                                                       </span><span class="code" data-cell="code">DG</span></div>
+<div class="line row"><span class="prog" data-cell="prog">280 PRINT CHR$(147);&quot;SEANCE - FIND THE GHOST&quot;                                        </span><span class="code" data-cell="code">CP</span></div>
+<div class="line row"><span class="prog" data-cell="prog">290 PRINT &quot;A REVENANT GAME FOR KIROWEEN&quot;:PRINT:RETURN                                </span><span class="code" data-cell="code">BA</span></div>
+<div class="line row"><span class="prog" data-cell="prog">300 DATA 0,10,18,40,50,58,88,100                                                     </span><span class="code" data-cell="code">HA</span></div>
+<div class="line row"><span class="prog" data-cell="prog">310 DATA 1,5,8,10,15,17,15,10,8,5                                                    </span><span class="code" data-cell="code">AA</span></div>
+<div class="line row"><span class="prog" data-cell="prog">320 DATA 1,0,5,8,10,15,17,15,10,5                                                    </span><span class="code" data-cell="code">XP</span></div>
+<div class="line footer" data-cell="footer">PAGE 1 OF 1</div>
+</section>
+</body>
+</html>

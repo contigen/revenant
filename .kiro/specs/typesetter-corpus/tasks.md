@@ -133,13 +133,13 @@ Environment (from `docs/decisions.md`): Node 24.2.0, pnpm 10.34.9; `x64sc` and `
     - `apps/typesetter/test/typeset.test.ts` and `apps/cli/test/main.test.ts`: dispatch of a known command and its code; no/unknown command → stderr, exit 2; `--help` → stdout, exit 0; a success run through a fake `CliIo` recording writes; bad arguments → exit 2; a throwing `CliIo` → exit 3; an internal error → exit 4; only the named input is read and no stdin is read; a type-stripping load test that runs one `typeset` end to end through a fake `CliIo`
     - _Requirements: 2.4, 11.1, 11.2, 11.3, 11.5, 11.6, 11.8, 11.9, 11.11_
 
-- [-] 9. Checkpoint: CLI complete
+- [x] 9. Checkpoint: CLI complete
   - Ensure all tests pass, ask the user if questions arise.
   - Run `pnpm test`, `pnpm typecheck`, `pnpm lint` and `pnpm guard:listings` from the root; all exit 0
   - Commit with `git add apps package.json .kiro/specs/typesetter-corpus` and message `feat(typesetter): typeset command and pnpm revenant dispatcher`
 
-- [ ] 10. Author the corpus program
-  - [~] 10.1 Write `corpus/game.bas`
+- [x] 10. Author the corpus program
+  - [x] 10.1 Write `corpus/game.bas`
     - A 26–34 line BASIC V2 program the project authors itself: uppercase MVP*Charset only, no control or graphics codes, every line Listing_Canonical (no abbreviations), every Typed_Line ≤ 79, no text starting with a digit or ending with a space, none of `\ ^ * [ ]`
     - Include a title printed with `PRINT`, a `FOR`/`NEXT` loop, an `IF`/`THEN`, a `GOSUB`/`RETURN`, a quoted string with interior spaces, and ≥ 3 `DATA` lines of 8–10 numbers that together hold each of `0`, `1`, `5`, `8` at least 5 times; a number-guessing or short-animation game, ghost/Kiroween theme welcome; shows a title screen quickly and plays for about 10 s
     - _Requirements: 12.1, 12.2, 12.3, 12.4, 12.5, 16.1, 16.2_
@@ -150,24 +150,24 @@ Environment (from `docs/decisions.md`): Node 24.2.0, pnpm 10.34.9; `x64sc` and `
     - `packages/core/test/corpus.petcat.test.ts`: `describe.skipIf(findPetcat() === null)`; assert `assemblePrg` of the crunched corpus lines equals petcat's PRG for the corpus in petcat case, reusing `packages/core/test/helpers/petcat.ts`; skip with a reason when petcat is absent
     - _Requirements: 13.7_
 
-- [ ] 11. Generate and check the corpus artifacts
-  - [~] 11.1 Add the corpus generation script and generate the artifacts
+- [x] 11. Generate and check the corpus artifacts
+  - [x] 11.1 Add the corpus generation script and generate the artifacts
     - Add the root `corpus:typeset` script that runs `revenant typeset corpus/game.bas --dialect compute-c64-proofreader-2 --out corpus --name page --truth corpus/truth.json --title <corpus title>`
     - Run it to write `corpus/page.html`, `corpus/page.pdf` and `corpus/truth.json`
     - _Requirements: 13.1_
-  - [~] 11.2 Write the corpus checksum and freshness test
+  - [x] 11.2 Write the corpus checksum and freshness test
     - `packages/typesetter/test/corpus.artifacts.test.ts`: assert every `corpus/truth.json` code equals `computeC64Proofreader2.checksum(lineNo, text)`, the truth lines equal the parsed `corpus/game.bas`, and regenerating HTML/PDF/truth in memory is byte-identical to the committed files
     - _Requirements: 13.2, 13.3_
-  - [ ]\* 11.3 Write the oracle corpus test
+  - [x]\* 11.3 Write the oracle corpus test
     - `packages/typesetter/test/corpus.oracle.test.ts`: `describe.skipIf(!oracleAvailable())`; run every truth line through `runOracle` and assert each code matches; skip with a reason when the oracle is unavailable; when run with the oracle available, record the date, lines checked, lines agreed and the command in `docs/decisions.md`
     - _Requirements: 13.4, 13.5, 13.6_
 
-- [ ] 12. Write the boot smoke test
-  - [ ]\* 12.1 Boot the corpus program in headless x64sc
+- [x] 12. Write the boot smoke test
+  - [x]\* 12.1 Boot the corpus program in headless x64sc
     - `apps/typesetter/test/boot.smoke.test.ts`: `describe.skipIf(findX64sc() === null)`; build the PRG from `corpus/game.bas` with core's `crunch`/`assemblePrg`, `installBasicProgram`, type `RUN`, read `$A0`–`$A2`, assert the title text appears within 600 jiffies and no screen row has `ERROR`, type three inputs and assert no `ERROR`; always close the emulator; use `X64scSession`/`findX64sc` re-exported from `@revenant/oracle`; skip with a reason when x64sc is absent
     - _Requirements: 14.1, 14.2, 14.3, 14.4, 14.5, 14.6_
 
-- [~] 13. Checkpoint: corpus generated and verified
+- [-] 13. Checkpoint: corpus generated and verified
   - Ensure all tests pass, ask the user if questions arise.
   - Run `pnpm test`, `pnpm typecheck`, `pnpm lint` and `pnpm guard:listings` from the root; all exit 0, with oracle/petcat/x64sc tests skipping cleanly when their tool is absent
   - Confirm `git status --porcelain` lists nothing under `local/`
