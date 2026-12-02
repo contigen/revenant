@@ -108,21 +108,21 @@ Environment (from `docs/decisions.md`): Node 24.2.0, pnpm 10.34.9; everything he
     - `packages/repair/test/repair.test.ts`: an `AMBIGUOUS` line (two lowest-edit live candidates), an `ordered-out` line, a `conflict` page, the confidence-threshold path removing certain positions, and `repairPage` preserving input order and plain-data shape (`structuredClone`)
     - _Requirements: 2.6, 2.7, 5.4, 7.3, 9.3, 9.7_
 
-- [-] 6. Checkpoint: engine core complete
+- [x] 6. Checkpoint: engine core complete
   - Ensure all tests pass, ask the user if questions arise.
   - Run `pnpm test`, `pnpm typecheck`, `pnpm lint` and `pnpm guard:listings` from the root; all exit 0
   - Commit with `git add packages/core packages/dialects packages/repair .kiro/specs/repair-loop` and message `feat(repair): linear checksum hook, split and checksum-guided search`
 
-- [ ] 7. Implement selection and boot-failure reopen
-  - [~] 7.1 Implement `select.ts`
+- [x] 7. Implement selection and boot-failure reopen
+  - [x] 7.1 Implement `select.ts`
     - `packages/repair/src/select.ts`: export `chooseCandidate`, `editLine`, `excludeLine`, `exportable`, `EditOutcome`, `RepairSelectionError`
     - Return fresh `PageRepair` values; `chooseCandidate` pins a candidate (resolution `chosen`, clears reopened) and recomputes; `editLine` validates and adds a `manual` candidate (Levenshtein `edits`, resolution `edited`) or returns an `EditOutcome` reason; `excludeLine` sets `excluded` and clears the choice; `exportable` per Req 10.7
     - _Requirements: 2.5, 10.1, 10.2, 10.3, 10.4, 10.5, 10.6, 10.7_
-  - [~] 7.2 Implement `boot.ts`
+  - [x] 7.2 Implement `boot.ts`
     - `packages/repair/src/boot.ts`: export `BootFailure`, `parseBootFailure(screen)`, `reopenFromBootFailure(page, failure, dialect)`
     - Parse the last `?<NAME>  ERROR IN <n>` (collapse internal name spaces); reopen the matching non-excluded line, add neighbouring `DATA` lines (via `dialect.tokenize` and the `DATA` token byte) and, for `OUT OF DATA`, every edited `DATA` line; demote and clear each target, set `reopened`, recompute; return `{ page, reopened }`
     - _Requirements: 11.1, 11.2, 11.3, 11.4, 11.5, 11.6, 11.7, 11.8_
-  - [~] 7.3 Write the reopen-correctness property
+  - [x] 7.3 Write the reopen-correctness property
     - `packages/repair/test/properties/p08-reopen.test.ts`
     - **Property 8: Reopen correctness**
     - **Validates: Requirements 11.3, 11.4, 11.6, 14.8**
@@ -130,19 +130,19 @@ Environment (from `docs/decisions.md`): Node 24.2.0, pnpm 10.34.9; everything he
     - `packages/repair/test/select.test.ts` and `packages/repair/test/boot.test.ts`: every `EditOutcome` reason; the `RepairSelectionError` index cases; `exportable` true/false; `excludeLine` then re-include; `parseBootFailure` on `SYNTAX`, `OUT OF DATA`, `UNDEF'D STATEMENT`, a multi-error screen (last wins) and a no-match screen; `reopenFromBootFailure` DATA-neighbour and `OUT OF DATA` targeting and the no-match empty-list case
     - _Requirements: 10.2, 10.5, 10.7, 11.1, 11.2, 11.5, 11.8_
 
-- [ ] 8. Wire the barrel and the noise injector
-  - [~] 8.1 Fill the engine barrel
+- [x] 8. Wire the barrel and the noise injector
+  - [x] 8.1 Fill the engine barrel
     - `packages/repair/src/index.ts`: re-export the public functions, constants, error classes and types of `split.ts`, `search.ts`, `repair.ts`, `select.ts`, `boot.ts` and `noise.ts`, each with an explicit `.ts` path (the fixed `ocr-adapters` contract)
     - _Requirements: 2.1, 2.2, 2.3, 2.4_
-  - [~] 8.2 Implement `noise.ts`
+  - [x] 8.2 Implement `noise.ts`
     - `packages/repair/src/noise.ts`: export `NoiseProfile`, `InjectedLine`, `injectNoise(truth, seed, profile?, dialect?)`; use a pure seeded PRNG (no `Math.random`); format each line as the Typesetter row, apply ≤ `maxSubstitutions` confusion-set substitutions, lowercase and extra-space noise at the profile rates, and synthetic confidence from the fixed ranges when enabled; label `synthetic`
     - _Requirements: 12.1, 12.2, 12.3, 12.4_
-  - [~] 8.3 Write the noise-injector determinism property
+  - [x] 8.3 Write the noise-injector determinism property
     - `packages/repair/test/properties/p10-noise-determinism.test.ts`
     - **Property 10: Noise injector determinism**
     - **Validates: Requirements 12.2, 12.4**
 
-- [~] 9. Checkpoint: full API complete
+- [-] 9. Checkpoint: full API complete
   - Ensure all tests pass, ask the user if questions arise.
   - Run `pnpm test`, `pnpm typecheck`, `pnpm lint` and `pnpm guard:listings` from the root; all exit 0
   - Commit with `git add packages/repair .kiro/specs/repair-loop` and message `feat(repair): selection, boot reopen, noise injector and public API`

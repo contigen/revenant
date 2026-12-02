@@ -35,6 +35,14 @@
     "5.5 Write the determinism / order-independence property": {
       "status": "passed",
       "lastRunTimestamp": 1796241980307
+    },
+    "8.3 Write the noise-injector determinism property": {
+      "status": "passed",
+      "lastRunTimestamp": 1796243098046
+    },
+    "7.3 Write the reopen-correctness property": {
+      "status": "passed",
+      "lastRunTimestamp": 1796243275516
     }
   },
   "executionHistory": {
@@ -335,6 +343,11 @@
         "executionId": "c9a99570-1ec6-482e-81f4-99add76310df",
         "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
         "timestamp": 1796242065318
+      },
+      {
+        "executionId": "c9a99570-1ec6-482e-81f4-99add76310df",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796242246739
       }
     ],
     "7.1 Implement `select.ts`": [
@@ -342,6 +355,16 @@
         "executionId": "cdb81b3d-9bb5-4b10-afe4-41c4b50ef671",
         "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
         "timestamp": 1796235317202
+      },
+      {
+        "executionId": "c9a99570-1ec6-482e-81f4-99add76310df",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796242283762
+      },
+      {
+        "executionId": "c9a99570-1ec6-482e-81f4-99add76310df",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796242853898
       }
     ],
     "7.2 Implement `boot.ts`": [
@@ -349,6 +372,16 @@
         "executionId": "cdb81b3d-9bb5-4b10-afe4-41c4b50ef671",
         "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
         "timestamp": 1796235317528
+      },
+      {
+        "executionId": "c9a99570-1ec6-482e-81f4-99add76310df",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796242285110
+      },
+      {
+        "executionId": "c9a99570-1ec6-482e-81f4-99add76310df",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796242854879
       }
     ],
     "7.3 Write the reopen-correctness property": [
@@ -356,6 +389,16 @@
         "executionId": "cdb81b3d-9bb5-4b10-afe4-41c4b50ef671",
         "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
         "timestamp": 1796235317848
+      },
+      {
+        "executionId": "c9a99570-1ec6-482e-81f4-99add76310df",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796242877796
+      },
+      {
+        "executionId": "c9a99570-1ec6-482e-81f4-99add76310df",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796243317397
       }
     ],
     "8.1 Fill the engine barrel": [
@@ -363,6 +406,16 @@
         "executionId": "cdb81b3d-9bb5-4b10-afe4-41c4b50ef671",
         "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
         "timestamp": 1796235318298
+      },
+      {
+        "executionId": "c9a99570-1ec6-482e-81f4-99add76310df",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796242878893
+      },
+      {
+        "executionId": "c9a99570-1ec6-482e-81f4-99add76310df",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796243318536
       }
     ],
     "8.2 Implement `noise.ts`": [
@@ -370,6 +423,16 @@
         "executionId": "cdb81b3d-9bb5-4b10-afe4-41c4b50ef671",
         "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
         "timestamp": 1796235318615
+      },
+      {
+        "executionId": "c9a99570-1ec6-482e-81f4-99add76310df",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796242285956
+      },
+      {
+        "executionId": "c9a99570-1ec6-482e-81f4-99add76310df",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796242855630
       }
     ],
     "8.3 Write the noise-injector determinism property": [
@@ -377,6 +440,16 @@
         "executionId": "cdb81b3d-9bb5-4b10-afe4-41c4b50ef671",
         "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
         "timestamp": 1796235318931
+      },
+      {
+        "executionId": "c9a99570-1ec6-482e-81f4-99add76310df",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796242879502
+      },
+      {
+        "executionId": "c9a99570-1ec6-482e-81f4-99add76310df",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796243319045
       }
     ],
     "9. Checkpoint: full API complete": [
@@ -384,6 +457,11 @@
         "executionId": "cdb81b3d-9bb5-4b10-afe4-41c4b50ef671",
         "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
         "timestamp": 1796235319247
+      },
+      {
+        "executionId": "c9a99570-1ec6-482e-81f4-99add76310df",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796243345024
       }
     ],
     "11.1 Update `structure.md`, `algorithm.md` and record decisions": [
@@ -440,6 +518,20 @@
         "executionId": "c9a99570-1ec6-482e-81f4-99add76310df",
         "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
         "timestamp": 1796242046940
+      }
+    ],
+    "7. Implement selection and boot-failure reopen": [
+      {
+        "executionId": "c9a99570-1ec6-482e-81f4-99add76310df",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796243317734
+      }
+    ],
+    "8. Wire the barrel and the noise injector": [
+      {
+        "executionId": "c9a99570-1ec6-482e-81f4-99add76310df",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796243319362
       }
     ]
   }
