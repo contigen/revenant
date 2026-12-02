@@ -9,7 +9,7 @@ inclusion: always
 ```text
 revenant/
 ├── apps/
-│   ├── photo-to-playable/     (planned)  App A: photo → verified listing → running program
+│   ├── photo-to-playable/     (exists)   App A, @revenant/photo-to-playable: for now only the `repair` CLI command; the apps spec adds the UI
 │   ├── typesetter/            (exists)   App B, @revenant/typesetter-app: for now only the `typeset` CLI command; the apps spec adds the UI
 │   └── cli/                   (exists)   @revenant/cli: the `pnpm revenant <command>` dispatcher
 ├── packages/
@@ -17,10 +17,11 @@ revenant/
 │   ├── dialects/              (exists)   @revenant/dialects: one folder per checksum dialect, plus the DIALECTS registry
 │   ├── typesetter/            (exists)   @revenant/typesetter: pure engine for program parsing, page layout, HTML/PDF/truth rendering
 │   ├── repair/                (exists)   @revenant/repair: pure checksum-guided repair search over OCR'd lines, dialect injected
-│   ├── ocr/                   (planned)  OCR adapters: tesseract.js, BYO-key vision, cache
+│   ├── ocr/                   (exists)   OCR adapters: tesseract.js, BYO-key vision, cache
 │   ├── emulator-bridge/       (planned)  browser WASM emulator and headless VICE behind one API
 │   └── emulator-mcp/          (planned)  MCP server over the emulator bridge
 ├── tools/
+│   ├── corpus-images/         (exists)   renders corpus/page.pdf to PNG and regenerates the committed corpus OCR cache
 │   ├── oracle/                (exists)   checks dialect code against the private local/proofreader.bas
 │   ├── listing-guard/         (exists)   flags listing-shaped and byte-dump content outside corpus/ and local/
 │   └── license-report/        (exists)   prints the runtime and dev dependency licence table for docs/licenses.md

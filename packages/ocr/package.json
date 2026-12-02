@@ -1,0 +1,29 @@
+{
+  "name": "@revenant/ocr",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./node": "./src/node/index.ts"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "^1.2.1",
+    "@revenant/core": "workspace:*",
+    "@revenant/repair": "workspace:*",
+    "@tesseract.js-data/eng": "^1.0.0",
+    "tesseract.js": "^7.0.0"
+  },
+  "devDependencies": {
+    "@revenant/dialects": "workspace:*",
+    "@revenant/typesetter": "workspace:*",
+    "@types/node": "^24.19.4",
+    "fast-check": "^4.11.0",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

@@ -678,7 +678,7 @@ _For any_ generated input, the page from a fake adapter returning generated vali
 
 ### Property 6: No network unless vision is enabled with a key and a model
 
-_For any_ adapter configuration — Tesseract with a fake worker, a fake adapter, a Cached_Adapter over either, or a vision configuration in which `enabled` is not `true`, the key is empty or the model is empty — building the adapter and awaiting `recognize` (or the thrown `config` error) calls neither the injected `fetch` spy nor `globalThis.fetch`; and _for any_ vision configuration with `enabled: true`, a non-empty key and a non-empty model, each uncached `recognize` calls the injected `fetch` exactly once, with the URL `<baseUrl>/chat/completions`.
+_For any_ adapter configuration — Tesseract with a fake worker, a fake adapter, a Cached*Adapter over either, or a vision configuration in which `enabled` is not `true`, the key is empty or the model is empty — building the adapter and awaiting `recognize` (or the thrown `config` error) calls neither the injected `fetch` spy nor `globalThis.fetch`; and \_for any* vision configuration with `enabled: true`, a non-empty key and a non-empty model, each uncached `recognize` calls the injected `fetch` exactly once, with the URL `<baseUrl>/chat/completions`.
 
 **Validates: Requirements 7.2, 7.3, 16.1, 15.6**
 
@@ -696,7 +696,7 @@ _For any_ generated Tesseract block data (blocks of paragraphs of lines, each wi
 
 ### Property 9: Accuracy metric identity and bounds
 
-_For any_ list of truth lines (line number, `lintOk` text, the Dialect's checksum as code), comparing their own Row_Strings with them and with `repairPage` of those Row_Strings reports every truth line paired and exact, every line `VERIFIED` with the truth, and a character error rate of 0 before and after repair; and _for any_ lists of OCR lines and truth lines, `paired + unpairedTruth` equals the truth count, `paired + unpairedOcr` equals the OCR count, `0 ≤ exact ≤ paired`, the six `after` counts add up to the truth count, every error rate is at least 0, and the before rate is 0 exactly when every truth line is paired and exact and no OCR line is unpaired.
+_For any_ list of truth lines (line number, `lintOk` text, the Dialect's checksum as code), comparing their own Row*Strings with them and with `repairPage` of those Row_Strings reports every truth line paired and exact, every line `VERIFIED` with the truth, and a character error rate of 0 before and after repair; and \_for any* lists of OCR lines and truth lines, `paired + unpairedTruth` equals the truth count, `paired + unpairedOcr` equals the OCR count, `0 ≤ exact ≤ paired`, the six `after` counts add up to the truth count, every error rate is at least 0, and, when no OCR line has an empty Row_String (no Listing_Row does), the before rate is 0 exactly when every truth line is paired and exact and no OCR line is unpaired.
 
 **Validates: Requirements 14.2, 14.3, 14.4, 15.9**
 
