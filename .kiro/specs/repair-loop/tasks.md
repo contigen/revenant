@@ -12,21 +12,21 @@ Environment (from `docs/decisions.md`): Node 24.2.0, pnpm 10.34.9; everything he
 
 ## Tasks
 
-- [ ] 1. Add the LinearChecksum hook to core and the dialect
-  - [~] 1.1 Add the `LinearChecksum` type and the optional plugin member in `@revenant/core`
+- [x] 1. Add the LinearChecksum hook to core and the dialect
+  - [x] 1.1 Add the `LinearChecksum` type and the optional plugin member in `@revenant/core`
     - `packages/core/src/types.ts`: add the `LinearChecksum` interface (`modulus`, `structural`, `analyse(lineNo, text) => { total, weights }`, `codeOf(total) => string`) and an optional `linearChecksum?: LinearChecksum` member on `DialectPlugin`
     - `packages/core/src/index.ts`: export the `LinearChecksum` type (explicit `.ts` path)
     - Confirm `pnpm --filter @revenant/core test typecheck` still passes (additive, optional member)
     - _Requirements: 8.1_
-  - [ ] 1.2 Implement `linearChecksum` for `compute-c64-proofreader-2`
+  - [x] 1.2 Implement `linearChecksum` for `compute-c64-proofreader-2`
     - Add `packages/dialects/compute-c64-proofreader-2/linear.ts`: a `LinearChecksum` with `modulus` 65536, `structural` = space and `"`, `analyse` returning the base total and one weight (1-based counted position, 0 for a skipped outside-quote space) per UTF-16 code unit, and `codeOf` applying the XOR fold and `CODE_ALPHABET` letters; reuse the scan logic of `checksum.ts` without changing `checksum`
     - Wire `linearChecksum` into the `computeC64Proofreader2` plugin in `index.ts`
     - _Requirements: 8.2, 8.7_
-  - [ ] 1.3 Write the linear-checksum agreement property
+  - [x] 1.3 Write the linear-checksum agreement property
     - `packages/dialects/compute-c64-proofreader-2/test/properties/p08-linear-checksum.test.ts`
     - **Property 11: Linear checksum agrees with the checksum**
     - **Validates: Requirements 8.2, 8.3, 8.4**
-  - [ ] 1.4 Add the `O`/`D` and `O`/`Q` confusion pairs
+  - [x] 1.4 Add the `O`/`D` and `O`/`Q` confusion pairs
     - `packages/dialects/compute-c64-proofreader-2/confusion-sets.ts`: add `D` and `Q` to the set for `O` and `O` to the sets for `D` and `Q`, keeping the map symmetric and frozen; change no other dialect file for tuning
     - Update `packages/dialects/compute-c64-proofreader-2/test/confusion-sets.test.ts` only as the symmetry/membership assertions require
     - _Requirements: 15.1, 15.3_
@@ -34,8 +34,8 @@ Environment (from `docs/decisions.md`): Node 24.2.0, pnpm 10.34.9; everything he
     - `packages/dialects/compute-c64-proofreader-2/test/linear.examples.test.ts`: the worked `10 PRINT "HI"` → `JF` and the wraparound example from `docs/algorithm.md` via `analyse`/`codeOf`; a single non-structural delta equals a full recompute
     - _Requirements: 8.3, 8.4_
 
-- [ ] 2. Scaffold the `@revenant/repair` package
-  - [ ] 2.1 Create the package skeleton
+- [x] 2. Scaffold the `@revenant/repair` package
+  - [x] 2.1 Create the package skeleton
     - `packages/repair/package.json`: name `@revenant/repair`, private, `"type": "module"`, `exports` `"."` → `./src/index.ts`, dependency `@revenant/core` (workspace), dev dependencies `@revenant/dialects` (workspace), `vitest`, `fast-check`, `@types/node`, `typescript`; scripts `test` (`vitest run`) and `typecheck` (`tsc --noEmit`)
     - `packages/repair/tsconfig.json` extending `../../tsconfig.base.json` with `strict`, `types: ["node"]`, `allowImportingTsExtensions`, `erasableSyntaxOnly`; include `src/**/*.ts`, `test/**/*.ts`, `vitest.config.ts`
     - `packages/repair/vitest.config.ts`: a `unit` project (`test/**/*.test.ts`, exclude `test/perf/**`) and a `perf` project (`test/perf/**/*.test.ts`, `sequence.groupOrder` after unit, `fileParallelism: false`), node environment, no watch
@@ -46,12 +46,12 @@ Environment (from `docs/decisions.md`): Node 24.2.0, pnpm 10.34.9; everything he
     - `packages/repair/test/smoke.test.ts`: import `fast-check`, `@revenant/core` and `@revenant/dialects` to prove the package resolves; assert no `node:` import is reachable from `src/` (a source scan) to guard Req 1.4
     - _Requirements: 1.4, 1.5_
 
-- [ ] 3. Implement split and normalisation
-  - [ ] 3.1 Implement `split.ts`
+- [x] 3. Implement split and normalisation
+  - [x] 3.1 Implement `split.ts`
     - `packages/repair/src/split.ts`: export `RawLine`, `Position`, `PositionKind`, `Reading`, `SplitResult`, `SplitFailure`, `RepairInputError`, `codeLength(dialect)`, `splitRawLine(raw, dialect)`, `formatRawLine(line)`
     - Build the Normalised_Text (whitespace → single space, `a`–`z` → uppercase, keep raw indices), trim, split into line-number/text/code runs, compute each position's allowed set and sorted de-duplicated alternatives from the confusion-set entries of the raw and normalised characters; detect dead line-number/code tokens (`split`) and forced charset text positions (`charset`); validate `confidence` length and range (Req 3.1, 3.2)
     - _Requirements: 3.1, 3.2, 4.1, 4.2, 4.3, 4.4, 4.5, 4.6, 4.7, 5.1, 5.2, 5.3, 5.5_
-  - [ ] 3.2 Write the split round-trip property
+  - [x] 3.2 Write the split round-trip property
     - `packages/repair/test/properties/p09-split-roundtrip.test.ts`
     - **Property 9: Split round trip**
     - **Validates: Requirements 4.1, 4.2, 4.8**
@@ -62,16 +62,16 @@ Environment (from `docs/decisions.md`): Node 24.2.0, pnpm 10.34.9; everything he
     - `packages/repair/test/arbitraries.ts`: `truthfulLine` (lineNo/text/code with `lintOk` text), `confusedLine` (apply `e` confusion edits), `optionSets` (small page option sets), reusing `safeLine`-style generators from `packages/core/test/arbitraries.ts`
     - _Requirements: 14.9_
 
-- [ ] 4. Implement the candidate search
-  - [ ] 4.1 Implement `search.ts`
+- [x] 4. Implement the candidate search
+  - [x] 4.1 Implement `search.ts`
     - `packages/repair/src/search.ts`: export `Change`, `SearchCandidate`, `SearchStats`, `SearchResult`, `searchLine(reading, dialect, maxEdits, maxCandidates)`
     - Enumerate assignments by edit count (forced positions always changing), form candidate lineNo/text/code, reject leading-zero/over-range line numbers and leading-digit text, evaluate the checksum (incremental delta via `dialect.linearChecksum` when present and the change is non-structural, full `analyse`/`checksum` otherwise), keep survivors that match and pass `lintOk`, count `lintRejected`; complete the best level then best+1 (≤ `maxEdits`); stop and mark `capped` when evaluations reach `maxCandidates`; record `evaluations`, `completeLevel`, `bestLevel`, `capped`
     - _Requirements: 6.1, 6.2, 6.3, 6.4, 6.5, 6.6, 6.7, 8.4, 8.5, 8.6_
-  - [ ] 4.2 Write the cap-honoured property
+  - [x] 4.2 Write the cap-honoured property
     - `packages/repair/test/properties/p06-cap-honoured.test.ts`
     - **Property 6: Cap honoured**
     - **Validates: Requirements 6.5, 6.6, 14.6**
-  - [ ] 4.3 Write the minimal-repair / brute-force property
+  - [x] 4.3 Write the minimal-repair / brute-force property
     - `packages/repair/test/properties/p02-minimal-repair.test.ts` (brute-force with `dialect.checksum`; compare with and without `linearChecksum`)
     - **Property 2: Minimal repair and brute-force agreement**
     - **Validates: Requirements 6.1, 6.2, 6.3, 8.3, 8.6, 14.2**
@@ -79,28 +79,28 @@ Environment (from `docs/decisions.md`): Node 24.2.0, pnpm 10.34.9; everything he
     - `packages/repair/test/search.test.ts`: a 0-edit match, a single-edit repair, a no-match line, a capped line with a tiny `maxCandidates`, and a line where a checksum match fails lint (`lintRejected` > 0)
     - _Requirements: 6.5, 6.7_
 
-- [ ] 5. Implement line and page assembly
-  - [ ] 5.1 Implement `repair.ts`
+- [x] 5. Implement line and page assembly
+  - [x] 5.1 Implement `repair.ts`
     - `packages/repair/src/repair.ts`: export `RepairOptions`, `DEFAULT_MAX_EDITS`, `DEFAULT_MAX_CANDIDATES`, `MAX_EDITS_LIMIT`, `Resolution`, `CandidateOrigin`, `RepairCandidate`, `ConfidenceNote`, `UnresolvedReason`, `LineRepair`, `PageOrdering`, `PageRepair`, `RepairOptionsError`, `repairLine`, `repairPage`
     - Validate options (Req 3.3–3.5); build `RepairCandidate`s from survivors (`origin: 'search'`, `likelihood` per Req 7.2); rank by edits, likelihood, then lineNo/text/code; build the `ConfidenceNote` (`codeSpace`, `expectedChanceMatches`); implement `pagePass` (greedy strictly-increasing SDR feasibility per candidate, `conflict` with first blocking index); set statuses for auto/pinned/reopened lines (Req 9.4–9.7)
     - _Requirements: 2.1, 2.3, 2.7, 3.3, 3.4, 3.5, 7.1, 7.2, 7.3, 7.4, 9.1, 9.2, 9.3, 9.4, 9.5, 9.6, 9.7_
-  - [ ] 5.2 Write the soundness property
+  - [x] 5.2 Write the soundness property
     - `packages/repair/test/properties/p01-soundness.test.ts`
     - **Property 1: Search soundness**
     - **Validates: Requirements 6.3, 6.4, 7.1, 9.6, 14.1**
-  - [ ] 5.3 Write the identity property
+  - [x] 5.3 Write the identity property
     - `packages/repair/test/properties/p03-identity.test.ts`
     - **Property 3: Identity**
     - **Validates: Requirements 4.8, 6.1, 9.6, 14.3**
-  - [ ] 5.4 Write the recovery property
+  - [x] 5.4 Write the recovery property
     - `packages/repair/test/properties/p04-recovery.test.ts`
     - **Property 4: Recovery under confusion noise**
     - **Validates: Requirements 6.1, 6.3, 14.4**
-  - [ ] 5.5 Write the determinism / order-independence property
+  - [x] 5.5 Write the determinism / order-independence property
     - `packages/repair/test/properties/p05-determinism.test.ts` (repair twice; shuffle confusion-set key/member order)
     - **Property 5: Determinism and order independence**
     - **Validates: Requirements 5.5, 6.8, 14.5**
-  - [ ] 5.6 Write the page-ordering-filter property
+  - [x] 5.6 Write the page-ordering-filter property
     - `packages/repair/test/properties/p07-page-ordering.test.ts` (brute-force strictly-increasing SDR over small option sets)
     - **Property 7: Page ordering filter**
     - **Validates: Requirements 9.2, 9.3, 14.7**
@@ -108,21 +108,21 @@ Environment (from `docs/decisions.md`): Node 24.2.0, pnpm 10.34.9; everything he
     - `packages/repair/test/repair.test.ts`: an `AMBIGUOUS` line (two lowest-edit live candidates), an `ordered-out` line, a `conflict` page, the confidence-threshold path removing certain positions, and `repairPage` preserving input order and plain-data shape (`structuredClone`)
     - _Requirements: 2.6, 2.7, 5.4, 7.3, 9.3, 9.7_
 
-- [ ] 6. Checkpoint: engine core complete
+- [-] 6. Checkpoint: engine core complete
   - Ensure all tests pass, ask the user if questions arise.
   - Run `pnpm test`, `pnpm typecheck`, `pnpm lint` and `pnpm guard:listings` from the root; all exit 0
   - Commit with `git add packages/core packages/dialects packages/repair .kiro/specs/repair-loop` and message `feat(repair): linear checksum hook, split and checksum-guided search`
 
 - [ ] 7. Implement selection and boot-failure reopen
-  - [ ] 7.1 Implement `select.ts`
+  - [~] 7.1 Implement `select.ts`
     - `packages/repair/src/select.ts`: export `chooseCandidate`, `editLine`, `excludeLine`, `exportable`, `EditOutcome`, `RepairSelectionError`
     - Return fresh `PageRepair` values; `chooseCandidate` pins a candidate (resolution `chosen`, clears reopened) and recomputes; `editLine` validates and adds a `manual` candidate (Levenshtein `edits`, resolution `edited`) or returns an `EditOutcome` reason; `excludeLine` sets `excluded` and clears the choice; `exportable` per Req 10.7
     - _Requirements: 2.5, 10.1, 10.2, 10.3, 10.4, 10.5, 10.6, 10.7_
-  - [ ] 7.2 Implement `boot.ts`
+  - [~] 7.2 Implement `boot.ts`
     - `packages/repair/src/boot.ts`: export `BootFailure`, `parseBootFailure(screen)`, `reopenFromBootFailure(page, failure, dialect)`
     - Parse the last `?<NAME>  ERROR IN <n>` (collapse internal name spaces); reopen the matching non-excluded line, add neighbouring `DATA` lines (via `dialect.tokenize` and the `DATA` token byte) and, for `OUT OF DATA`, every edited `DATA` line; demote and clear each target, set `reopened`, recompute; return `{ page, reopened }`
     - _Requirements: 11.1, 11.2, 11.3, 11.4, 11.5, 11.6, 11.7, 11.8_
-  - [ ] 7.3 Write the reopen-correctness property
+  - [~] 7.3 Write the reopen-correctness property
     - `packages/repair/test/properties/p08-reopen.test.ts`
     - **Property 8: Reopen correctness**
     - **Validates: Requirements 11.3, 11.4, 11.6, 14.8**
@@ -131,18 +131,18 @@ Environment (from `docs/decisions.md`): Node 24.2.0, pnpm 10.34.9; everything he
     - _Requirements: 10.2, 10.5, 10.7, 11.1, 11.2, 11.5, 11.8_
 
 - [ ] 8. Wire the barrel and the noise injector
-  - [ ] 8.1 Fill the engine barrel
+  - [~] 8.1 Fill the engine barrel
     - `packages/repair/src/index.ts`: re-export the public functions, constants, error classes and types of `split.ts`, `search.ts`, `repair.ts`, `select.ts`, `boot.ts` and `noise.ts`, each with an explicit `.ts` path (the fixed `ocr-adapters` contract)
     - _Requirements: 2.1, 2.2, 2.3, 2.4_
-  - [ ] 8.2 Implement `noise.ts`
+  - [~] 8.2 Implement `noise.ts`
     - `packages/repair/src/noise.ts`: export `NoiseProfile`, `InjectedLine`, `injectNoise(truth, seed, profile?, dialect?)`; use a pure seeded PRNG (no `Math.random`); format each line as the Typesetter row, apply ≤ `maxSubstitutions` confusion-set substitutions, lowercase and extra-space noise at the profile rates, and synthetic confidence from the fixed ranges when enabled; label `synthetic`
     - _Requirements: 12.1, 12.2, 12.3, 12.4_
-  - [ ] 8.3 Write the noise-injector determinism property
+  - [~] 8.3 Write the noise-injector determinism property
     - `packages/repair/test/properties/p10-noise-determinism.test.ts`
     - **Property 10: Noise injector determinism**
     - **Validates: Requirements 12.2, 12.4**
 
-- [ ] 9. Checkpoint: full API complete
+- [~] 9. Checkpoint: full API complete
   - Ensure all tests pass, ask the user if questions arise.
   - Run `pnpm test`, `pnpm typecheck`, `pnpm lint` and `pnpm guard:listings` from the root; all exit 0
   - Commit with `git add packages/repair .kiro/specs/repair-loop` and message `feat(repair): selection, boot reopen, noise injector and public API`
@@ -157,16 +157,16 @@ Environment (from `docs/decisions.md`): Node 24.2.0, pnpm 10.34.9; everything he
     - _Requirements: 13.1, 13.2, 13.3_
 
 - [ ] 11. Update steering, algorithm and evidence docs
-  - [ ] 11.1 Update `structure.md`, `algorithm.md` and record decisions
+  - [~] 11.1 Update `structure.md`, `algorithm.md` and record decisions
     - `.kiro/steering/structure.md`: list `packages/repair` as `(exists)` with a one-line description
     - `docs/algorithm.md`: add a section describing the incremental (delta) checksum form in the project's own words
     - `docs/decisions.md`: record the package placement, the `LinearChecksum` hook, the search/status rules and defaults, the `O`/`D` and `O`/`Q` confusion pairs with their effect on the confusion-set tests, and (from task 10) the synthetic integration counts and the perf time, each with date, decision, reason and evidence
     - _Requirements: 1.6, 8.7, 15.2, 16.2_
-  - [ ] 11.2 Append the evidence-log entry
+  - [~] 11.2 Append the evidence-log entry
     - `docs/kiro-log.md`: append one entry with the template bullets (Kiro feature used / What I asked / What Kiro produced / What went wrong or surprised me / Evidence), written from real results only
     - _Requirements: 16.3_
 
-- [ ] 12. Final verification, commit and push
+- [~] 12. Final verification, commit and push
   - Ensure all tests pass, ask the user if questions arise.
   - Run `pnpm test`, `pnpm typecheck`, `pnpm lint` and `pnpm guard:listings` from the root; all exit 0
   - Commit with `git add docs .kiro/steering .kiro/specs/repair-loop` and message `docs(repair): algorithm delta form, structure, decisions and evidence log`

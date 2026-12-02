@@ -1,5 +1,6 @@
 /**
- * Example tests for the confusion-sets data file (Requirement 4.2).
+ * Example tests for the confusion-sets data file (Requirements 4.2 and, for
+ * the repair-loop O/D and O/Q pairs, 15.1).
  */
 import { describe, expect, it } from 'vitest'
 import { CONFUSION_SETS } from '../confusion-sets'
@@ -21,6 +22,12 @@ describe('CONFUSION_SETS', () => {
   it.each(Object.entries(STARTER))('maps %j to at least %j', (key, members) => {
     expect(CONFUSION_SETS[key]).toBeDefined()
     expect(CONFUSION_SETS[key]).toEqual(expect.arrayContaining(members))
+  })
+
+  it('pairs O with D and Q in both directions (Req 15.1)', () => {
+    expect(CONFUSION_SETS['O']).toEqual(expect.arrayContaining(['D', 'Q']))
+    expect(CONFUSION_SETS['D']).toContain('O')
+    expect(CONFUSION_SETS['Q']).toContain('O')
   })
 
   it('has an array of single characters as every value', () => {

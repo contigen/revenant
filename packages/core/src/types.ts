@@ -79,6 +79,32 @@ export interface LineResult {
 }
 
 /**
+ * Optional description of a dialect checksum that is a weighted sum, so the
+ * repair engine can update a line's checksum incrementally instead of
+ * recomputing it for every candidate text.
+ *
+ * Substituting a character that is not in {@link LinearChecksum.structural}
+ * at index `i` from value `a` to value `b` changes the total by
+ * `(b − a) × weights[i]` modulo {@link LinearChecksum.modulus}; any change that
+ * touches or places a structural character needs a fresh
+ * {@link LinearChecksum.analyse}. For every line number and text,
+ * `codeOf(analyse(lineNo, text).total)` equals the plugin's
+ * `checksum(lineNo, text)`.
+ *
+ * Requirement 8.1 (repair-loop spec).
+ */
+export interface LinearChecksum {
+  /** Modulus the running total is reduced by (for example 65536). */
+  readonly modulus: number;
+  /** Characters whose substitution can change other characters' weights. */
+  readonly structural: string;
+  /** Base total and one weight per UTF-16 code unit of `text`. */
+  analyse: (lineNo: number, text: string) => { total: number; weights: readonly number[] };
+  /** Map a reduced total to the dialect's code string. */
+  codeOf: (total: number) => string;
+}
+
+/**
  * Contract a BASIC dialect (and its magazine checksum scheme) implements so the
  * pipeline can parse, verify and tokenize listings in that dialect.
  *
@@ -105,4 +131,9 @@ export interface DialectPlugin {
   tokenize: (text: string) => Uint8Array;
   /** Emulator profile used to run programs in this dialect. */
   emulatorProfile: 'c64';
+  /**
+   * Optional incremental form of {@link DialectPlugin.checksum}. A dialect
+   * without it is evaluated with `checksum` alone.
+   */
+  linearChecksum?: LinearChecksum;
 }

@@ -11,6 +11,11 @@
  * only the forward starter mappings (Req 4.2); the reverse entries below are
  * their mirror images and add no new confusions.
  *
+ * The repair-loop spec adds the letter pairs `O`/`D` and `O`/`Q` in both
+ * directions (Req 15.1). OCR confuses these round letters with each other
+ * directly, not only through the digit `0`, and a single swap from the
+ * starter sets could not reach a true `D` or `Q` from a misread `O`.
+ *
  * Data only: Revenant's own choices, with no text taken from the Proofreader
  * listing or the magazine (Req 4.3, 12.5). Edit this file to tune the sets;
  * the checksum function and the dialect wiring do not change (Req 4.4).
@@ -28,10 +33,11 @@ const sets: Record<string, string[]> = {
   ':': [';'],
   '"': ["'"],
 
-  // Reverse of the starter mappings.
-  O: ['0'],
-  D: ['0'],
-  Q: ['0'],
+  // Reverse of the starter mappings, plus the O/D and O/Q letter pairs
+  // (Req 15.1).
+  O: ['0', 'D', 'Q'],
+  D: ['0', 'O'],
+  Q: ['0', 'O'],
   I: ['1'],
   l: ['1'],
   '|': ['1'],

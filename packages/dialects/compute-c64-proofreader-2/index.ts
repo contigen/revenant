@@ -11,6 +11,7 @@ import {
 } from '@revenant/core'
 import { CODE_ALPHABET, CODE_LENGTH, checksum } from './checksum.ts'
 import { CONFUSION_SETS } from './confusion-sets.ts'
+import { LINEAR_CHECKSUM } from './linear.ts'
 
 /**
  * Dialect plugin for the two-letter codes of "The New Automatic Proofreader
@@ -49,6 +50,8 @@ import { CONFUSION_SETS } from './confusion-sets.ts'
  *   number outside 0-63999 or a character outside MVP_Charset (Req 2.8).
  * - `tokenize(text)` is `@revenant/core`'s `crunch` (Req 2.4).
  * - `confusionSets` is the dialect's OCR confusion map (Req 4).
+ * - `linearChecksum` is the weighted-sum form of `checksum` that the repair
+ *   engine updates incrementally (`linear.ts`; repair-loop Req 8.2).
  */
 export const computeC64Proofreader2: DialectPlugin = {
   id: 'compute-c64-proofreader-2',
@@ -57,6 +60,7 @@ export const computeC64Proofreader2: DialectPlugin = {
   parseListingLine: (raw: string): ListingLine | null =>
     parseListingLine(raw, CODE_ALPHABET, CODE_LENGTH),
   checksum,
+  linearChecksum: LINEAR_CHECKSUM,
   tokenize: (text: string): Uint8Array => crunch(text),
   emulatorProfile: 'c64',
 }

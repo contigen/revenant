@@ -16,6 +16,7 @@ revenant/
 │   ├── core/                  (exists)   @revenant/core: types, tokenizer, detokenizer, PRG, listing, lint
 │   ├── dialects/              (exists)   @revenant/dialects: one folder per checksum dialect, plus the DIALECTS registry
 │   ├── typesetter/            (exists)   @revenant/typesetter: pure engine for program parsing, page layout, HTML/PDF/truth rendering
+│   ├── repair/                (exists)   @revenant/repair: pure checksum-guided repair search over OCR'd lines, dialect injected
 │   ├── ocr/                   (planned)  OCR adapters: tesseract.js, BYO-key vision, cache
 │   ├── emulator-bridge/       (planned)  browser WASM emulator and headless VICE behind one API
 │   └── emulator-mcp/          (planned)  MCP server over the emulator bridge

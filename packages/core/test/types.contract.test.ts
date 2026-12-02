@@ -11,6 +11,7 @@ import { describe, expectTypeOf, it } from 'vitest';
 import type {
   Candidate,
   DialectPlugin,
+  LinearChecksum,
   LineResult,
   LineStatus,
   ListingLine,
@@ -125,7 +126,9 @@ describe('DialectPlugin contract', () => {
       checksum: (lineNo: number, text: string) => string;
       tokenize: (text: string) => Uint8Array;
       emulatorProfile: 'c64';
+      linearChecksum?: LinearChecksum;
     }>();
+    expectTypeOf<DialectPlugin['linearChecksum']>().toEqualTypeOf<LinearChecksum | undefined>();
     expectTypeOf<DialectPlugin['parseListingLine']>().parameters.toEqualTypeOf<[string]>();
     expectTypeOf<DialectPlugin['parseListingLine']>().returns.toEqualTypeOf<ListingLine | null>();
     expectTypeOf<DialectPlugin['checksum']>().parameters.toEqualTypeOf<[number, string]>();
@@ -143,5 +146,45 @@ describe('DialectPlugin contract', () => {
     // @ts-expect-error `tokenize` must return a Uint8Array
     const wrongReturn: DialectPlugin = { ...plugin, tokenize: () => [0x99] };
     void [_tokenize, missing, wrong, wrongReturn];
+  });
+
+  it('accepts a plugin without linearChecksum and rejects an incomplete one', () => {
+    expectTypeOf(plugin).toEqualTypeOf<DialectPlugin>();
+    // @ts-expect-error `linearChecksum` must be a complete LinearChecksum
+    const wrongLinear: DialectPlugin = { ...plugin, linearChecksum: { modulus: 65536 } };
+    void wrongLinear;
+  });
+});
+
+describe('LinearChecksum contract (repair-loop Req 8.1)', () => {
+  it('has exactly modulus, structural, analyse and codeOf with the specified types', () => {
+    expectTypeOf<LinearChecksum>().toEqualTypeOf<{
+      readonly modulus: number;
+      readonly structural: string;
+      analyse: (lineNo: number, text: string) => { total: number; weights: readonly number[] };
+      codeOf: (total: number) => string;
+    }>();
+    expectTypeOf<LinearChecksum['analyse']>().parameters.toEqualTypeOf<[number, string]>();
+    expectTypeOf<LinearChecksum['analyse']>().returns.toEqualTypeOf<{
+      total: number;
+      weights: readonly number[];
+    }>();
+    expectTypeOf<LinearChecksum['codeOf']>().parameters.toEqualTypeOf<[number]>();
+    expectTypeOf<LinearChecksum['codeOf']>().returns.toEqualTypeOf<string>();
+  });
+
+  it('rejects a missing member and a wrongly typed member', () => {
+    const linear: LinearChecksum = {
+      modulus: 65536,
+      structural: ' "',
+      analyse: () => ({ total: 0, weights: [] }),
+      codeOf: () => 'AA',
+    };
+    const { codeOf: _codeOf, ...withoutCodeOf } = linear;
+    // @ts-expect-error required `codeOf` is missing
+    const missing: LinearChecksum = withoutCodeOf;
+    // @ts-expect-error `modulus` must be a number
+    const wrong: LinearChecksum = { ...linear, modulus: '65536' };
+    void [_codeOf, missing, wrong];
   });
 });

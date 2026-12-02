@@ -15,6 +15,7 @@ export type {
   Candidate,
   DialectPlugin,
   LineResult,
+  LinearChecksum,
   LineStatus,
   ListingLine,
 } from './types.ts'
