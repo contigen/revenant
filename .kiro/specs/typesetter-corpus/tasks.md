@@ -167,26 +167,26 @@ Environment (from `docs/decisions.md`): Node 24.2.0, pnpm 10.34.9; `x64sc` and `
     - `apps/typesetter/test/boot.smoke.test.ts`: `describe.skipIf(findX64sc() === null)`; build the PRG from `corpus/game.bas` with core's `crunch`/`assemblePrg`, `installBasicProgram`, type `RUN`, read `$A0`–`$A2`, assert the title text appears within 600 jiffies and no screen row has `ERROR`, type three inputs and assert no `ERROR`; always close the emulator; use `X64scSession`/`findX64sc` re-exported from `@revenant/oracle`; skip with a reason when x64sc is absent
     - _Requirements: 14.1, 14.2, 14.3, 14.4, 14.5, 14.6_
 
-- [-] 13. Checkpoint: corpus generated and verified
+- [x] 13. Checkpoint: corpus generated and verified
   - Ensure all tests pass, ask the user if questions arise.
   - Run `pnpm test`, `pnpm typecheck`, `pnpm lint` and `pnpm guard:listings` from the root; all exit 0, with oracle/petcat/x64sc tests skipping cleanly when their tool is absent
   - Confirm `git status --porcelain` lists nothing under `local/`
   - Commit with `git add corpus package.json docs/decisions.md .kiro/specs/typesetter-corpus` and message `feat(corpus): author game.bas and generate verified page, PDF and truth`
 
-- [ ] 14. Update steering, licence and evidence docs
-  - [~] 14.1 Update `structure.md` and record decisions
+- [x] 14. Update steering, licence and evidence docs
+  - [x] 14.1 Update `structure.md` and record decisions
     - `.kiro/steering/structure.md`: tag `packages/typesetter`, `apps/typesetter`, `apps/cli` and `corpus/` as `(exists)`, note that `apps/typesetter` holds only the CLI command until the `apps` spec, and add `corpus/photos/` as `(planned)`
     - `docs/decisions.md`: record the package split, the dispatcher location, the type-stripping import change, the layout geometry, the `pdf-lib`/`pdfjs-dist` checks and the oracle corpus result (date, decision, reason, evidence)
     - _Requirements: 1.8, 18.2_
-  - [~] 14.2 Append the evidence-log entry
+  - [x] 14.2 Append the evidence-log entry
     - `docs/kiro-log.md`: append one entry with the template bullets (Kiro feature used / What I asked / What Kiro produced / What went wrong or surprised me / Evidence), written from real results only
     - _Requirements: 18.1_
 
-- [~] 15. Write the human to-do list
+- [x] 15. Write the human to-do list
   - `docs/HUMAN_TODO.md`: H2 (print `corpus/page.pdf` on A4 at 100 %, photograph into `corpus/photos/` as `straight.jpg`, `skewed.jpg` ~10°, `dim.jpg`, each ≤ ~3 MB JPEG, then commit); H3 (category by 3 Dec 2026); H4 (public YouTube demo < 3 min, no third-party trademarks or copyrighted music); H5 (blog post mentioning Kiroween 2026); H6 (social post starting `#KiroweenHackathon26`); H7 (Devpost by 3 Dec 2026); H8 (Kiro credits); and the pending items: push the unpushed local commits (list each hash, including this feature's if its push failed), confirm both `.kiro/hooks/` hooks fire in a fresh Kiro session, and add the `KIRO_API_KEY` repository secret for the CI `kiro-review` job
   - _Requirements: 17.1, 17.2, 17.3_
 
-- [~] 16. Final verification, commit and push
+- [-] 16. Final verification, commit and push
   - Ensure all tests pass, ask the user if questions arise.
   - Run `pnpm test`, `pnpm typecheck`, `pnpm lint` and `pnpm guard:listings` from the root; all exit 0
   - Confirm `git status --porcelain` lists nothing under `local/`

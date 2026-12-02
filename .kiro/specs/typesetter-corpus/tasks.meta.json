@@ -490,6 +490,11 @@
         "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
         "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
         "timestamp": 1796192788722
+      },
+      {
+        "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796193224860
       }
     ],
     "14.1 Update `structure.md` and record decisions": [
@@ -497,6 +502,16 @@
         "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
         "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
         "timestamp": 1796174899200
+      },
+      {
+        "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796193225900
+      },
+      {
+        "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796194287616
       }
     ],
     "14.2 Append the evidence-log entry": [
@@ -504,6 +519,16 @@
         "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
         "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
         "timestamp": 1796174899641
+      },
+      {
+        "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796194286605
+      },
+      {
+        "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796194529854
       }
     ],
     "15. Write the human to-do list": [
@@ -511,6 +536,16 @@
         "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
         "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
         "timestamp": 1796174900273
+      },
+      {
+        "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796193226732
+      },
+      {
+        "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796194288424
       }
     ],
     "16. Final verification, commit and push": [
@@ -518,6 +553,11 @@
         "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
         "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
         "timestamp": 1796174900994
+      },
+      {
+        "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796194531763
       }
     ],
     "17. Stop for H2 photos": [
@@ -619,6 +659,13 @@
         "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
         "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
         "timestamp": 1796192787683
+      }
+    ],
+    "14. Update steering, licence and evidence docs": [
+      {
+        "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796194530755
       }
     ]
   }
