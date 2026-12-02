@@ -39,7 +39,7 @@ import {
   MVP_CHARSET_MAX,
   MVP_CHARSET_MIN,
   type CrunchTrace,
-} from './tokenize'
+} from './tokenize.ts'
 
 /** Severity of a {@link LintIssue}. Only `error` issues fail lint (Req 8.11). */
 export type LintSeverity = 'error' | 'warning'

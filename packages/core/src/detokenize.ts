@@ -7,7 +7,7 @@
  *
  * @packageDocumentation
  */
-import { KEYWORD_BY_BYTE, PI_TEXT, placeholder } from './tokens'
+import { KEYWORD_BY_BYTE, PI_TEXT, placeholder } from './tokens.ts'
 
 /** The double-quote byte `$22`, which toggles quoted state (Req 4.5). */
 const QUOTE = 0x22

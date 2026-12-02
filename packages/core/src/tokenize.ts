@@ -9,7 +9,7 @@
  * @packageDocumentation
  */
 
-import { KEYWORDS_BY_FIRST_CHAR, type TokenEntry } from './tokens'
+import { KEYWORDS_BY_FIRST_CHAR, type TokenEntry } from './tokens.ts'
 
 /** Lowest code point in MVP_Charset: space, `$20` (Req 5.1). */
 export const MVP_CHARSET_MIN = 0x20

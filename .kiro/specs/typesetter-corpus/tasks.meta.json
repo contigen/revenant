@@ -1,0 +1,489 @@
+{
+  "pbtResults": {
+    "3.2 Write the program parse/format identity property": {
+      "status": "passed",
+      "lastRunTimestamp": 1796176366182
+    },
+    "3.3 Write the line-terminator property": {
+      "status": "passed",
+      "lastRunTimestamp": 1796186140964
+    },
+    "4.2 Write the pagination invariant property": {
+      "status": "passed",
+      "lastRunTimestamp": 1796176651528
+    },
+    "4.3 Write the typeset round-trip property": {
+      "status": "passed",
+      "lastRunTimestamp": 1796176688491
+    },
+    "5.7 Write the truth JSON round-trip property": {
+      "status": "passed",
+      "lastRunTimestamp": 1796176969193
+    },
+    "5.6 Write the determinism property": {
+      "status": "passed",
+      "lastRunTimestamp": 1796176972724
+    },
+    "5.2 Write the HTML round-trip property": {
+      "status": "passed",
+      "lastRunTimestamp": 1796177024888
+    },
+    "5.4 Write the PDF round-trip property": {
+      "status": "passed",
+      "lastRunTimestamp": 1796177085383
+    }
+  },
+  "executionHistory": {
+    "1.1 Add explicit `.ts` extensions to core and dialects imports": [
+      {
+        "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796174884976
+      },
+      {
+        "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796174902325
+      },
+      {
+        "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796175423721
+      }
+    ],
+    "1.2 Add the dialect registry": [
+      {
+        "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796174885457
+      },
+      {
+        "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796175424840
+      },
+      {
+        "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796175706038
+      }
+    ],
+    "2.1 Create the package skeleton": [
+      {
+        "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796174885942
+      },
+      {
+        "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796175425712
+      },
+      {
+        "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796175707647
+      }
+    ],
+    "3.1 Implement `program.ts`": [
+      {
+        "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796174886501
+      },
+      {
+        "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796175709242
+      },
+      {
+        "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796176287546
+      }
+    ],
+    "3.2 Write the program parse/format identity property": [
+      {
+        "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796174886934
+      },
+      {
+        "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796176288825
+      },
+      {
+        "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796176559547
+      }
+    ],
+    "3.3 Write the line-terminator property": [
+      {
+        "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796174887299
+      },
+      {
+        "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796176289673
+      },
+      {
+        "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796176560604
+      }
+    ],
+    "4.1 Implement `layout.ts`": [
+      {
+        "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796174887787
+      },
+      {
+        "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796176290797
+      },
+      {
+        "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796176562215
+      }
+    ],
+    "4.2 Write the pagination invariant property": [
+      {
+        "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796174888167
+      },
+      {
+        "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796176573664
+      },
+      {
+        "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796176829275
+      }
+    ],
+    "4.3 Write the typeset round-trip property": [
+      {
+        "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796174888520
+      },
+      {
+        "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796176574692
+      },
+      {
+        "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796176830409
+      }
+    ],
+    "5.1 Implement `html.ts`": [
+      {
+        "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796174888999
+      },
+      {
+        "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796176575575
+      },
+      {
+        "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796176832141
+      }
+    ],
+    "5.2 Write the HTML round-trip property": [
+      {
+        "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796174889396
+      },
+      {
+        "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796176845488
+      },
+      {
+        "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796177206078
+      }
+    ],
+    "5.3 Implement `pdf.ts`": [
+      {
+        "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796174890039
+      },
+      {
+        "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796176576638
+      },
+      {
+        "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796176832990
+      }
+    ],
+    "5.4 Write the PDF round-trip property": [
+      {
+        "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796174890458
+      },
+      {
+        "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796176846899
+      },
+      {
+        "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796177207389
+      }
+    ],
+    "5.5 Implement `truth.ts`": [
+      {
+        "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796174891033
+      },
+      {
+        "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796176577677
+      },
+      {
+        "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796176833704
+      }
+    ],
+    "5.6 Write the determinism property": [
+      {
+        "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796174891783
+      },
+      {
+        "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796176847802
+      },
+      {
+        "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796177208420
+      }
+    ],
+    "5.7 Write the truth JSON round-trip property": [
+      {
+        "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796174892305
+      },
+      {
+        "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796176848615
+      },
+      {
+        "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796177209199
+      }
+    ],
+    "6.1 Fill the engine barrel": [
+      {
+        "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796174892786
+      },
+      {
+        "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796176849515
+      },
+      {
+        "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796177210691
+      }
+    ],
+    "6.2 Extend the licence report to runtime dependencies": [
+      {
+        "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796174893457
+      },
+      {
+        "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796177211559
+      },
+      {
+        "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796186339049
+      }
+    ],
+    "7. Checkpoint: engine complete": [
+      {
+        "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796174893963
+      },
+      {
+        "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796186340590
+      }
+    ],
+    "8.1 Scaffold `apps/typesetter` and implement the command": [
+      {
+        "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796174894481
+      }
+    ],
+    "8.2 Write the validation-rejection property": [
+      {
+        "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796174894987
+      }
+    ],
+    "8.3 Scaffold `apps/cli` and implement the dispatcher": [
+      {
+        "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796174895488
+      }
+    ],
+    "9. Checkpoint: CLI complete": [
+      {
+        "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796174896057
+      }
+    ],
+    "10.1 Write `corpus/game.bas`": [
+      {
+        "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796174896523
+      }
+    ],
+    "11.1 Add the corpus generation script and generate the artifacts": [
+      {
+        "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796174896979
+      }
+    ],
+    "11.2 Write the corpus checksum and freshness test": [
+      {
+        "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796174898046
+      }
+    ],
+    "13. Checkpoint: corpus generated and verified": [
+      {
+        "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796174898718
+      }
+    ],
+    "14.1 Update `structure.md` and record decisions": [
+      {
+        "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796174899200
+      }
+    ],
+    "14.2 Append the evidence-log entry": [
+      {
+        "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796174899641
+      }
+    ],
+    "15. Write the human to-do list": [
+      {
+        "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796174900273
+      }
+    ],
+    "16. Final verification, commit and push": [
+      {
+        "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796174900994
+      }
+    ],
+    "17. Stop for H2 photos": [
+      {
+        "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796174901653
+      }
+    ],
+    "1. Make the workspace runnable under Node type stripping": [
+      {
+        "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796175706937
+      }
+    ],
+    "2. Scaffold the `@revenant/typesetter` engine package": [
+      {
+        "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796175708436
+      }
+    ],
+    "3. Implement the program parser, printer and validator": [
+      {
+        "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796176561330
+      }
+    ],
+    "4. Implement the page layout": [
+      {
+        "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796176831061
+      }
+    ],
+    "5. Implement the HTML, PDF and truth renderers": [
+      {
+        "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796177209782
+      }
+    ],
+    "6. Wire the engine barrel and extend the licence report": [
+      {
+        "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796186339867
+      }
+    ]
+  }
+}

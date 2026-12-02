@@ -10,7 +10,12 @@ import { computeC64Proofreader2 as plugin } from '@revenant/dialects'
 import * as barrel from '@revenant/dialects'
 import { crunch } from '@revenant/core'
 import { describe, expect, it } from 'vitest'
-import { CODE_ALPHABET, CODE_LENGTH, ChecksumInputError, checksum } from '../checksum'
+import {
+  CODE_ALPHABET,
+  CODE_LENGTH,
+  ChecksumInputError,
+  checksum,
+} from '../checksum'
 import { CONFUSION_SETS } from '../confusion-sets'
 import { computeC64Proofreader2 } from '../index'
 
@@ -26,9 +31,13 @@ function catchInputError(fn: () => unknown): ChecksumInputError {
 }
 
 describe('@revenant/dialects barrel', () => {
-  it('re-exports the dialect module’s plugin value and nothing else', () => {
+  it('re-exports the dialect module’s plugin value and the registry, and nothing else', () => {
     expect(plugin).toBe(computeC64Proofreader2)
-    expect(Object.keys(barrel)).toEqual(['computeC64Proofreader2'])
+    expect(Object.keys(barrel).sort()).toEqual([
+      'DIALECTS',
+      'computeC64Proofreader2',
+      'findDialect',
+    ])
   })
 })
 
@@ -46,7 +55,9 @@ describe('computeC64Proofreader2 shape', () => {
 
   it('delegates checksum and tokenize', () => {
     expect(plugin.checksum).toBe(checksum)
-    expect(Array.from(plugin.tokenize('PRINT "HI"'))).toEqual(Array.from(crunch('PRINT "HI"')))
+    expect(Array.from(plugin.tokenize('PRINT "HI"'))).toEqual(
+      Array.from(crunch('PRINT "HI"')),
+    )
   })
 })
 
@@ -58,12 +69,20 @@ describe('Listing_Layout parsing', () => {
     const code = checksum(lineNo, text)
     expect(code).toHaveLength(CODE_LENGTH)
 
-    expect(plugin.parseListingLine(`${lineNo} ${text} ${code}`)).toEqual({ lineNo, text, code })
+    expect(plugin.parseListingLine(`${lineNo} ${text} ${code}`)).toEqual({
+      lineNo,
+      text,
+      code,
+    })
   })
 
   it('accepts wider whitespace before the code column', () => {
     const code = checksum(10, 'END')
-    expect(plugin.parseListingLine(`10 END     ${code}`)).toEqual({ lineNo: 10, text: 'END', code })
+    expect(plugin.parseListingLine(`10 END     ${code}`)).toEqual({
+      lineNo: 10,
+      text: 'END',
+      code,
+    })
   })
 
   it('returns null when the final token is not a code of this dialect', () => {
@@ -77,11 +96,14 @@ describe('Listing_Layout parsing', () => {
 })
 
 describe('checksum input errors', () => {
-  it.each([-1, 64000])('rejects line number %i with line-number-range', (lineNo) => {
-    const error = catchInputError(() => plugin.checksum(lineNo, 'PRINT'))
-    expect(error.kind).toBe('line-number-range')
-    expect(error.lineNo).toBe(lineNo)
-  })
+  it.each([-1, 64000])(
+    'rejects line number %i with line-number-range',
+    lineNo => {
+      const error = catchInputError(() => plugin.checksum(lineNo, 'PRINT'))
+      expect(error.kind).toBe('line-number-range')
+      expect(error.lineNo).toBe(lineNo)
+    },
+  )
 
   it('accepts the boundary line numbers 0 and 63999', () => {
     expect(plugin.checksum(0, 'PRINT')).toHaveLength(CODE_LENGTH)

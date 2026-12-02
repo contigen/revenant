@@ -37,7 +37,7 @@ import {
   findX64sc,
   screenCodeToText,
   toPetscii,
-} from './x64sc'
+} from './x64sc.ts'
 
 /** One line to check: a line number and the program text after it. */
 export interface OracleLine {
@@ -105,13 +105,20 @@ export type OracleInputErrorKind =
 
 /** Thrown by {@link typedLine} and {@link runOracle} for a line it cannot type. */
 export class OracleInputError extends Error {
+  readonly kind: OracleInputErrorKind
+  readonly lineNo: number
+  readonly text: string
+
   constructor(
-    readonly kind: OracleInputErrorKind,
-    readonly lineNo: number,
-    readonly text: string,
+    kind: OracleInputErrorKind,
+    lineNo: number,
+    text: string,
     message: string,
   ) {
     super(message)
+    this.kind = kind
+    this.lineNo = lineNo
+    this.text = text
     this.name = 'OracleInputError'
   }
 }
@@ -199,10 +206,13 @@ export function loaderImage(listing: string): Uint8Array {
 export class OracleSession {
   private linesSinceNew = 0
 
-  private constructor(
-    private readonly session: X64scSession,
-    private readonly lineTimeoutMs: number,
-  ) {}
+  private readonly session: X64scSession
+  private readonly lineTimeoutMs: number
+
+  private constructor(session: X64scSession, lineTimeoutMs: number) {
+    this.session = session
+    this.lineTimeoutMs = lineTimeoutMs
+  }
 
   /**
    * Start `x64sc`, install and run the loader, and wait for

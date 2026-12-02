@@ -12,7 +12,7 @@ export type {
   OracleLine,
   OracleOptions,
   OracleResult,
-} from './oracle'
+} from './oracle.ts'
 export {
   MAX_TYPED_LENGTH,
   NEW_EVERY,
@@ -25,4 +25,4 @@ export {
   oracleUnavailableReason,
   runOracle,
   typedLine,
-} from './oracle'
+} from './oracle.ts'

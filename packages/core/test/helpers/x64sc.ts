@@ -204,7 +204,10 @@ class MonitorClient {
   private wake: (() => void) | null = null
   private closed = false
 
-  private constructor(private readonly socket: Socket) {
+  private readonly socket: Socket
+
+  private constructor(socket: Socket) {
+    this.socket = socket
     socket.on('data', chunk => {
       this.buffer += chunk.toString('latin1')
       this.wake?.()

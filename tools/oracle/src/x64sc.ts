@@ -211,7 +211,10 @@ class MonitorClient {
   private closed = false
   private resumedAt = 0
 
-  private constructor(private readonly socket: Socket) {
+  private readonly socket: Socket
+
+  private constructor(socket: Socket) {
+    this.socket = socket
     socket.setNoDelay(true)
     socket.on('data', chunk => {
       this.buffer += chunk.toString('latin1')
@@ -355,15 +358,29 @@ export class X64scSession {
   private closing: Promise<void> | null = null
   private timedOut = false
 
+  private readonly child: ChildProcess
+  private readonly monitor: MonitorClient
+  private readonly exited: Promise<void>
+  private readonly killer: NodeJS.Timeout
+  private readonly logRef: { text: string }
+  /** Epoch milliseconds at which the hard timeout fires. */
+  readonly deadline: number
+
   private constructor(
-    private readonly child: ChildProcess,
-    private readonly monitor: MonitorClient,
-    private readonly exited: Promise<void>,
-    private readonly killer: NodeJS.Timeout,
-    private readonly logRef: { text: string },
-    /** Epoch milliseconds at which the hard timeout fires. */
-    readonly deadline: number,
-  ) {}
+    child: ChildProcess,
+    monitor: MonitorClient,
+    exited: Promise<void>,
+    killer: NodeJS.Timeout,
+    logRef: { text: string },
+    deadline: number,
+  ) {
+    this.child = child
+    this.monitor = monitor
+    this.exited = exited
+    this.killer = killer
+    this.logRef = logRef
+    this.deadline = deadline
+  }
 
   /**
    * Spawn `x64sc` (warp, no sound, remote monitor on a free loopback port),

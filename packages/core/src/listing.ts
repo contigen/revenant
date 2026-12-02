@@ -1,4 +1,4 @@
-import type { ListingLine } from './types'
+import type { ListingLine } from './types.ts'
 
 /** Highest BASIC line number accepted as a listing line's first token. */
 const MAX_LINE_NUMBER = 63999
@@ -83,9 +83,16 @@ export function parseListingLine(
   codeLength: number,
 ): ListingLine | null {
   if (codeAlphabet.length === 0) {
-    throw new ListingParserConfigError('empty-alphabet', 'Code alphabet must not be empty')
+    throw new ListingParserConfigError(
+      'empty-alphabet',
+      'Code alphabet must not be empty',
+    )
   }
-  if (!Number.isInteger(codeLength) || codeLength < MIN_CODE_LENGTH || codeLength > MAX_CODE_LENGTH) {
+  if (
+    !Number.isInteger(codeLength) ||
+    codeLength < MIN_CODE_LENGTH ||
+    codeLength > MAX_CODE_LENGTH
+  ) {
     throw new ListingParserConfigError(
       'bad-code-length',
       `Code length must be an integer from ${MIN_CODE_LENGTH} to ${MAX_CODE_LENGTH}, got ${String(codeLength)}`,
@@ -93,9 +100,10 @@ export function parseListingLine(
   }
 
   const line = raw.replace(EDGE_WHITESPACE, '')
-  if (line.length === 0 || line.includes('\r') || line.includes('\n')) return null
+  if (line.length === 0 || line.includes('\r') || line.includes('\n'))
+    return null
 
-  const tokens = Array.from(line.matchAll(TOKEN), (m) => ({
+  const tokens = Array.from(line.matchAll(TOKEN), m => ({
     value: m[0],
     start: m.index,
     end: m.index + m[0].length,
@@ -111,9 +119,12 @@ export function parseListingLine(
   const codeChars = Array.from(last.value)
   if (codeChars.length !== codeLength) return null
   const alphabet = new Set(codeAlphabet)
-  if (!codeChars.every((c) => alphabet.has(c))) return null
+  if (!codeChars.every(c => alphabet.has(c))) return null
 
-  const text = tokens.length === 2 ? '' : line.slice(tokens[1]!.start, tokens[tokens.length - 2]!.end)
+  const text =
+    tokens.length === 2
+      ? ''
+      : line.slice(tokens[1]!.start, tokens[tokens.length - 2]!.end)
 
   return { lineNo, text, code: last.value }
 }

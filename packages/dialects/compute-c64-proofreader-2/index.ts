@@ -3,9 +3,14 @@
  *
  * @packageDocumentation
  */
-import { crunch, parseListingLine, type DialectPlugin, type ListingLine } from '@revenant/core'
-import { CODE_ALPHABET, CODE_LENGTH, checksum } from './checksum'
-import { CONFUSION_SETS } from './confusion-sets'
+import {
+  crunch,
+  parseListingLine,
+  type DialectPlugin,
+  type ListingLine,
+} from '@revenant/core'
+import { CODE_ALPHABET, CODE_LENGTH, checksum } from './checksum.ts'
+import { CONFUSION_SETS } from './confusion-sets.ts'
 
 /**
  * Dialect plugin for the two-letter codes of "The New Automatic Proofreader
@@ -49,7 +54,8 @@ export const computeC64Proofreader2: DialectPlugin = {
   id: 'compute-c64-proofreader-2',
   codeAlphabet: CODE_ALPHABET,
   confusionSets: CONFUSION_SETS,
-  parseListingLine: (raw: string): ListingLine | null => parseListingLine(raw, CODE_ALPHABET, CODE_LENGTH),
+  parseListingLine: (raw: string): ListingLine | null =>
+    parseListingLine(raw, CODE_ALPHABET, CODE_LENGTH),
   checksum,
   tokenize: (text: string): Uint8Array => crunch(text),
   emulatorProfile: 'c64',

@@ -1,0 +1,26 @@
+{
+  "name": "@revenant/typesetter",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@revenant/core": "workspace:*",
+    "@revenant/dialects": "workspace:*",
+    "pdf-lib": "^1.17.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.4",
+    "fast-check": "^4.11.0",
+    "parse5": "^8.1.1",
+    "pdfjs-dist": "^6.5.438",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}
