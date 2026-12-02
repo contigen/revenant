@@ -13,7 +13,7 @@ Hard deadline: **4 December 2026, 2:00 PM PST (11:00 PM Lagos)**. Target: 3 Dece
   ```
 
   Never force-push. Kiro's agent policy blocked the push, or the push hung waiting for credentials, so these commits on `main` are not on `origin` yet (from `git log --oneline origin/main..HEAD`, newest first):
-
+  - `e00ed1f` docs(typesetter): structure, decisions, evidence log and human to-do
   - `25f7c92` feat(corpus): author game.bas and generate verified page, PDF and truth
   - `2e8fae5` feat(typesetter): typeset command and pnpm revenant dispatcher
   - `de0960c` feat(typesetter): program model, layout, HTML/PDF/truth renderers and dialect registry
@@ -22,7 +22,7 @@ Hard deadline: **4 December 2026, 2:00 PM PST (11:00 PM Lagos)**. Target: 3 Dece
   - `a153c56` docs(spec): checksum-engine requirements, design and tasks
   - `3b5f7b0` chore: steering docs, CI, lint, listing guard hook, kiro log
 
-  The typesetter-corpus docs commit (task 16) adds one more. Re-run `git log --oneline origin/main..HEAD` before pushing; it must print nothing afterwards.
+  The commit that adds this list (`docs: add pending push hash to human to-do`) is one more on top of these. Re-run `git log --oneline origin/main..HEAD` before pushing; it must print nothing afterwards.
 
 - [ ] **H2: photograph the corpus page.** The agent run is stopped until these three photos exist.
   1. Print `corpus/page.pdf` on A4 at 100 % scale. Turn off "fit to page" or any other scaling.
