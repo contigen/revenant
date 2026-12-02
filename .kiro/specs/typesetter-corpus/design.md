@@ -105,7 +105,7 @@ flowchart LR
     cmd["cli/typeset.ts\nTypeset_Command"]
   end
   subgraph cli["@revenant/cli (apps/cli)"]
-    disp["main.ts\nCLI_Dispatcher"]
+    disp["dispatch.ts + main.ts\nCLI_Dispatcher"]
   end
   capi --> parse
   capi --> layout
@@ -315,15 +315,27 @@ export async function runTypeset(io: CliIo): Promise<number>
 
 `runTypeset` parses the arguments (no external parser: a small reader over `io.argv`), resolves the dialect through `findDialect`, reads the input bytes and decodes Latin-1, calls `parseProgram`, `layout`, `renderHtml`, `renderPdf` and optionally `buildTruth`/`renderTruth`, then writes the files. It maps error types to exit codes (2 usage, 1 invalid program, 3 I/O, and it throws to the dispatcher for 4). It computes outputs fully before writing anything, so a validation failure writes nothing (Req 11.10).
 
-### apps/cli/src/main.ts (CLI_Dispatcher)
+### apps/cli/src/dispatch.ts and main.ts (CLI_Dispatcher)
 
 ```ts
-const COMMANDS: Record<string, (io: CliIo) => Promise<number>> = {
-  typeset: runTypeset,
+// dispatch.ts — no side effects on import
+export interface Command {
+  run(io: CliIo): Promise<number>
+  summary: string
 }
+export const COMMANDS: Readonly<Record<string, Command>> // { typeset: runTypeset, ... }
+export function usage(commands?): string
+export function runCli(
+  args: readonly string[],
+  io: Omit<CliIo, 'argv'>,
+  commands?,
+): Promise<number>
+export function nodeIo(): Omit<CliIo, 'argv'>
 ```
 
-`main.ts` builds the real `CliIo` from `node:fs`/`node:process`, reads `process.argv[2]` as the command, runs it, and `process.exit`s with its code; unknown or missing command prints usage to stderr and exits 2 (Req 11.2); an uncaught throw prints to stderr and exits 4 (Req 11.9). The root `revenant` script runs this file under type stripping.
+`runCli` takes `args[0]` as the command and passes the rest as `io.argv`. `--help`/`-h` prints `usage()` to stdout and returns 0 (Req 11.3); a missing or unknown command prints usage to stderr and returns 2 (Req 11.2); a command that throws has the error printed to stderr and returns 4 (Req 11.9). `nodeIo()` is the real I/O surface; it uses synchronous `node:fs` calls because `CliIo` is synchronous. Tests drive `runCli` with a fake `CliIo` and their own `commands`.
+
+`main.ts` is the thin process entry: `process.exitCode = await runCli(process.argv.slice(2), nodeIo())`. It is never imported, so it needs no entry guard (on Node 24.2.0 `import.meta.main` is `false` for a type-stripped `.ts` entry, so it could not guard it anyway). It sets `process.exitCode` rather than calling `process.exit`, so Node flushes piped stdout/stderr before exiting (pipe writes are asynchronous on macOS). The root `revenant` script runs `main.ts` under type stripping.
 
 ### Boot smoke (apps/typesetter/test)
 
@@ -337,7 +349,7 @@ Uses `X64scSession` and `findX64sc` (re-exported from `@revenant/oracle`'s entry
 - **Row**: `{ lineNo, text, code }` — one listing row (Req 6.1).
 - **Page**: `{ rows, header, footer }`; **PageLayout**: `{ title, dialectId, codeLength, pages }` (Req 6).
 - **TruthFile**: `schemaVersion`, `program`, `dialect`, `lines[{lineNo,text,code,page,row}]`, `provenance{source,sha256,generator,layout,codes}` (Req 10).
-- **CliIo**: the injected I/O surface (Req 11), with a real implementation in `main.ts` and a fake in tests.
+- **CliIo**: the injected I/O surface (Req 11), with a real implementation (`nodeIo()` in `apps/cli/src/dispatch.ts`) and a fake in tests.
 - **DialectPlugin**, **ListingLine** (from `@revenant/core`): the checksum/parse contract the layout uses.
 - **Page_Text**: `string[][]` — the plain-text form each round-trip property parses (Glossary).
 

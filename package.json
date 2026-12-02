@@ -9,7 +9,8 @@
     "test": "pnpm -r --if-present test",
     "typecheck": "pnpm -r --if-present typecheck",
     "lint": "eslint . --max-warnings 0",
-    "guard:listings": "node --disable-warning=ExperimentalWarning tools/listing-guard/src/cli.ts --all"
+    "guard:listings": "node --disable-warning=ExperimentalWarning tools/listing-guard/src/cli.ts --all",
+    "revenant": "node --disable-warning=ExperimentalWarning apps/cli/src/main.ts"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

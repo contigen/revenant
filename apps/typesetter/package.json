@@ -1,0 +1,24 @@
+{
+  "name": "@revenant/typesetter-app",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./cli": "./src/cli/typeset.ts"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@revenant/dialects": "workspace:*",
+    "@revenant/typesetter": "workspace:*"
+  },
+  "devDependencies": {
+    "@revenant/oracle": "workspace:*",
+    "@types/node": "^24.19.4",
+    "fast-check": "^4.11.0",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

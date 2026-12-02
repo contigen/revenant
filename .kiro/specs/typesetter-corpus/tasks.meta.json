@@ -31,6 +31,10 @@
     "5.4 Write the PDF round-trip property": {
       "status": "passed",
       "lastRunTimestamp": 1796177085383
+    },
+    "8.2 Write the validation-rejection property": {
+      "status": "passed",
+      "lastRunTimestamp": 1796190176163
     }
   },
   "executionHistory": {
@@ -350,6 +354,11 @@
         "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
         "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
         "timestamp": 1796186340590
+      },
+      {
+        "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796186521949
       }
     ],
     "8.1 Scaffold `apps/typesetter` and implement the command": [
@@ -357,6 +366,16 @@
         "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
         "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
         "timestamp": 1796174894481
+      },
+      {
+        "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796186522770
+      },
+      {
+        "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796188402225
       }
     ],
     "8.2 Write the validation-rejection property": [
@@ -364,6 +383,16 @@
         "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
         "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
         "timestamp": 1796174894987
+      },
+      {
+        "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796188403405
+      },
+      {
+        "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796189958114
       }
     ],
     "8.3 Scaffold `apps/cli` and implement the dispatcher": [
@@ -371,6 +400,16 @@
         "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
         "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
         "timestamp": 1796174895488
+      },
+      {
+        "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796188404404
+      },
+      {
+        "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796189959034
       }
     ],
     "9. Checkpoint: CLI complete": [
@@ -378,6 +417,11 @@
         "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
         "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
         "timestamp": 1796174896057
+      },
+      {
+        "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796189960837
       }
     ],
     "10.1 Write `corpus/game.bas`": [
@@ -483,6 +527,13 @@
         "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
         "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
         "timestamp": 1796186339867
+      }
+    ],
+    "8. Implement the typeset command and the dispatcher": [
+      {
+        "executionId": "c5ebe6b7-bc89-4655-9a5a-58d3fe551418",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796189959968
       }
     ]
   }

@@ -110,21 +110,21 @@ Environment (from `docs/decisions.md`): Node 24.2.0, pnpm 10.34.9; `x64sc` and `
     - `tools/license-report/report.mjs`: read each manifest's `dependencies` as well as `devDependencies`; regenerate the table in `docs/licenses.md`; confirm `pdf-lib` MIT, `@pdf-lib/standard-fonts` MIT, `@pdf-lib/upng` MIT, `pako` MIT/Zlib, `tslib` 0BSD, `pdfjs-dist` Apache-2.0 and `parse5` MIT
     - _Requirements: 1.9, 8.5_
 
-- [-] 7. Checkpoint: engine complete
+- [x] 7. Checkpoint: engine complete
   - Ensure all tests pass, ask the user if questions arise.
   - Run `pnpm test`, `pnpm typecheck`, `pnpm lint` and `pnpm guard:listings` from the root; all exit 0
   - Commit with `git add packages/typesetter packages/core packages/dialects tools/license-report docs/licenses.md .kiro/specs/typesetter-corpus` and message `feat(typesetter): program model, layout, HTML/PDF/truth renderers and dialect registry`
 
-- [ ] 8. Implement the typeset command and the dispatcher
-  - [~] 8.1 Scaffold `apps/typesetter` and implement the command
+- [x] 8. Implement the typeset command and the dispatcher
+  - [x] 8.1 Scaffold `apps/typesetter` and implement the command
     - `apps/typesetter/package.json`: name `@revenant/typesetter-app`, private, `"type": "module"`, `exports` `"./cli"` → `./src/cli/typeset.ts`, `test`/`typecheck` scripts, dependencies `@revenant/typesetter` and `@revenant/dialects`, dev dependencies `vitest`, `fast-check`, `@revenant/oracle` (workspace), `@types/node`, `typescript`; `tsconfig.json` and `vitest.config.ts` as in task 2.1
     - `apps/typesetter/src/cli/typeset.ts`: export `CliIo` and `runTypeset(io)`; parse arguments over `io.argv` (no external parser), resolve `--dialect` with `findDialect`, read input bytes and decode Latin-1, run `parseProgram`/`layout`/`renderHtml`/`renderPdf` and optional `buildTruth`/`renderTruth`, compute all outputs before writing, then `mkdirp` and `writeFile`; map errors to exit codes 0/1/2/3 and rethrow others; print one line per written file
     - _Requirements: 1.2, 11.4, 11.5, 11.6, 11.7, 11.8, 11.10, 11.11, 11.12_
-  - [~] 8.2 Write the validation-rejection property
+  - [x] 8.2 Write the validation-rejection property
     - `apps/typesetter/test/properties/p09-validation-rejection.test.ts` (drive `runTypeset` through a recording fake `CliIo`)
     - **Property 9: Validation rejects a defect and writes nothing**
     - **Validates: Requirements 4.3, 4.4, 4.5, 4.6, 4.7, 4.8, 4.9, 4.10, 11.7, 11.10, 15.2**
-  - [~] 8.3 Scaffold `apps/cli` and implement the dispatcher
+  - [x] 8.3 Scaffold `apps/cli` and implement the dispatcher
     - `apps/cli/package.json`: name `@revenant/cli`, private, `"type": "module"`, `test`/`typecheck` scripts, dependency `@revenant/typesetter-app`, dev dependencies `vitest`, `@types/node`, `typescript`; `tsconfig.json` and `vitest.config.ts` as in task 2.1
     - `apps/cli/src/main.ts`: build the real `CliIo` from `node:fs`/`node:process`, map `typeset` → `runTypeset`, read the command from `process.argv[2]`, run it and `process.exit` with its code; unknown/missing command → usage to stderr, exit 2; `--help` → usage to stdout, exit 0; uncaught throw → stderr, exit 4
     - Add the root `revenant` script: `node --disable-warning=ExperimentalWarning apps/cli/src/main.ts`
@@ -133,7 +133,7 @@ Environment (from `docs/decisions.md`): Node 24.2.0, pnpm 10.34.9; `x64sc` and `
     - `apps/typesetter/test/typeset.test.ts` and `apps/cli/test/main.test.ts`: dispatch of a known command and its code; no/unknown command → stderr, exit 2; `--help` → stdout, exit 0; a success run through a fake `CliIo` recording writes; bad arguments → exit 2; a throwing `CliIo` → exit 3; an internal error → exit 4; only the named input is read and no stdin is read; a type-stripping load test that runs one `typeset` end to end through a fake `CliIo`
     - _Requirements: 2.4, 11.1, 11.2, 11.3, 11.5, 11.6, 11.8, 11.9, 11.11_
 
-- [~] 9. Checkpoint: CLI complete
+- [-] 9. Checkpoint: CLI complete
   - Ensure all tests pass, ask the user if questions arise.
   - Run `pnpm test`, `pnpm typecheck`, `pnpm lint` and `pnpm guard:listings` from the root; all exit 0
   - Commit with `git add apps package.json .kiro/specs/typesetter-corpus` and message `feat(typesetter): typeset command and pnpm revenant dispatcher`
