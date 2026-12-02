@@ -186,7 +186,7 @@ Environment (from `docs/decisions.md`): Node 24.2.0, pnpm 10.34.9; `x64sc` and `
   - `docs/HUMAN_TODO.md`: H2 (print `corpus/page.pdf` on A4 at 100 %, photograph into `corpus/photos/` as `straight.jpg`, `skewed.jpg` ~10°, `dim.jpg`, each ≤ ~3 MB JPEG, then commit); H3 (category by 3 Dec 2026); H4 (public YouTube demo < 3 min, no third-party trademarks or copyrighted music); H5 (blog post mentioning Kiroween 2026); H6 (social post starting `#KiroweenHackathon26`); H7 (Devpost by 3 Dec 2026); H8 (Kiro credits); and the pending items: push the unpushed local commits (list each hash, including this feature's if its push failed), confirm both `.kiro/hooks/` hooks fire in a fresh Kiro session, and add the `KIRO_API_KEY` repository secret for the CI `kiro-review` job
   - _Requirements: 17.1, 17.2, 17.3_
 
-- [-] 16. Final verification, commit and push
+- [x] 16. Final verification, commit and push
   - Ensure all tests pass, ask the user if questions arise.
   - Run `pnpm test`, `pnpm typecheck`, `pnpm lint` and `pnpm guard:listings` from the root; all exit 0
   - Confirm `git status --porcelain` lists nothing under `local/`
@@ -194,7 +194,7 @@ Environment (from `docs/decisions.md`): Node 24.2.0, pnpm 10.34.9; `x64sc` and `
   - Run `git push origin HEAD` (never force); if the push is blocked or does not finish, append the unpushed commit hashes to `docs/HUMAN_TODO.md`
   - _Requirements: 16.4, 18.1, 18.2, 18.3, 18.4_
 
-- [~] 17. Stop for H2 photos
+- [ ] 17. Stop for H2 photos
   - This is the H2_Gate: after `corpus/page.pdf` is committed and the push is attempted, STOP and ask the human to print `corpus/page.pdf` and take the three photos named in `docs/HUMAN_TODO.md` into `corpus/photos/`, then commit them
   - Run no further task in this feature past this gate
   - _Requirements: 17.4, 18.4_
