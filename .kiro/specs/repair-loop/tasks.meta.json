@@ -462,6 +462,11 @@
         "executionId": "c9a99570-1ec6-482e-81f4-99add76310df",
         "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
         "timestamp": 1796243345024
+      },
+      {
+        "executionId": "c9a99570-1ec6-482e-81f4-99add76310df",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796243549941
       }
     ],
     "11.1 Update `structure.md`, `algorithm.md` and record decisions": [
@@ -469,6 +474,16 @@
         "executionId": "cdb81b3d-9bb5-4b10-afe4-41c4b50ef671",
         "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
         "timestamp": 1796235319565
+      },
+      {
+        "executionId": "c9a99570-1ec6-482e-81f4-99add76310df",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796243857234
+      },
+      {
+        "executionId": "c9a99570-1ec6-482e-81f4-99add76310df",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796244544695
       }
     ],
     "11.2 Append the evidence-log entry": [
@@ -476,6 +491,16 @@
         "executionId": "cdb81b3d-9bb5-4b10-afe4-41c4b50ef671",
         "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
         "timestamp": 1796235319926
+      },
+      {
+        "executionId": "c9a99570-1ec6-482e-81f4-99add76310df",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796243857899
+      },
+      {
+        "executionId": "c9a99570-1ec6-482e-81f4-99add76310df",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796244545855
       }
     ],
     "12. Final verification, commit and push": [
@@ -483,6 +508,11 @@
         "executionId": "cdb81b3d-9bb5-4b10-afe4-41c4b50ef671",
         "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
         "timestamp": 1796235320280
+      },
+      {
+        "executionId": "c9a99570-1ec6-482e-81f4-99add76310df",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796244547382
       }
     ],
     "2. Scaffold the `@revenant/repair` package": [
@@ -532,6 +562,44 @@
         "executionId": "c9a99570-1ec6-482e-81f4-99add76310df",
         "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
         "timestamp": 1796243319362
+      }
+    ],
+    "10.1 Write the synthetic corpus recovery integration test": [
+      {
+        "executionId": "c9a99570-1ec6-482e-81f4-99add76310df",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796243550949
+      },
+      {
+        "executionId": "c9a99570-1ec6-482e-81f4-99add76310df",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796243855734
+      }
+    ],
+    "10.2 Write the page performance test": [
+      {
+        "executionId": "c9a99570-1ec6-482e-81f4-99add76310df",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796243551594
+      },
+      {
+        "executionId": "c9a99570-1ec6-482e-81f4-99add76310df",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796243856615
+      }
+    ],
+    "10. Integration and performance tests": [
+      {
+        "executionId": "c9a99570-1ec6-482e-81f4-99add76310df",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796243856180
+      }
+    ],
+    "11. Update steering, algorithm and evidence docs": [
+      {
+        "executionId": "c9a99570-1ec6-482e-81f4-99add76310df",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796244546557
       }
     ]
   }

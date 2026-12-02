@@ -142,31 +142,31 @@ Environment (from `docs/decisions.md`): Node 24.2.0, pnpm 10.34.9; everything he
     - **Property 10: Noise injector determinism**
     - **Validates: Requirements 12.2, 12.4**
 
-- [-] 9. Checkpoint: full API complete
+- [x] 9. Checkpoint: full API complete
   - Ensure all tests pass, ask the user if questions arise.
   - Run `pnpm test`, `pnpm typecheck`, `pnpm lint` and `pnpm guard:listings` from the root; all exit 0
   - Commit with `git add packages/repair .kiro/specs/repair-loop` and message `feat(repair): selection, boot reopen, noise injector and public API`
 
-- [ ] 10. Integration and performance tests
-  - [ ]\* 10.1 Write the synthetic corpus recovery integration test
+- [x] 10. Integration and performance tests
+  - [x]\* 10.1 Write the synthetic corpus recovery integration test
     - `packages/repair/test/integration/corpus-recovery.test.ts`: read `corpus/truth.json`, run `injectNoise` for 20 fixed seeds with and without synthetic confidence, `repairPage` each, print the five recovery counts labelled synthetic and explicitly not a G1 result; assert the counts sum to the line count and every candidate meets the Survivor conditions; assert no recovery rate
     - Record the printed counts, seeds, profile and command in `docs/decisions.md`
     - _Requirements: 12.5, 12.6, 12.7_
-  - [ ]\* 10.2 Write the page performance test
+  - [x]\* 10.2 Write the page performance test
     - `packages/repair/test/perf/page.perf.test.ts` (Perf_Project): repair the noisy 32-line corpus page with default options from a fixed seed within 3,000 ms; record the measured time, seed and command in `docs/decisions.md`
     - _Requirements: 13.1, 13.2, 13.3_
 
-- [ ] 11. Update steering, algorithm and evidence docs
-  - [~] 11.1 Update `structure.md`, `algorithm.md` and record decisions
+- [x] 11. Update steering, algorithm and evidence docs
+  - [x] 11.1 Update `structure.md`, `algorithm.md` and record decisions
     - `.kiro/steering/structure.md`: list `packages/repair` as `(exists)` with a one-line description
     - `docs/algorithm.md`: add a section describing the incremental (delta) checksum form in the project's own words
     - `docs/decisions.md`: record the package placement, the `LinearChecksum` hook, the search/status rules and defaults, the `O`/`D` and `O`/`Q` confusion pairs with their effect on the confusion-set tests, and (from task 10) the synthetic integration counts and the perf time, each with date, decision, reason and evidence
     - _Requirements: 1.6, 8.7, 15.2, 16.2_
-  - [~] 11.2 Append the evidence-log entry
+  - [x] 11.2 Append the evidence-log entry
     - `docs/kiro-log.md`: append one entry with the template bullets (Kiro feature used / What I asked / What Kiro produced / What went wrong or surprised me / Evidence), written from real results only
     - _Requirements: 16.3_
 
-- [~] 12. Final verification, commit and push
+- [-] 12. Final verification, commit and push
   - Ensure all tests pass, ask the user if questions arise.
   - Run `pnpm test`, `pnpm typecheck`, `pnpm lint` and `pnpm guard:listings` from the root; all exit 0
   - Commit with `git add docs .kiro/steering .kiro/specs/repair-loop` and message `docs(repair): algorithm delta form, structure, decisions and evidence log`

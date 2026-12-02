@@ -7,9 +7,6 @@ export default defineConfig({
     // group, after every other test file has finished, instead of competing
     // for CPU with the parallel property-test workers. `include` lives in
     // each project because `extends: true` merges arrays.
-    // `passWithNoTests` keeps `vitest run` green while the perf project has
-    // no files yet (test/perf/ is added by a later task).
-    passWithNoTests: true,
     projects: [
       {
         extends: true,

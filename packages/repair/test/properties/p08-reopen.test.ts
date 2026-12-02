@@ -52,6 +52,9 @@ import { formatRawLine, type RawLine } from '../../src/split.ts'
 import { programText, type TruthLine } from '../arbitraries.ts'
 
 const NUM_RUNS = 200
+// Each run repairs and reopens a page of up to 7 lines. Alone this takes about
+// 2 s, but under the parallel root `pnpm test` it passed Vitest's default 5 s.
+const TIMEOUT_MS = 60_000
 
 /** BASIC V2 `DATA` token byte. */
 const DATA_TOKEN = 0x83
@@ -311,71 +314,75 @@ const seen = {
 }
 
 describe('Property 8: Reopen correctness', () => {
-  it('reopens exactly the expected targets and leaves the rest as stated', () => {
-    fc.assert(
-      fc.property(
-        fc.array(lineSpec, { minLength: 1, maxLength: 7 }),
-        fc.option(failureSpec, { nil: undefined }),
-        failureSpec,
-        (specs, priorSpec, spec) => {
-          let page = buildPage(specs)
-          // Sometimes an earlier reopen leaves reopened lines on the page.
-          if (priorSpec !== undefined) {
-            page = reopenFromBootFailure(
-              page,
-              failureOf(page, priorSpec),
-              dialect,
-            ).page
-          }
-          const failure = failureOf(page, spec)
-          const snapshot = structuredClone(page)
-          const expected = expectedTargets(page, failure)
-
-          const result = reopenFromBootFailure(page, failure, dialect)
-
-          expect(page).toStrictEqual(snapshot)
-          expect(result.reopened).toEqual(expected.targets)
-          seen.runs++
-
-          if (expected.targets.length === 0) {
-            seen.noMatch++
-            expect(result.page).toStrictEqual(snapshot)
-            return
-          }
-          seen.match++
-          if (expected.targets.some(i => !expected.named.includes(i))) {
-            if (failure.message === 'OUT OF DATA') seen.outOfDataAdded++
-            else seen.neighbourAdded++
-          }
-
-          expect(result.page.dialect).toBe(page.dialect)
-          expect(result.page.options).toEqual(page.options)
-          expect(result.page.lines).toHaveLength(page.lines.length)
-          const targets = new Set(expected.targets)
-          page.lines.forEach((before, i) => {
-            const after = result.page.lines[i]
-            expect(after).toBeDefined()
-            if (after === undefined) return
-            if (targets.has(i)) {
-              if (isPinned(before)) seen.pinnedTarget++
-              checkTarget(before, after)
-            } else {
-              if (isPinned(before)) seen.pinnedOther++
-              if (before.resolution === 'excluded') seen.excludedOther++
-              checkOther(before, after)
+  it(
+    'reopens exactly the expected targets and leaves the rest as stated',
+    () => {
+      fc.assert(
+        fc.property(
+          fc.array(lineSpec, { minLength: 1, maxLength: 7 }),
+          fc.option(failureSpec, { nil: undefined }),
+          failureSpec,
+          (specs, priorSpec, spec) => {
+            let page = buildPage(specs)
+            // Sometimes an earlier reopen leaves reopened lines on the page.
+            if (priorSpec !== undefined) {
+              page = reopenFromBootFailure(
+                page,
+                failureOf(page, priorSpec),
+                dialect,
+              ).page
             }
-          })
-        },
-      ),
-      { numRuns: NUM_RUNS },
-    )
-    console.log('Property 8 coverage:', seen)
-    // Guard against a vacuous run: each branch is reached (about 15–135
-    // times per 200 runs when this was written).
-    for (const [branch, count] of Object.entries(seen)) {
-      expect(count, branch).toBeGreaterThan(0)
-    }
-  })
+            const failure = failureOf(page, spec)
+            const snapshot = structuredClone(page)
+            const expected = expectedTargets(page, failure)
+
+            const result = reopenFromBootFailure(page, failure, dialect)
+
+            expect(page).toStrictEqual(snapshot)
+            expect(result.reopened).toEqual(expected.targets)
+            seen.runs++
+
+            if (expected.targets.length === 0) {
+              seen.noMatch++
+              expect(result.page).toStrictEqual(snapshot)
+              return
+            }
+            seen.match++
+            if (expected.targets.some(i => !expected.named.includes(i))) {
+              if (failure.message === 'OUT OF DATA') seen.outOfDataAdded++
+              else seen.neighbourAdded++
+            }
+
+            expect(result.page.dialect).toBe(page.dialect)
+            expect(result.page.options).toEqual(page.options)
+            expect(result.page.lines).toHaveLength(page.lines.length)
+            const targets = new Set(expected.targets)
+            page.lines.forEach((before, i) => {
+              const after = result.page.lines[i]
+              expect(after).toBeDefined()
+              if (after === undefined) return
+              if (targets.has(i)) {
+                if (isPinned(before)) seen.pinnedTarget++
+                checkTarget(before, after)
+              } else {
+                if (isPinned(before)) seen.pinnedOther++
+                if (before.resolution === 'excluded') seen.excludedOther++
+                checkOther(before, after)
+              }
+            })
+          },
+        ),
+        { numRuns: NUM_RUNS },
+      )
+      console.log('Property 8 coverage:', seen)
+      // Guard against a vacuous run: each branch is reached (about 15–135
+      // times per 200 runs when this was written).
+      for (const [branch, count] of Object.entries(seen)) {
+        expect(count, branch).toBeGreaterThan(0)
+      }
+    },
+    TIMEOUT_MS,
+  )
 
   it('returns a deep-equal page and no targets for an unmatched line number', () => {
     fc.assert(

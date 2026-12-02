@@ -29,6 +29,9 @@ import type { RawLine } from '../../src/split.ts'
 import { confusedLine } from '../arbitraries.ts'
 
 const NUM_RUNS = 150
+// Each run repairs a page three times. Alone this takes about 2 s, but under
+// the parallel root `pnpm test` it passed Vitest's default 5 s per test.
+const TIMEOUT_MS = 60_000
 
 /** A confused line, optionally with a per-character confidence array. */
 const pageLine = fc
@@ -93,33 +96,35 @@ const shuffledSets: fc.Arbitrary<Record<string, string[]>> = fc
   })
 
 /** Each key's members, sorted, so mappings compare regardless of order. */
-function normalised(
-  sets: Record<string, string[]>,
-): Record<string, string[]> {
+function normalised(sets: Record<string, string[]>): Record<string, string[]> {
   return Object.fromEntries(
     Object.entries(sets).map(([key, members]) => [key, [...members].sort()]),
   )
 }
 
 describe('Property 5: Determinism and order independence', () => {
-  it('repairPage is deep-equal when repeated and under a reordered confusion map', () => {
-    fc.assert(
-      fc.property(page, options, shuffledSets, (lines, opts, sets) => {
-        const shuffled: DialectPlugin = { ...dialect, confusionSets: sets }
-        // The reordered plugin is a different object with the same mapping.
-        expect(shuffled.confusionSets).not.toBe(dialect.confusionSets)
-        expect(normalised(sets)).toStrictEqual(
-          normalised(dialect.confusionSets),
-        )
+  it(
+    'repairPage is deep-equal when repeated and under a reordered confusion map',
+    () => {
+      fc.assert(
+        fc.property(page, options, shuffledSets, (lines, opts, sets) => {
+          const shuffled: DialectPlugin = { ...dialect, confusionSets: sets }
+          // The reordered plugin is a different object with the same mapping.
+          expect(shuffled.confusionSets).not.toBe(dialect.confusionSets)
+          expect(normalised(sets)).toStrictEqual(
+            normalised(dialect.confusionSets),
+          )
 
-        const first = repairPage(lines, dialect, opts)
-        const second = repairPage(lines, dialect, opts)
-        expect(second).toStrictEqual(first)
+          const first = repairPage(lines, dialect, opts)
+          const second = repairPage(lines, dialect, opts)
+          expect(second).toStrictEqual(first)
 
-        const reordered = repairPage(lines, shuffled, opts)
-        expect(reordered).toStrictEqual(first)
-      }),
-      { numRuns: NUM_RUNS },
-    )
-  })
+          const reordered = repairPage(lines, shuffled, opts)
+          expect(reordered).toStrictEqual(first)
+        }),
+        { numRuns: NUM_RUNS },
+      )
+    },
+    TIMEOUT_MS,
+  )
 })

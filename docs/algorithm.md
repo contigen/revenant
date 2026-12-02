@@ -150,3 +150,65 @@ step. A line whose total passes 65535 simply wraps: for our line
   memory. The committed, repeatable form of the agreement check is the oracle-agreement
   property test (checksum-engine task 10.1), which skips when `x64sc` or
   `local/proofreader.bas` is absent.
+
+## Incremental form, used by the repair search
+
+The repair engine (`@revenant/repair`) tries many readings of one OCR line, each a few
+characters away from what OCR read. It does not have to rescan the line for each one,
+because the total before the fold (steps 1–3) is a weighted sum:
+
+`total = (seed + Σ value(c) × weight(c)) mod 65536`
+
+The seed is the line number plus the contribution of its own digits, so it is fixed for
+a given line number. Each character of the statement text has a weight:
+
+- its 1-based counted position, if the scan counts it (any non-space character, and a
+  space inside quotes);
+- 0 for a space outside quotes, which the scan skips;
+- 0 for a trailing space, at or after the last non-space character, because the screen
+  editor drops it before the scan.
+
+**Substitutions that keep the structure.** Suppose one character at a counted position
+`p` changes from value `a` to value `b`, and neither the old nor the new character is a
+space or a quotation mark. The quote state does not flip, no space starts or stops being
+skipped, and the last non-space character stays where it was. Every other character
+therefore keeps its weight, and the total changes by exactly `(b − a) × p`, modulo 65536. Several such substitutions in one reading add up: the new total is the old total
+plus the sum of their changes, reduced modulo 65536. Steps 4 and 5 (fold and letters)
+then give the new code as usual.
+
+**Structural characters need a full recomputation.** The space and the quotation mark are
+structural. Changing a quotation mark into something else, or something else into one,
+flips the quote state for the rest of the line, so later spaces start or stop counting
+and every later position can move. Changing a space into another character, or another
+character into a space, adds or removes a counted character (and can move the end of the
+line), which shifts every later position by one. For these the weights of other
+characters change, so the total has to be computed again from the start. A weight of 0
+on a space means only that the space adds nothing as it stands; it is not the weight a
+replacement character would get there.
+
+A different line number changes the seed, the digits scanned and, when the number of
+digits changes, every position in the text. The repair engine treats each candidate line
+number as a new base and scans the text once for it. The code letters never enter the
+total, so a reading that changes only the code letters needs no new total at all.
+
+**How the search uses it.** For each line read by OCR, the engine asks the dialect once
+(per candidate line number) for the base total and the weight of every text character.
+A candidate that changes only non-structural text characters then costs one
+multiplication and one addition per changed character, plus the fold and the letter
+lookup, instead of a scan of the whole line. A candidate that touches a space or a
+quotation mark is scanned in full. A dialect that does not describe its checksum this way
+is checked with its plain checksum for every candidate, and gets the same results, only
+more slowly.
+
+Example, using the worked example above: `10 PRINT "HI"` has total 4168, and its last
+`I` (value 73) is at counted position 10. Reading that `I` as `O` (value 79) changes the
+total by `(79 − 73) × 10 = 60`, to 4228 (`$1084`). `$84 XOR $10 = $94`, so the code of
+`10 PRINT "HO"` is `E` (low four bits 4) then `K` (high four bits 9): **`EK`**, the same
+as a full scan gives.
+
+The dialect states this form in its `linearChecksum` member, and a property test
+(repair-loop Property 11) checks for generated line numbers and texts that the weighted
+sum gives the same code as the checksum itself, and that a single non-structural
+substitution updated this way gives the same total as a full recomputation. See
+`docs/decisions.md`, entry "2026-12-02: `LinearChecksum` hook and the dialect's
+`linear.ts`".
