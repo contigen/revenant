@@ -551,6 +551,11 @@
         "executionId": "a1e67161-f73b-4a2a-b4fd-034f2b120e03",
         "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
         "timestamp": 1796270576861
+      },
+      {
+        "executionId": "a1e67161-f73b-4a2a-b4fd-034f2b120e03",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796270930774
       }
     ],
     "14.2 Regenerate the sample from the real photo when it exists": [
@@ -558,6 +563,16 @@
         "executionId": "1bd26d79-261a-4944-beec-7feb6ac1c71f",
         "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
         "timestamp": 1796251074937
+      },
+      {
+        "executionId": "a1e67161-f73b-4a2a-b4fd-034f2b120e03",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796270931762
+      },
+      {
+        "executionId": "96fe8754-4257-4b08-b45d-cc61ddb1c098",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796274821930
       }
     ],
     "15.1 Update `structure.md` and `tech.md`": [
@@ -565,6 +580,16 @@
         "executionId": "1bd26d79-261a-4944-beec-7feb6ac1c71f",
         "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
         "timestamp": 1796251075280
+      },
+      {
+        "executionId": "a1e67161-f73b-4a2a-b4fd-034f2b120e03",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796270932832
+      },
+      {
+        "executionId": "96fe8754-4257-4b08-b45d-cc61ddb1c098",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796274823039
       }
     ],
     "15.2 Regenerate the licence table": [
@@ -572,6 +597,16 @@
         "executionId": "1bd26d79-261a-4944-beec-7feb6ac1c71f",
         "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
         "timestamp": 1796251075645
+      },
+      {
+        "executionId": "a1e67161-f73b-4a2a-b4fd-034f2b120e03",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796270933317
+      },
+      {
+        "executionId": "96fe8754-4257-4b08-b45d-cc61ddb1c098",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796274823684
       }
     ],
     "15.3 Record the decisions": [
@@ -579,6 +614,16 @@
         "executionId": "1bd26d79-261a-4944-beec-7feb6ac1c71f",
         "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
         "timestamp": 1796251075991
+      },
+      {
+        "executionId": "96fe8754-4257-4b08-b45d-cc61ddb1c098",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796274922722
+      },
+      {
+        "executionId": "96fe8754-4257-4b08-b45d-cc61ddb1c098",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796275550939
       }
     ],
     "15.4 Append the evidence-log entry": [
@@ -586,6 +631,16 @@
         "executionId": "1bd26d79-261a-4944-beec-7feb6ac1c71f",
         "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
         "timestamp": 1796251076350
+      },
+      {
+        "executionId": "96fe8754-4257-4b08-b45d-cc61ddb1c098",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796274923325
+      },
+      {
+        "executionId": "96fe8754-4257-4b08-b45d-cc61ddb1c098",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796275551542
       }
     ],
     "16. Final verification, commit and push": [
@@ -593,6 +648,11 @@
         "executionId": "1bd26d79-261a-4944-beec-7feb6ac1c71f",
         "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
         "timestamp": 1796251076697
+      },
+      {
+        "executionId": "96fe8754-4257-4b08-b45d-cc61ddb1c098",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796275573025
       }
     ],
     "1. Scaffold the workspace packages": [
@@ -670,6 +730,32 @@
         "executionId": "a1e67161-f73b-4a2a-b4fd-034f2b120e03",
         "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
         "timestamp": 1796270576222
+      }
+    ],
+    "14.1 Write and run the synthetic accuracy test": [
+      {
+        "executionId": "a1e67161-f73b-4a2a-b4fd-034f2b120e03",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796270932290
+      },
+      {
+        "executionId": "96fe8754-4257-4b08-b45d-cc61ddb1c098",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796274820846
+      }
+    ],
+    "14. Synthetic accuracy and real-photo regeneration": [
+      {
+        "executionId": "96fe8754-4257-4b08-b45d-cc61ddb1c098",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796274822318
+      }
+    ],
+    "15. Update steering, licences and records": [
+      {
+        "executionId": "96fe8754-4257-4b08-b45d-cc61ddb1c098",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796275552025
       }
     ]
   }

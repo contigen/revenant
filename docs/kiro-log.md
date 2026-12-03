@@ -195,3 +195,61 @@ Each entry uses this template:
   - Counts and time: from `packages/repair`, `pnpm exec vitest run --project unit --silent=false test/integration/corpus-recovery.test.ts` and `pnpm exec vitest run --project perf --silent=false`, run on 2026-12-02.
   - Commits and refs: `915fcde`, `aec4445`, `29ab5f4`; the task-12 commit with the message `docs(repair): algorithm delta form, structure, decisions and evidence log`; `git log --oneline origin/main..HEAD`; `docs/HUMAN_TODO.md`.
   - The failed and stalled spec runs, the run started in parallel with `ocr-adapters`, the validation of the spec files, the perf sanity run's collision on one corpus line, and the format-on-save incident: none in repository (reported by the developer, not independently verified).
+
+## 2026-12-03 — ocr-adapters: spec, OCR adapters, synthetic render, corpus OCR cache and the `repair` command (tasks 1–15)
+
+- **Kiro feature used:** Specs, requirements-first workflow (`.kiro/specs/ocr-adapters/.config.kiro` records `"workflowType": "requirements-first"`), with the spec written by Kiro's spec workflow sub-agent; spec task execution through spec-task-execution sub-agents, run in the waves of the Task Dependency Graph at the end of `tasks.md`, with property-based testing (fast-check) and PBT status tracking in `tasks.meta.json`; the `inclusion: always` steering files `.kiro/steering/tech.md` and `.kiro/steering/structure.md`, updated with the results (task 15.1); the listing guard (`.kiro/hooks/listing-guard.json` and `pnpm guard:listings`, which the checkpoint tasks 9, 13 and 16 run).
+- **What I asked / configured:** A spec named `ocr-adapters` for `@revenant/ocr`: an OCR adapter contract, row selection, a content-addressed cache, image preparation, a Tesseract adapter that runs on the device with a model supplied as npm packages, a bring-your-own-key vision adapter that is off by default, and accuracy metrics against `corpus/truth.json`. It also covers a `./node` entry with an image codec and a file cache, a tool `tools/corpus-images` that renders `corpus/page.pdf` and regenerates the committed OCR cache, and a `pnpm revenant repair` command in `apps/photo-to-playable`. No test may reach the network.
+- **What Kiro produced:**
+  - The spec in `b51f17f` (2026-12-02 23:12, 4 files): `requirements.md` with 17 requirements, `design.md` with 9 correctness properties, and `tasks.md` with 16 top-level tasks.
+  - The browser-safe core in `4372e85` (2026-12-03 00:52, 53 files): `packages/ocr/src/` `types.ts`, `keystore.ts`, `rows.ts`, `cache.ts`, `image.ts`, `tesseract.ts`, `vision.ts`, `accuracy.ts` and the barrel `index.ts`.
+  - The Node path in `9baf8f4` (05:07, 33 files):
+    - the `./node` entry `packages/ocr/src/node/index.ts`, with the `@napi-rs/canvas` codec and the file cache;
+    - `tools/corpus-images` (`pnpm corpus:render` and `pnpm corpus:ocr`);
+    - `corpus/synthetic/page-1.png` (`file` reports `PNG image data, 2480 x 3508`, A4 at 300 DPI);
+    - the cache entry `corpus/ocr/4c4ed221….json` and `corpus/ocr/sample.json`;
+    - `apps/photo-to-playable/src/cli/repair.ts`, `report.ts` and `node-deps.ts`, registered in `apps/cli/src/dispatch.ts`.
+  - Property files `p01` to `p09` in `packages/ocr/test/properties/`. In `.kiro/specs/ocr-adapters/tasks.meta.json`, `pbtResults` has 9 entries, all `passed`: tasks 2.4, 3.2, 3.3, 3.4, 5.2, 6.3, 7.2, 8.2 and 8.3. `executionHistory` has 120 records over 49 task keys, from 3 execution IDs in 1 chat session, between 2026-12-02 23:37 and 2026-12-03 06:15.
+  - **Synthetic accuracy (SYNTHETIC: not G1, not a photo):** `packages/ocr/test/ocr/synthetic-accuracy.test.ts` reads the cached Tesseract page of the synthetic render, so no Tesseract runs.
+    - Before repair: 18 of 32 lines exact, 20 character errors in 1400, CER 1.43 %.
+    - After repair: 18 `VERIFIED` with the truth, 6 `VERIFIED` with other text, 4 `AMBIGUOUS` with no candidate equal to the truth, and 4 `UNRESOLVED`. The CER after repair is 1.79 %.
+    - Of the 6 `VERIFIED` lines with other text, lines 120, 180 and 290 differ only by an extra space outside quotes, which the checksum ignores and BASIC skips. Lines 50, 250 and 260 are wrong. On `x64sc` each stops with `?SYNTAX  ERROR` in that line, yet all three pass `lintOk`.
+  - **Timings (not asserted):** `tesseract.real.test.ts` read the 34 OCR lines in 8.1 s and 8.2 s in the task 10.2 and 11.2 runs, and in 8.3 s in a rerun. One `pnpm revenant repair` run on the render took about 9.8 s.
+- **What went wrong or surprised me:**
+  - **OCR errors the confusion map lacks:**
+    - `$` read as `S` (lines 150, 260). This is the only one a map entry could fix.
+    - An inserted `S` in `A$` → `AS$` and `CHR$` → `CHRS$` (lines 250, 280).
+    - A space inserted inside quotes next to the closing quote (lines 70, 220, 270).
+    - A dropped `D` in `DATA` → `ATA` (lines 300, 310, 320).
+
+    The search makes substitutions only, so the insertions and deletions are out of its reach. `;` read as `:` (lines 50, 250, 280) and `O` read as `0` (line 50) are in the map.
+
+  - **A chance match hid line 50's truth:** the truth is 3 substitutions away, all in the map. A 1-edit candidate (`20` → `2D`) also gives code `FA`. The search completes the best level and the level after it, then stops, so the 3-edit truth was never generated. Lint accepts `TO 2D`, so for now only the boot test catches it. The `x64sc` checks in `docs/decisions.md` show that a "number followed by a letter" lint rule would be wrong in `PRINT` and after `GOTO`/`GOSUB`/`THEN` line numbers.
+  - **Canvas applies EXIF orientation:** `@napi-rs/canvas` `loadImage` already applies JPEG EXIF orientation (design VERIFY 1). The Node codec probes this once with a 4 × 2 JPEG and rotates the image itself only if `loadImage` does not.
+  - **pdfjs-dist 6 dropped an option:** pdfjs-dist 6 removed the `isEvalSupported` option that the design passed, and its `DocumentInitParameters` type rejects it, so the render omits it.
+  - **The preload reaches the worker:** a Node `--import` preload reaches tesseract.js's worker thread (design VERIFY 3). tesseract.js starts that thread with `new Worker(path)` and no options. So the network guard `test/ocr/setup-network-guard.ts` makes `fetch`, socket connects and DNS lookups throw there as well as in the test thread. `worker-thread.test.ts` checks this.
+  - **No build script approved:** pnpm 10 skipped `tesseract.js`'s `opencollective-postinstall` script, as design VERIFY 4 expected. No build script was approved, and neither `ocr-adapters` commit touches `pnpm-workspace.yaml`.
+  - **Network failures:** network failures aborted several sub-agent runs, which were retried.
+  - **Missing licence file:** `BROWSER_ASSETS` copies the licence files of `tesseract.js` and `tesseract.js-core`, but `@tesseract.js-data/eng` 1.0.0 ships none. Adding the Apache-2.0 text beside the hosted eng model is an open item for the `apps` spec.
+  - **No real photos yet:** H2 is still open. `corpus/photos/` does not exist, the task 14.2 run of `pnpm corpus:ocr` printed the H2 message, and `corpus/ocr/sample.json` still names the synthetic render (label `synthetic`). G1, recovery from real photos, is not measured.
+  - **One `x64sc` timeout:** the first `pnpm test` run for this entry failed one `tools/oracle` test (`x64sc failed to start: x64sc session failed: timed out reading $0400`). An immediate rerun of `pnpm --filter @revenant/oracle test` passed 29 of 29. A full rerun then passed every package.
+  - **Pushes pending:** as of this entry, `git log --oneline origin/main..HEAD` prints 17 commits, newest `9baf8f4`. The task-16 commit has not been made yet.
+
+- **Evidence:**
+  - Spec: `.kiro/specs/ocr-adapters/` (`.config.kiro`; `requirements.md` Req 14, 16, 17; `design.md` Properties 1–9 and "VERIFY items"; `tasks.md`, Notes and Task Dependency Graph).
+  - PBT status: `.kiro/specs/ocr-adapters/tasks.meta.json`. Counted with `node -e "const m=JSON.parse(require('fs').readFileSync('.kiro/specs/ocr-adapters/tasks.meta.json','utf8'));const p=Object.values(m.pbtResults);const r=Object.values(m.executionHistory).flat();console.log(p.length,p.filter(x=>x.status==='passed').length,Object.keys(m.executionHistory).length,r.length,new Set(r.map(x=>x.executionId)).size,new Set(r.map(x=>x.chatSessionId)).size)"`, which prints `9 9 49 120 3 1`.
+  - Code and tests:
+    - `packages/ocr/src/`, including `node/index.ts` (orientation probe) and `tesseract.ts` (`BROWSER_ASSETS`);
+    - `packages/ocr/test/properties/`, `packages/ocr/test/ocr/synthetic-accuracy.test.ts`, `tesseract.real.test.ts`, `setup-network-guard.ts` and `worker-thread.test.ts`;
+    - `tools/corpus-images/src/render.ts` (header comment on `isEvalSupported`) and `src/ocr.ts`;
+    - `apps/photo-to-playable/src/cli/`, `corpus/synthetic/page-1.png`, `corpus/ocr/`.
+  - Records:
+    - the `docs/decisions.md` entry "2026-12-03: OCR accuracy on the synthetic render", which holds the printed report, the per-line error table, the line 50 analysis and the `x64sc` lint checks;
+    - the other 2026-12-03 `ocr-adapters` entries in `docs/decisions.md`: "OCR model supply and choice", "Tesseract settings and the offline options", "image preparation split and EXIF orientation" (VERIFY 1), "listing-row rule", "OCR cache key and entry format", "vision request and confidence policy", "`repair` command I/O and exit codes", "synthetic render facts", "ocr-adapters VERIFY items 2 to 6" and "OCR dependency licences";
+    - `docs/licenses.md` (the eng data licence and the hosted-app obligations); `.kiro/steering/tech.md` and `structure.md`; `docs/HUMAN_TODO.md` (H2).
+  - Commands run on 2026-12-03:
+    - `pnpm --filter @revenant/ocr test`: 26 files, 228 tests passed.
+    - `pnpm -r --no-bail test`: 1,123 tests passed across 11 packages (core 411, ocr 228, repair 129, typesetter 105, dialects 84, listing-guard 62, photo-to-playable 37, oracle 29, typesetter-app 16, cli 12, corpus-images 10), with `x64sc` on PATH.
+    - `git log --oneline origin/main..HEAD`.
+  - Commits: `b51f17f`, `4372e85`, `9baf8f4`.
+  - None in repository (reported by the developer, not independently verified): that the spec documents were written by Kiro's spec workflow sub-agent, the aborted sub-agent runs, the pnpm ignored-build message, the H2 message of the task 14.2 `pnpm corpus:ocr` run (`tools/corpus-images/test/ocr.test.ts` covers that path), and the 9.8 s `repair` run.

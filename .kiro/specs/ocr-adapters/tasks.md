@@ -187,37 +187,37 @@ Environment (from `docs/decisions.md` and the design's research): Node 24.2.0, p
     - `apps/cli/test/main.test.ts`: the usage lists `repair`
     - _Requirements: 13.1, 13.3, 13.11, 12.5_
 
-- [-] 13. Checkpoint: Node path, corpus cache and command complete
+- [x] 13. Checkpoint: Node path, corpus cache and command complete
   - Ensure all tests pass, ask the user if questions arise.
   - Run `pnpm test`, `pnpm typecheck`, `pnpm lint` and `pnpm guard:listings` from the root; all exit 0
   - Commit with `git add packages/ocr apps/photo-to-playable apps/cli tools/corpus-images corpus/synthetic corpus/ocr package.json pnpm-lock.yaml` and message `feat(ocr): node codec, synthetic render, corpus OCR cache and repair command`
 
-- [ ] 14. Synthetic accuracy and real-photo regeneration
-  - [ ]\* 14.1 Write and run the synthetic accuracy test
+- [x] 14. Synthetic accuracy and real-photo regeneration
+  - [x]\* 14.1 Write and run the synthetic accuracy test
     - `packages/ocr/test/ocr/synthetic-accuracy.test.ts`: read the Sample_Manifest's Cache_Entry for the Synthetic_Render, `selectRows`, `repairPage`, `compareWithTruth(..., 'synthetic')`; print the report labelled `SYNTHETIC: not a G1 result`; assert only that the counts add up and the rates are within bounds
     - Record in `docs/decisions.md`: the printed numbers, the Cache_Key, the command, the timing of the real Tesseract run from task 10.2 or 11.2, and the OCR errors seen that the confusion map lacks (assumption O11), labelled synthetic
     - _Requirements: 14.6, 14.7_
-  - [~] 14.2 Regenerate the sample from the real photo when it exists
+  - [x] 14.2 Regenerate the sample from the real photo when it exists
     - Run `pnpm corpus:ocr`. If `corpus/photos/straight.jpg` is absent, confirm the run prints the H2 message, leaves `corpus/ocr/sample.json` on the Synthetic_Render and exits 0, and stop here with nothing to commit
     - If the photos exist, check that `corpus/ocr/sample.json` now names `corpus/photos/straight.jpg` with the label `photo`, that the new entries pass `parseCacheEntry`, and that `pnpm test` still passes; real-photo accuracy stays out of scope (G1)
     - _Requirements: 12.2, 12.3_
 
-- [ ] 15. Update steering, licences and records
-  - [~] 15.1 Update `structure.md` and `tech.md`
+- [x] 15. Update steering, licences and records
+  - [x] 15.1 Update `structure.md` and `tech.md`
     - `.kiro/steering/structure.md`: mark `packages/ocr` and `apps/photo-to-playable` `(exists)` with one-line descriptions; add `tools/corpus-images`, `corpus/synthetic/` and `corpus/ocr/`; extend the `corpus/` placement rule to the synthetic render and the cached OCR of the project's own page (regenerated with `pnpm corpus:render` and `pnpm corpus:ocr`, never edited by hand)
     - `.kiro/steering/tech.md` "OCR" and "Network": tesseract.js 7.0.0, the `4.0.0_best_int` eng model supplied as npm packages (no runtime download), `@napi-rs/canvas` for Node decoding, the vision environment variables, and the root scripts `corpus:render` and `corpus:ocr`
     - _Requirements: 17.1, 17.2_
-  - [~] 15.2 Regenerate the licence table
+  - [x] 15.2 Regenerate the licence table
     - Run `node tools/license-report/report.mjs` and replace the table in `docs/licenses.md` with its output; extend "Shipped runtime dependencies" with `tesseract.js`, `tesseract.js-core`, `@tesseract.js-data/eng` and `@napi-rs/canvas`, the Apache-2.0 notice requirement for the copied Model_Files, and the MIT/Apache-2.0 statement for the eng data
     - _Requirements: 16.4_
-  - [~] 15.3 Record the decisions
+  - [x] 15.3 Record the decisions
     - `docs/decisions.md`, each with date, decision, reason and evidence: model supply and choice (sizes and licences as read from the installed packages), Tesseract settings and the offline options, the image-preparation split with the VERIFY 1 orientation finding, the row rule, the cache key and entry format, the vision request and confidence policy, the CLI I/O and exit codes, the Synthetic_Render facts printed by task 11.1, VERIFY 2–5 outcomes, and the licences
     - _Requirements: 16.4, 17.3_
-  - [~] 15.4 Append the evidence-log entry
+  - [x] 15.4 Append the evidence-log entry
     - `docs/kiro-log.md`: one entry `## <date> — ocr-adapters: …` with the template bullets (Kiro feature used / What I asked / configured / What Kiro produced / What went wrong or surprised me / Evidence), written from real results only
     - _Requirements: 17.4_
 
-- [~] 16. Final verification, commit and push
+- [-] 16. Final verification, commit and push
   - Ensure all tests pass, ask the user if questions arise.
   - Run `pnpm test`, `pnpm typecheck`, `pnpm lint` and `pnpm guard:listings` from the root; all exit 0
   - Commit with `git add docs .kiro/steering .kiro/specs/ocr-adapters packages/ocr corpus/ocr` and message `docs(ocr): steering, licences, decisions, synthetic accuracy and evidence log`
