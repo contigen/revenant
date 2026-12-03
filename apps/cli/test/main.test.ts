@@ -75,6 +75,12 @@ describe('runCli', () => {
     expect(f.files).toEqual([])
   })
 
+  it('lists the repair command in the usage (ocr-adapters Req 13.11)', async () => {
+    const f = fakeIo()
+    expect(await runCli(['--help'], f.io)).toBe(0)
+    expect(f.out.join('\n')).toMatch(/^ {2}repair +OCR a listing page/m)
+    expect(f.files).toEqual([])
+  })
   it('passes --help after a command to that command', async () => {
     const f = fakeIo()
     expect(await runCli(['typeset', '--help'], f.io)).toBe(0)

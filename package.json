@@ -11,7 +11,9 @@
     "lint": "eslint . --max-warnings 0",
     "guard:listings": "node --disable-warning=ExperimentalWarning tools/listing-guard/src/cli.ts --all",
     "revenant": "node --disable-warning=ExperimentalWarning apps/cli/src/main.ts",
-    "corpus:typeset": "node --disable-warning=ExperimentalWarning apps/cli/src/main.ts typeset corpus/game.bas --dialect compute-c64-proofreader-2 --out corpus --name page --truth corpus/truth.json --title \"SEANCE - A REVENANT TYPE-IN\""
+    "corpus:typeset": "node --disable-warning=ExperimentalWarning apps/cli/src/main.ts typeset corpus/game.bas --dialect compute-c64-proofreader-2 --out corpus --name page --truth corpus/truth.json --title \"SEANCE - A REVENANT TYPE-IN\"",
+    "corpus:render": "node --disable-warning=ExperimentalWarning tools/corpus-images/src/render-cli.ts",
+    "corpus:ocr": "node --disable-warning=ExperimentalWarning tools/corpus-images/src/ocr-cli.ts"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

@@ -166,7 +166,7 @@ Environment (from `docs/decisions.md`): Node 24.2.0, pnpm 10.34.9; everything he
     - `docs/kiro-log.md`: append one entry with the template bullets (Kiro feature used / What I asked / What Kiro produced / What went wrong or surprised me / Evidence), written from real results only
     - _Requirements: 16.3_
 
-- [-] 12. Final verification, commit and push
+- [x] 12. Final verification, commit and push
   - Ensure all tests pass, ask the user if questions arise.
   - Run `pnpm test`, `pnpm typecheck`, `pnpm lint` and `pnpm guard:listings` from the root; all exit 0
   - Commit with `git add docs .kiro/steering .kiro/specs/repair-loop` and message `docs(repair): algorithm delta form, structure, decisions and evidence log`

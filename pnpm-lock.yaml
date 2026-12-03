@@ -23,6 +23,9 @@ importers:
 
   apps/cli:
     dependencies:
+      '@revenant/photo-to-playable':
+        specifier: workspace:*
+        version: link:../photo-to-playable
       '@revenant/typesetter-app':
         specifier: workspace:*
         version: link:../typesetter

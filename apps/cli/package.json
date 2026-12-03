@@ -8,6 +8,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@revenant/photo-to-playable": "workspace:*",
     "@revenant/typesetter-app": "workspace:*"
   },
   "devDependencies": {

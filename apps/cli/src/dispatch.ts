@@ -11,6 +11,7 @@
  * @packageDocumentation
  */
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { nodeRepairDeps, runRepair } from '@revenant/photo-to-playable/cli'
 import { runTypeset } from '@revenant/typesetter-app/cli'
 import type { CliIo } from '@revenant/typesetter-app/cli'
 
@@ -27,6 +28,12 @@ export const COMMANDS: Readonly<Record<string, Command>> = {
   typeset: {
     run: runTypeset,
     summary: 'typeset a BASIC program as a printable listing with checksums',
+  },
+  repair: {
+    // `nodeRepairDeps` loads no native module and no OCR engine; those load
+    // only when a run asks for them.
+    run: io => runRepair(io, nodeRepairDeps()),
+    summary: 'OCR a listing page and verify or repair each line by checksum',
   },
 }
 

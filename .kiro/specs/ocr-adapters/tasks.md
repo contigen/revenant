@@ -135,13 +135,13 @@ Environment (from `docs/decisions.md` and the design's research): Node 24.2.0, p
     - **Property 6: No network unless vision is enabled with a key and a model**
     - **Validates: Requirements 7.2, 7.3, 16.1, 15.6**
 
-- [-] 9. Checkpoint: browser-safe OCR core complete
+- [x] 9. Checkpoint: browser-safe OCR core complete
   - Ensure all tests pass, ask the user if questions arise.
   - Run `pnpm test`, `pnpm typecheck`, `pnpm lint` and `pnpm guard:listings` from the root; all exit 0
   - Commit with `git add packages/ocr apps/photo-to-playable tools/corpus-images pnpm-lock.yaml .kiro/specs/ocr-adapters` and message `feat(ocr): adapter contract, row selection, cache, tesseract and vision adapters, accuracy`
 
-- [ ] 10. Implement the Node entry
-  - [~] 10.1 Implement `src/node/index.ts`
+- [x] 10. Implement the Node entry
+  - [x] 10.1 Implement `src/node/index.ts`
     - `packages/ocr/src/node/index.ts`: `nodeCodec()` (dynamic import of `@napi-rs/canvas`; `loadImage` → canvas → `getImageData` → `Raster`; `encodePng` via the canvas; orientation: probe whether `loadImage` applies EXIF orientation 6 with an in-memory JPEG and apply `applyOrientation(jpegOrientation(bytes))` only if it does not, recording the finding for task 15.3, design VERIFY 1), `canvasAvailable()`, `nodeTesseractPaths()` (`createRequire(import.meta.url)` resolution of `@tesseract.js-data/eng/package.json` → `4.0.0_best_int`, versions from the installed `package.json` files), `tesseractModelAvailable()`, `fileCacheStore(dir)` (`<dir>/<key>.json`, `mkdir -p` on put, `ENOENT` → `undefined`), `installedVersion(pkg)`
     - _Requirements: 4.2, 4.5, 4.6, 6.7, 10.7_
   - [ ]\* 10.2 Write the OCR_Project tests
@@ -149,13 +149,13 @@ Environment (from `docs/decisions.md` and the design's research): Node 24.2.0, p
     - `node-codec.test.ts` (Synthetic_Render decodes to 2480 × 3508 once task 11.1 has produced it, skipped with a reason before that; an in-memory JPEG with an orientation-6 Exif segment spliced in decodes with swapped dimensions), `file-store.test.ts` (temporary directory round trip, missing key → `undefined`), `tesseract.real.test.ts` (offline recognition of the Synthetic_Render with the default config: the page passes `checkOcrPage`, `selectRows` keeps at least one row, `nodeTesseractPaths().langPath` is a filesystem path; no accuracy asserted); each `describe.skipIf(!tesseractModelAvailable() || !canvas)` with the reason in the title
     - _Requirements: 4.2, 4.5, 6.7, 10.7, 15.11, 16.2_
 
-- [ ] 11. Render the synthetic page and generate the corpus cache
-  - [~] 11.1 Implement the synthetic render
+- [x] 11. Render the synthetic page and generate the corpus cache
+  - [x] 11.1 Implement the synthetic render
     - `tools/corpus-images/src/render.ts`: `renderPdfPage(pdf, { page, dpi })` with `pdfjs-dist/legacy/build/pdf.mjs`, `standardFontDataUrl` set to the installed `pdfjs-dist/standard_fonts/`, `useSystemFonts: false`, `disableFontFace: true`, `isEvalSupported: false`, a white fill, `@napi-rs/canvas`
     - `tools/corpus-images/src/render-cli.ts`: write `corpus/synthetic/page-1.png` at 300 DPI and print the path, size, byte length and SHA-256 labelled `SYNTHETIC render of corpus/page.pdf (not a photo)`
     - Root `package.json`: add the `corpus:render` script; run `pnpm corpus:render` and keep its printed output for task 15.3
     - _Requirements: 11.2, 11.4, 11.5_
-  - [~] 11.2 Implement the corpus OCR regeneration
+  - [x] 11.2 Implement the corpus OCR regeneration
     - `tools/corpus-images/src/ocr.ts`: `regenerateCorpusOcr(deps)` with injected file existence/read/write, adapter factory and output: run the default Tesseract_Adapter with the Node_Codec, wrapped in a Cached_Adapter over `fileCacheStore('corpus/ocr')`, on the Synthetic_Render, then on `corpus/photos/straight.jpg`, `skewed.jpg` and `dim.jpg` where present; write `corpus/ocr/sample.json` (canonical JSON: `schemaVersion`, `image`, `label`, `key`, `note`) naming the photo when `straight.jpg` exists and the Synthetic_Render otherwise; when `straight.jpg` is absent, print that the photo is missing (H2) and the sample stays synthetic, and exit 0
     - `tools/corpus-images/src/ocr-cli.ts` and the root `corpus:ocr` script; run `pnpm corpus:ocr` to create the first `corpus/ocr/<key>.json` and `corpus/ocr/sample.json`
     - _Requirements: 12.1, 12.2, 12.3, 12.4_
@@ -167,15 +167,15 @@ Environment (from `docs/decisions.md` and the design's research): Node 24.2.0, p
     - `packages/ocr/test/sample.test.ts` (unit project, no Tesseract): `corpus/ocr/sample.json`'s key equals `cacheKey` of its image with `tesseractIdentity()` and `{}`; `corpus/ocr/<key>.json` parses with `parseCacheEntry` and its `image.sha256` matches the file
     - _Requirements: 12.5_
 
-- [ ] 12. Implement the repair command
-  - [~] 12.1 Implement `report.ts`
+- [x] 12. Implement the repair command
+  - [x] 12.1 Implement `report.ts`
     - `apps/photo-to-playable/src/cli/report.ts` (pure): `formatLineResult(index, row, lineRepair)` producing the design's printed lines (status label, Row_String as read, `before`/`after` when the chosen candidate has edits, candidate count for `AMBIGUOUS`, reason for `UNRESOLVED`), `summarise(page, selection, adapterId, cache)`, `buildReport(...)` returning the `RepairReport` of the design
     - _Requirements: 13.4, 13.5, 13.6_
-  - [~] 12.2 Implement `repair.ts` and the Node deps
+  - [x] 12.2 Implement `repair.ts` and the Node deps
     - `apps/photo-to-playable/src/cli/repair.ts`: `REPAIR_USAGE` (options, the three environment variables, exit codes), `RepairIo` (structural copy of `CliIo`), `RepairDeps`, `runRepair(io, deps)`: parse arguments like `typeset.ts`; `findDialect`; read the image (exit 3), `sniffMediaType` (exit 1); build the adapter (`tesseract` default, `cached` read-only over `--cache` default `corpus/ocr` with `tesseractIdentity()`, `vision` only with `REVENANT_VISION_API_KEY` and `REVENANT_VISION_MODEL`, else exit 2; `--cache` wraps tesseract and vision read-write); print the vision notice naming the base URL host before the request; `recognize`; `selectRows` (no row → exit 1); `repairPage`; print rows and summary; write `--json` (exit 3 on failure); close the adapter in `finally`; exit 0 when `exportable`, else 1; adapter errors → exit 1
     - `apps/photo-to-playable/src/cli/node-deps.ts`: `nodeRepairDeps()` per the design
     - _Requirements: 13.1, 13.2, 13.3, 13.7, 13.8, 13.9, 13.10, 13.11, 16.1_
-  - [~] 12.3 Register the command in the dispatcher
+  - [x] 12.3 Register the command in the dispatcher
     - `apps/cli/src/dispatch.ts`: add `repair: { run: io => runRepair(io, nodeRepairDeps()), summary: … }` to `COMMANDS`, importing from `@revenant/photo-to-playable/cli` (export `nodeRepairDeps` through the same entry)
     - `apps/cli/package.json`: add `@revenant/photo-to-playable` (workspace) to dependencies; run `pnpm install`
     - _Requirements: 13.1, 13.11_
@@ -187,7 +187,7 @@ Environment (from `docs/decisions.md` and the design's research): Node 24.2.0, p
     - `apps/cli/test/main.test.ts`: the usage lists `repair`
     - _Requirements: 13.1, 13.3, 13.11, 12.5_
 
-- [~] 13. Checkpoint: Node path, corpus cache and command complete
+- [-] 13. Checkpoint: Node path, corpus cache and command complete
   - Ensure all tests pass, ask the user if questions arise.
   - Run `pnpm test`, `pnpm typecheck`, `pnpm lint` and `pnpm guard:listings` from the root; all exit 0
   - Commit with `git add packages/ocr apps/photo-to-playable apps/cli tools/corpus-images corpus/synthetic corpus/ocr package.json pnpm-lock.yaml` and message `feat(ocr): node codec, synthetic render, corpus OCR cache and repair command`
