@@ -233,7 +233,8 @@ Each entry uses this template:
   - **Missing licence file:** `BROWSER_ASSETS` copies the licence files of `tesseract.js` and `tesseract.js-core`, but `@tesseract.js-data/eng` 1.0.0 ships none. Adding the Apache-2.0 text beside the hosted eng model is an open item for the `apps` spec.
   - **No real photos yet:** H2 is still open. `corpus/photos/` does not exist, the task 14.2 run of `pnpm corpus:ocr` printed the H2 message, and `corpus/ocr/sample.json` still names the synthetic render (label `synthetic`). G1, recovery from real photos, is not measured.
   - **One `x64sc` timeout:** the first `pnpm test` run for this entry failed one `tools/oracle` test (`x64sc failed to start: x64sc session failed: timed out reading $0400`). An immediate rerun of `pnpm --filter @revenant/oracle test` passed 29 of 29. A full rerun then passed every package.
-  - **Pushes pending:** as of this entry, `git log --oneline origin/main..HEAD` prints 17 commits, newest `9baf8f4`. The task-16 commit has not been made yet.
+  - **Pushed:** when this entry was written, `git log --oneline origin/main..HEAD` printed 17 commits, newest `9baf8f4`. The push at task 16 sent them and the task-16 commit to `origin/main` (`1031b7d..875746e`).
+  - **Optional tests mostly written already:** the 12 optional test tasks (1.4, 2.5, 3.5, 4.2, 5.3, 6.4, 7.3, 10.2, 11.3, 11.4, 12.4 and 12.5) were found mostly written during the required tasks. The new work was `packages/ocr/test/types.test.ts` and one URL-rejection test for `workerPath` and `corePath` in `packages/ocr/test/tesseract.test.ts`. While several sub-agents ran tests at the same time, `p03-cache-hit-miss` once hit the 5 s timeout (5100 ms); run alone it passed in 1.47 s (reported by the sub-agents, not in repository).
 
 - **Evidence:**
   - Spec: `.kiro/specs/ocr-adapters/` (`.config.kiro`; `requirements.md` Req 14, 16, 17; `design.md` Properties 1–9 and "VERIFY items"; `tasks.md`, Notes and Task Dependency Graph).

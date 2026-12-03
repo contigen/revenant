@@ -28,7 +28,7 @@ Environment (from `docs/decisions.md` and the design's research): Node 24.2.0, p
     - `tsconfig.json` and `vitest.config.ts` as in `tools/listing-guard`; an empty `src/` and `test/` (files added in task 11)
     - Run `pnpm install`
     - _Requirements: 1.6, 11.1_
-  - [ ]\* 1.4 Write the wiring and source-scan tests
+  - [x]\* 1.4 Write the wiring and source-scan tests
     - `packages/ocr/test/source-scan.test.ts`: no file under `packages/ocr/src` outside `src/node/` imports `node:`, `@napi-rs/canvas` or `./node/`; in `packages/ocr/src`, `apps/photo-to-playable/src` and `tools/corpus-images/src`, the strings `fetch(`, `http://` and `https://` occur only in `src/vision.ts`, the `DEFAULT_VISION_BASE_URL` constant and comments
     - _Requirements: 1.4, 16.1, 16.2_
 
@@ -48,7 +48,7 @@ Environment (from `docs/decisions.md` and the design's research): Node 24.2.0, p
     - `packages/ocr/test/properties/p01-row-selection.test.ts`
     - **Property 1: Row selection keeps exactly the listing rows**
     - **Validates: Requirements 3.1, 3.2, 15.1**
-  - [ ]\* 2.5 Write contract and row-selection example tests
+  - [x]\* 2.5 Write contract and row-selection example tests
     - `packages/ocr/test/types.test.ts`: one page per `checkOcrPage` violation; `sniffMediaType` on PNG, JPEG, WebP, truncated and other bytes; `validateRecognizeOptions` bounds
     - `packages/ocr/test/rows.test.ts`: the corpus page built from `@revenant/typesetter`'s `pageText` over `corpus/truth.json` keeps exactly the 32 rows (header and footer dropped); `l0`, `IO` and `S0` line numbers kept; a stub dialect with no confusion sets drops `l0`
     - _Requirements: 2.5, 2.7, 3.3, 3.4_
@@ -69,7 +69,7 @@ Environment (from `docs/decisions.md` and the design's research): Node 24.2.0, p
     - `packages/ocr/test/properties/p04-cache-roundtrip.test.ts`
     - **Property 4: Cache entry round trip**
     - **Validates: Requirements 9.2, 9.3, 15.4**
-  - [ ]\* 3.5 Write cache example tests
+  - [x]\* 3.5 Write cache example tests
     - `packages/ocr/test/cache.test.ts`: one key checked against an independent `node:crypto` SHA-256 of the canonical JSON computed in the test; `parseCacheEntry` errors (wrong `schemaVersion`, missing `page`, confidence length mismatch); a stored entry whose `key` differs is a miss; `readOnly` never writes; `createCachedAdapter({ store })` throws `config`; a miss without inner rejects `cache-miss` with the key; entries contain no timestamp field
     - _Requirements: 9.1, 9.3, 9.4, 10.2, 10.5_
 
@@ -77,7 +77,7 @@ Environment (from `docs/decisions.md` and the design's research): Node 24.2.0, p
   - [x] 4.1 Implement `image.ts`
     - `packages/ocr/src/image.ts`: `Raster`, `ImageCodec`, `grayscale` (BT.601 integer luma, alpha kept), `otsuThreshold` (256-bin, lowest threshold on ties), `binarize`, `jpegOrientation` (walk JPEG segments to APP1 `Exif`, read tag 0x0112 in either byte order; 1 otherwise), `applyOrientation` (EXIF 1–8), `estimateDpi` (`round(height / 11.69)` clamped to 70–1200); all pure
     - _Requirements: 5.3, 6.3, 6.4, 6.5, 6.6_
-  - [ ]\* 4.2 Write image example tests
+  - [x]\* 4.2 Write image example tests
     - `packages/ocr/test/image.test.ts`: grayscale of known pixels; Otsu on a bimodal raster lies between the modes; binarize output is only 0 and 255; `jpegOrientation` on crafted headers for 1–8 in both byte orders, a JPEG without Exif and non-JPEG bytes; `applyOrientation` dimensions for 5–8 and an orientation followed by its inverse giving the original; `estimateDpi` at 3508, 10 and 100,000 pixels
     - _Requirements: 6.4, 6.5, 6.6, 5.3_
 
@@ -105,7 +105,7 @@ Environment (from `docs/decisions.md` and the design's research): Node 24.2.0, p
     - `packages/ocr/test/properties/p07-vision-roundtrip.test.ts`
     - **Property 7: Vision transcription round trip**
     - **Validates: Requirements 7.5, 15.7**
-  - [ ]\* 6.4 Write vision and key-store example tests
+  - [x]\* 6.4 Write vision and key-store example tests
     - `packages/ocr/test/vision.test.ts`: the exact request (URL with and without a trailing `/` on `baseUrl`, headers, body shape, data URL prefix per media type, `detail`); the prompt holds the required instructions; a 401 rejects `http` with the status; a body without `choices` rejects `response`; a key that also appears in the response body is absent from the identity, provenance, error messages and a Cache_Entry made through a Cached_Adapter
     - `packages/ocr/test/keystore.test.ts`: every transition of Req 8 with a fake `StorageLike`
     - _Requirements: 7.3, 7.4, 7.6, 7.7, 7.8, 8.2, 8.3, 8.4, 8.5_
@@ -118,7 +118,7 @@ Environment (from `docs/decisions.md` and the design's research): Node 24.2.0, p
     - `packages/ocr/test/properties/p09-accuracy-metric.test.ts` (uses `repairPage` and `computeC64Proofreader2`)
     - **Property 9: Accuracy metric identity and bounds**
     - **Validates: Requirements 14.2, 14.3, 14.4, 15.9**
-  - [ ]\* 7.3 Write accuracy example tests
+  - [x]\* 7.3 Write accuracy example tests
     - `packages/ocr/test/accuracy.test.ts`: a single substituted character gives CER 1/length and 0 exact; a dropped OCR line leaves one unpaired truth line and the rest paired; an extra OCR line is unpaired; empty truth; the label is carried through
     - _Requirements: 14.2, 14.3, 14.5_
 
@@ -144,7 +144,7 @@ Environment (from `docs/decisions.md` and the design's research): Node 24.2.0, p
   - [x] 10.1 Implement `src/node/index.ts`
     - `packages/ocr/src/node/index.ts`: `nodeCodec()` (dynamic import of `@napi-rs/canvas`; `loadImage` → canvas → `getImageData` → `Raster`; `encodePng` via the canvas; orientation: probe whether `loadImage` applies EXIF orientation 6 with an in-memory JPEG and apply `applyOrientation(jpegOrientation(bytes))` only if it does not, recording the finding for task 15.3, design VERIFY 1), `canvasAvailable()`, `nodeTesseractPaths()` (`createRequire(import.meta.url)` resolution of `@tesseract.js-data/eng/package.json` → `4.0.0_best_int`, versions from the installed `package.json` files), `tesseractModelAvailable()`, `fileCacheStore(dir)` (`<dir>/<key>.json`, `mkdir -p` on put, `ENOENT` → `undefined`), `installedVersion(pkg)`
     - _Requirements: 4.2, 4.5, 4.6, 6.7, 10.7_
-  - [ ]\* 10.2 Write the OCR_Project tests
+  - [x]\* 10.2 Write the OCR_Project tests
     - `packages/ocr/test/ocr/setup-network-guard.ts` (patches `globalThis.fetch`, `net.Socket.prototype.connect` and `dns.lookup` to throw; check whether a `--import` preload reaches tesseract.js's worker thread and use it if so, design VERIFY 3), registered as the `ocr` project's setup file
     - `node-codec.test.ts` (Synthetic_Render decodes to 2480 × 3508 once task 11.1 has produced it, skipped with a reason before that; an in-memory JPEG with an orientation-6 Exif segment spliced in decodes with swapped dimensions), `file-store.test.ts` (temporary directory round trip, missing key → `undefined`), `tesseract.real.test.ts` (offline recognition of the Synthetic_Render with the default config: the page passes `checkOcrPage`, `selectRows` keeps at least one row, `nodeTesseractPaths().langPath` is a filesystem path; no accuracy asserted); each `describe.skipIf(!tesseractModelAvailable() || !canvas)` with the reason in the title
     - _Requirements: 4.2, 4.5, 6.7, 10.7, 15.11, 16.2_
@@ -159,11 +159,11 @@ Environment (from `docs/decisions.md` and the design's research): Node 24.2.0, p
     - `tools/corpus-images/src/ocr.ts`: `regenerateCorpusOcr(deps)` with injected file existence/read/write, adapter factory and output: run the default Tesseract_Adapter with the Node_Codec, wrapped in a Cached_Adapter over `fileCacheStore('corpus/ocr')`, on the Synthetic_Render, then on `corpus/photos/straight.jpg`, `skewed.jpg` and `dim.jpg` where present; write `corpus/ocr/sample.json` (canonical JSON: `schemaVersion`, `image`, `label`, `key`, `note`) naming the photo when `straight.jpg` exists and the Synthetic_Render otherwise; when `straight.jpg` is absent, print that the photo is missing (H2) and the sample stays synthetic, and exit 0
     - `tools/corpus-images/src/ocr-cli.ts` and the root `corpus:ocr` script; run `pnpm corpus:ocr` to create the first `corpus/ocr/<key>.json` and `corpus/ocr/sample.json`
     - _Requirements: 12.1, 12.2, 12.3, 12.4_
-  - [ ]\* 11.3 Write the tool tests
+  - [x]\* 11.3 Write the tool tests
     - `tools/corpus-images/test/render.test.ts` (skips without canvas): two renders of `corpus/page.pdf` give identical bytes, a PNG signature and 2480 × 3508
     - `tools/corpus-images/test/ocr.test.ts` with injected deps and a fake adapter: photo absent → H2 message, synthetic manifest, exit 0; photo present → manifest label `photo` and an entry per photo
     - _Requirements: 11.3, 12.2, 12.3_
-  - [ ]\* 11.4 Write the sample-consistency test
+  - [x]\* 11.4 Write the sample-consistency test
     - `packages/ocr/test/sample.test.ts` (unit project, no Tesseract): `corpus/ocr/sample.json`'s key equals `cacheKey` of its image with `tesseractIdentity()` and `{}`; `corpus/ocr/<key>.json` parses with `parseCacheEntry` and its `image.sha256` matches the file
     - _Requirements: 12.5_
 
@@ -182,7 +182,7 @@ Environment (from `docs/decisions.md` and the design's research): Node 24.2.0, p
   - [ ]\* 12.4 Write repair-command example tests
     - `apps/photo-to-playable/test/repair.test.ts` with a fake `RepairIo` and fake `RepairDeps` (fake adapter pages built in memory from `corpus/truth.json` rows with a few confusions): exit 0 on an exportable page, exit 1 for a page needing a person, non-image bytes, no rows, a `cached` miss and a vision `http` error; exit 2 for each usage error and for vision without either variable (and the fake `fetch` not called); exit 3 for unreadable image and unwritable report; the vision notice; `--help`; the printed before/after lines; the `--json` report fields
     - _Requirements: 13.2, 13.3, 13.4, 13.5, 13.6, 13.7, 13.8, 13.9, 13.10, 13.11_
-  - [ ]\* 12.5 Write the cached end-to-end and dispatcher tests
+  - [x]\* 12.5 Write the cached end-to-end and dispatcher tests
     - `apps/photo-to-playable/test/repair.cached.test.ts`: `runRepair` with `nodeRepairDeps()` on the Sample_Manifest image with `--adapter cached` (no Tesseract runs), checks the report shape and that the exit code matches `exportable`
     - `apps/cli/test/main.test.ts`: the usage lists `repair`
     - _Requirements: 13.1, 13.3, 13.11, 12.5_
@@ -217,7 +217,7 @@ Environment (from `docs/decisions.md` and the design's research): Node 24.2.0, p
     - `docs/kiro-log.md`: one entry `## <date> — ocr-adapters: …` with the template bullets (Kiro feature used / What I asked / configured / What Kiro produced / What went wrong or surprised me / Evidence), written from real results only
     - _Requirements: 17.4_
 
-- [-] 16. Final verification, commit and push
+- [x] 16. Final verification, commit and push
   - Ensure all tests pass, ask the user if questions arise.
   - Run `pnpm test`, `pnpm typecheck`, `pnpm lint` and `pnpm guard:listings` from the root; all exit 0
   - Commit with `git add docs .kiro/steering .kiro/specs/ocr-adapters packages/ocr corpus/ocr` and message `docs(ocr): steering, licences, decisions, synthetic accuracy and evidence log`

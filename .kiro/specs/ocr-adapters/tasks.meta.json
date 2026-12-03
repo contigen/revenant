@@ -653,6 +653,11 @@
         "executionId": "96fe8754-4257-4b08-b45d-cc61ddb1c098",
         "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
         "timestamp": 1796275573025
+      },
+      {
+        "executionId": "96fe8754-4257-4b08-b45d-cc61ddb1c098",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796276707811
       }
     ],
     "1. Scaffold the workspace packages": [
@@ -756,6 +761,145 @@
         "executionId": "96fe8754-4257-4b08-b45d-cc61ddb1c098",
         "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
         "timestamp": 1796275552025
+      }
+    ],
+    "1.4 Write the wiring and source-scan tests": [
+      {
+        "executionId": "96fe8754-4257-4b08-b45d-cc61ddb1c098",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796276749624
+      },
+      {
+        "executionId": "96fe8754-4257-4b08-b45d-cc61ddb1c098",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796277046399
+      }
+    ],
+    "2.5 Write contract and row-selection example tests": [
+      {
+        "executionId": "96fe8754-4257-4b08-b45d-cc61ddb1c098",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796276750805
+      },
+      {
+        "executionId": "96fe8754-4257-4b08-b45d-cc61ddb1c098",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796277047512
+      }
+    ],
+    "3.5 Write cache example tests": [
+      {
+        "executionId": "96fe8754-4257-4b08-b45d-cc61ddb1c098",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796276754444
+      },
+      {
+        "executionId": "96fe8754-4257-4b08-b45d-cc61ddb1c098",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796277048283
+      }
+    ],
+    "4.2 Write image example tests": [
+      {
+        "executionId": "96fe8754-4257-4b08-b45d-cc61ddb1c098",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796276756743
+      },
+      {
+        "executionId": "96fe8754-4257-4b08-b45d-cc61ddb1c098",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796277049029
+      }
+    ],
+    "5.3 Write Tesseract adapter example tests": [
+      {
+        "executionId": "96fe8754-4257-4b08-b45d-cc61ddb1c098",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796276757259
+      },
+      {
+        "executionId": "96fe8754-4257-4b08-b45d-cc61ddb1c098",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796277049767
+      }
+    ],
+    "6.4 Write vision and key-store example tests": [
+      {
+        "executionId": "1917ab35-cf49-417a-9e6c-8e59f36e4098",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796278728691
+      },
+      {
+        "executionId": "1917ab35-cf49-417a-9e6c-8e59f36e4098",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796278903582
+      }
+    ],
+    "7.3 Write accuracy example tests": [
+      {
+        "executionId": "1917ab35-cf49-417a-9e6c-8e59f36e4098",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796278729672
+      },
+      {
+        "executionId": "1917ab35-cf49-417a-9e6c-8e59f36e4098",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796278904433
+      }
+    ],
+    "10.2 Write the OCR_Project tests": [
+      {
+        "executionId": "1917ab35-cf49-417a-9e6c-8e59f36e4098",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796278730479
+      },
+      {
+        "executionId": "1917ab35-cf49-417a-9e6c-8e59f36e4098",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796278905133
+      }
+    ],
+    "11.3 Write the tool tests": [
+      {
+        "executionId": "1917ab35-cf49-417a-9e6c-8e59f36e4098",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796278731616
+      },
+      {
+        "executionId": "1917ab35-cf49-417a-9e6c-8e59f36e4098",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796278906496
+      }
+    ],
+    "11.4 Write the sample-consistency test": [
+      {
+        "executionId": "1917ab35-cf49-417a-9e6c-8e59f36e4098",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796278732228
+      },
+      {
+        "executionId": "1917ab35-cf49-417a-9e6c-8e59f36e4098",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796278907144
+      }
+    ],
+    "12.4 Write repair-command example tests": [
+      {
+        "executionId": "1917ab35-cf49-417a-9e6c-8e59f36e4098",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796278920678
+      },
+      {
+        "executionId": "1917ab35-cf49-417a-9e6c-8e59f36e4098",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796279100704
+      }
+    ],
+    "12.5 Write the cached end-to-end and dispatcher tests": [
+      {
+        "executionId": "1917ab35-cf49-417a-9e6c-8e59f36e4098",
+        "chatSessionId": "sess_0e64a64a-74d8-4213-9b3f-b0990598a86e",
+        "timestamp": 1796278921518
       }
     ]
   }

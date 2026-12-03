@@ -319,6 +319,22 @@ describe('createTesseractAdapter: worker and settings', () => {
       ).toThrow(expect.objectContaining({ kind: 'config' }))
     }
   })
+
+  it('refuses a URL or empty workerPath or corePath with a config error (Req 16.2)', () => {
+    const bad = ['http://cdn.example/x', 'HTTPS://cdn.example/x', '//cdn/x', '']
+    for (const key of ['workerPath', 'corePath'] as const) {
+      for (const value of bad) {
+        const workers = fakeWorkers()
+        expect(() =>
+          createTesseractAdapter({
+            paths: { ...PATHS, [key]: value },
+            createWorker: workers.createWorker,
+          }),
+        ).toThrow(expect.objectContaining({ kind: 'config' }))
+        expect(workers.created()).toBe(0)
+      }
+    }
+  })
 })
 
 describe('createTesseractAdapter: image preparation and DPI', () => {
